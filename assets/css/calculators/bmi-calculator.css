@@ -59,7 +59,7 @@
 .input-field:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
 }
 
 .dual-input-container {
@@ -120,7 +120,7 @@
 .calc-action-btn {
     width: 100%;
     padding: 1.2rem;
-    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
     color: white;
     border: none;
     border-radius: 50px;
@@ -128,7 +128,7 @@
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
     margin-top: 10px;
 }
 
@@ -242,7 +242,7 @@
 }
 
 .bmi-table tr.active-row {
-    background-color: #eff6ff;
+    background-color: #e8f0fe;
     font-weight: 600;
     border-left: 4px solid var(--primary);
 }

@@ -13,24 +13,24 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://faircalculator.com/calculators/income-tax-calculator/">
-    <meta property="og:title" content="Tax Calculator 2026 ñ Free Paycheck & Income Tool">
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/income-tax-calculator" />
+    <meta property="og:title" content="Tax Calculator 2026 ‚Äì Free Paycheck & Income Tool">
     <meta property="og:description"
         content="Free 2026 tax calculator for income and paycheck estimates. Instant results with updated IRS brackets, state taxes, and $184,500 Social Security cap.">
     <meta property="og:image"
         content="https://faircalculator.com/assets/images/calculators/income-tax-calculator-preview.png">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://faircalculator.com/calculators/income-tax-calculator/">
-    <meta property="twitter:title" content="Tax Calculator 2026 ñ Free Paycheck & Income Tool">
-    <meta property="twitter:description"
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/income-tax-calculator" />
+    <meta name="twitter:title" content="Tax Calculator 2026 ‚Äì Free Paycheck & Income Tool">
+    <meta name="twitter:description"
         content="Free 2026 tax calculator for income and paycheck estimates. Instant results with updated IRS brackets, state taxes, and $184,500 Social Security cap.">
-    <meta property="twitter:image"
+    <meta name="twitter:image"
         content="https://faircalculator.com/assets/images/calculators/income-tax-calculator-preview.png">
 
 
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/income-tax-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/income-tax-calculator" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -44,10 +44,10 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
     <!-- OPTIMIZED TITLE TAG -->
-    <title>Tax Calculator 2026 ñ Free Paycheck & Income Tool</title>
+    <title>Tax Calculator 2026 ‚Äì Free Paycheck & Income Tool</title>
 
     <!-- GLOBAL ASSETS -->
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/calculators/income-tax-calculator.css">
 
@@ -170,6 +170,7 @@
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, "clarity", "script", "udqk27trde");
     </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
@@ -177,68 +178,99 @@
     <!-- 3. HEADER -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <div class="header-search">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search tools..."
-                    aria-label="Search">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
             </div>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- 4. CATEGORY BAR -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="/">All</a></li>
-                <li><a href="../../categories/finance-calculators"
-                        style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">Finance</a></li>
-                <li><a href="../../categories/math-calculators">Math</a></li>
-                <li><a href="../../categories/health-calculators">Health</a></li>
-                <li><a href="../../categories/date-time-calculators">Date</a></li>
-                <li><a href="../../categories/unit-converters">Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html" class="active">üí∞ Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">üáÆüá≥ Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">üìê Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">‚ö° Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">‚ù§Ô∏è Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">üìÖ Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">üîÑ Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="../../index.html#calculators">All Calculators</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../../contact.html">Contact</a></li>
+                <li><a href="../../">üè† Home</a></li>
+                <li><a href="../../#calculators">üßÆ All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">üí∞ Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">üáÆüá≥ Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">üìê Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">‚ö° Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">‚ù§Ô∏è Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">üìÖ Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">üîÑ Converters</a></li>
+                <li><a href="../../about.html">‚ÑπÔ∏è About Us</a></li>
+                <li><a href="../../contact.html">‚úâÔ∏è Contact</a></li>
             </ul>
         </div>
     </div>
 
+    
+
+    
+
+    <!-- 4. CATEGORY BAR -->
+    
+
+    <!-- Mobile Menu -->
+    
+
     <!-- 5. MAIN CONTENT -->
     <main class="main-content">
-        <div class="container">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/finance-calculators.html">Finance Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Tax Calculator 2026</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-file-invoice-dollar"></i> Tax
+                    Calculator 2026 ‚Äì Free Income & Paycheck Estimator</h1>
+    <p class="fc-tool-subtitle">Free 2026 tax calculator for income and paycheck estimates. Instant results with updated IRS brackets, state taxes, and $184,500 Social Security cap.</p>
+</header>
 
-            <!-- Breadcrumbs -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-                <a href="/" style="text-decoration: underline;">Home</a> /
-                <a href="../../categories/finance-calculators" style="text-decoration: underline;">Finance</a> /
-                <span style="font-weight: 600; color: #0f172a;">Tax Calculator 2026</span>
-            </div>
-
-            <!-- Search Results Placeholder -->
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <div class="section-header">Search Results</div>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
+<div class="container">
 
             <!-- TOOL CONTAINER -->
             <div class="tax-widget-container" id="tool-container">
 
                 <!-- OPTIMIZED H1 -->
-                <h1 class="section-header" style="justify-content:center; font-size: 2rem; margin-bottom: 30px;">
-                    <i class="fas fa-file-invoice-dollar" style="color: #10b981; margin-right: 15px;"></i> Tax
-                    Calculator 2026 ñ Free Income & Paycheck Estimator
-                </h1>
+                
 
                 <!-- Calculator Form -->
                 <div class="calculator-form">
@@ -427,8 +459,11 @@
                         significantly.
                     </p>
                 </div>
+</div>
+</div>
 
-                <!-- Section 1: What It Does -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- Section 1: What It Does -->
                 <h2>2026 Income Tax Calculator: Calculate Your Take-Home Pay</h2>
                 <p>
                     This free 2026 income tax <strong>estimator</strong> calculates your net take-home pay using the
@@ -462,7 +497,7 @@
                 <!-- Section 3: 2026 Tax Brackets -->
                 <h2>2026 Federal Tax Brackets (IRS Rates)</h2>
                 <p>
-                    The U.S. uses a progressive tax systemóyour income is taxed in chunks at different rates. For 2026,
+                    The U.S. uses a progressive tax system‚Äîyour income is taxed in chunks at different rates. For 2026,
                     the IRS increased brackets by 2.8% for inflation. These are the official rates used by this federal
                     income tax calculator 2026:
                 </p>
@@ -481,39 +516,39 @@
                         <tbody>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">10%</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$0 ñ $12,400</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$0 ñ $24,800</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$0 ñ $17,700</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$0 ‚Äì $12,400</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$0 ‚Äì $24,800</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$0 ‚Äì $17,700</td>
                             </tr>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">12%</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$12,401 ñ $50,400</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$24,801 ñ $100,800</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$17,701 ñ $67,450</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$12,401 ‚Äì $50,400</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$24,801 ‚Äì $100,800</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$17,701 ‚Äì $67,450</td>
                             </tr>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">22%</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$50,401 ñ $105,700</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$100,801 ñ $211,400</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$67,451 ñ $105,700</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$50,401 ‚Äì $105,700</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$100,801 ‚Äì $211,400</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$67,451 ‚Äì $105,700</td>
                             </tr>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">24%</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$105,701 ñ $201,775</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$211,401 ñ $403,550</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$105,701 ñ $201,775</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$105,701 ‚Äì $201,775</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$211,401 ‚Äì $403,550</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$105,701 ‚Äì $201,775</td>
                             </tr>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">32%</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$201,776 ñ $256,225</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$403,551 ñ $512,450</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$201,776 ñ $256,200</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$201,776 ‚Äì $256,225</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$403,551 ‚Äì $512,450</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$201,776 ‚Äì $256,200</td>
                             </tr>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">35%</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$256,226 ñ $640,600</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$512,451 ñ $768,600</td>
-                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$256,201 ñ $640,600</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$256,226 ‚Äì $640,600</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$512,451 ‚Äì $768,600</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">$256,201 ‚Äì $640,600</td>
                             </tr>
                             <tr>
                                 <td style="padding: 10px; border: 1px solid #e2e8f0;">37%</td>
@@ -547,7 +582,7 @@
 
                 <div
                     style="background: #eff6ff; padding: 20px; border-radius: 8px; border-left: 4px solid #3b82f6; margin: 20px 0;">
-                    <strong>?? Pro Tip for 2026:</strong> Higher standard deductions mean lower effective tax rates for
+                    <strong>üí° Pro Tip for 2026:</strong> Higher standard deductions mean lower effective tax rates for
                     most taxpayers. Use this <a href="../../calculators/salary-calculator/">salary calculator 2026</a>
                     to check if you should adjust your W-4 withholding
                     to increase monthly take-home pay.
@@ -575,7 +610,7 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Alabama</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ñ 5.00%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ‚Äì 5.00%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Alaska</td>
@@ -590,12 +625,12 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Arkansas</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ñ 3.90%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ‚Äì 3.90%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">California</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.00% ñ 12.30%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.00% ‚Äì 12.30%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Colorado</td>
@@ -605,17 +640,17 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Connecticut</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.00% ñ 6.99%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.00% ‚Äì 6.99%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Delaware</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">0% ñ 6.60%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">0% ‚Äì 6.60%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">D.C.</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">4.00% ñ 10.75%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">4.00% ‚Äì 10.75%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Florida</td>
@@ -630,7 +665,7 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Hawaii</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.40% ñ 8.25%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.40% ‚Äì 8.25%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Idaho</td>
@@ -655,7 +690,7 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Kansas</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.10% ñ 5.70%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.10% ‚Äì 5.70%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Kentucky</td>
@@ -665,17 +700,17 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Louisiana</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.85% ñ 4.25%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.85% ‚Äì 4.25%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Maine</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">5.80% ñ 7.15%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">5.80% ‚Äì 7.15%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Maryland</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ñ 5.75%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ‚Äì 5.75%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Massachusetts</td>
@@ -690,7 +725,7 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Minnesota</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">5.35% ñ 9.85%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">5.35% ‚Äì 9.85%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Mississippi</td>
@@ -700,7 +735,7 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Missouri</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ñ 4.70%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ‚Äì 4.70%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Montana</td>
@@ -725,17 +760,17 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">New Jersey</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.40% ñ 10.75%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.40% ‚Äì 10.75%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">New Mexico</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.70% ñ 4.90%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.70% ‚Äì 4.90%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">New York</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">4.00% ñ 10.90%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">4.00% ‚Äì 10.90%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">North Carolina</td>
@@ -745,7 +780,7 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">North Dakota</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.10% ñ 2.04%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">1.10% ‚Äì 2.04%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Ohio</td>
@@ -755,12 +790,12 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Oklahoma</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">0.25% ñ 4.5%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">0.25% ‚Äì 4.5%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Oregon</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">4.75% ñ 9.90%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">4.75% ‚Äì 9.90%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Pennsylvania</td>
@@ -770,12 +805,12 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Rhode Island</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.75% ñ 5.99%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.75% ‚Äì 5.99%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">South Carolina</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">0% ñ 6.40%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">0% ‚Äì 6.40%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">South Dakota</td>
@@ -800,12 +835,12 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Vermont</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.35% ñ 8.75%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.35% ‚Äì 8.75%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Virginia</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ñ 5.75%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.00% ‚Äì 5.75%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Washington</td>
@@ -815,12 +850,12 @@
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">West Virginia</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.36% ñ 6.50%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">2.36% ‚Äì 6.50%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Wisconsin</td>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Graduated</td>
-                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.50% ñ 7.65%</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">3.50% ‚Äì 7.65%</td>
                             </tr>
                             <tr>
                                 <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">Wyoming</td>
@@ -834,7 +869,7 @@
                 <!-- Section 6: Why 2026 Paychecks Changed -->
                 <h2>Why Your 2026 Paycheck Is Bigger</h2>
                 <p>
-                    The IRS increased 2026 tax brackets by 2.8% to combat "bracket creep"ówhen inflation pushes you into
+                    The IRS increased 2026 tax brackets by 2.8% to combat "bracket creep"‚Äîwhen inflation pushes you into
                     higher tax brackets without real income growth. This paycheck calculator 2026 uses these updated
                     figures to show your actual take-home pay increase.
                 </p>
@@ -848,87 +883,68 @@
                     <li>Medicare Tax Rate: <strong>1.45%</strong> (no cap)</li>
                     <li>2026 Tax Filing Deadline: <strong>April 15, 2027</strong></li>
                 </ul>
+</section>
 
-                <!-- Enhanced FAQ Section -->
-                <h2>2026 Tax Calculator FAQ</h2>
-
-                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <h4 style="margin-top: 0; color: #1e293b;">What is the 2026 Social Security wage base?</h4>
-                    <p style="margin: 0;">$184,500. Earnings above this amount are exempt from the 6.2% Social Security
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+        <div class="faq-question">What is the 2026 Social Security wage base?</div>
+        <p class="faq-answer">$184,500. Earnings above this amount are exempt from the 6.2% Social Security
                         tax. This represents an increase from $176,100 in 2025.</p>
-                </div>
-
-                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <h4 style="margin-top: 0; color: #1e293b;">Does this include 2026 inflation adjustments?</h4>
-                    <p style="margin: 0;">Yes. This income tax calculator 2026 uses the latest IRS inflation-adjusted
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Does this include 2026 inflation adjustments?</div>
+        <p class="faq-answer">Yes. This income tax calculator 2026 uses the latest IRS inflation-adjusted
                         brackets (2.8% increase) and updated standard deductions effective for tax year 2026.</p>
-                </div>
-
-                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <h4 style="margin-top: 0; color: #1e293b;">How accurate is this federal income tax calculator 2026?
-                    </h4>
-                    <p style="margin: 0;">Typically within 1-3% of actual withholdings using official IRS brackets,
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">How accurate is this federal income tax calculator 2026?</div>
+        <p class="faq-answer">Typically within 1-3% of actual withholdings using official IRS brackets,
                         $184,500 Social Security cap, and current state tax rates. Actual liability may vary based on
                         deductions and credits.</p>
-                </div>
-
-                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <h4 style="margin-top: 0; color: #1e293b;">Can I use this as a paycheck calculator 2026 for biweekly
-                        pay?</h4>
-                    <p style="margin: 0;">Yes. This tool functions as a complete <strong>paycheck calculator
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Can I use this as a paycheck calculator 2026 for biweekly
+                        pay?</div>
+        <p class="faq-answer">Yes. This tool functions as a complete <strong>paycheck calculator
                             2026</strong>. Calculate annual tax, then divide net pay by 26 (biweekly), 24
                         (semi-monthly), or 12 (monthly) to estimate per-paycheck take-home amount.</p>
-                </div>
-
-                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <h4 style="margin-top: 0; color: #1e293b;">How can I increase my take-home pay in 2026?</h4>
-                    <p style="margin: 0;">Contribute to pre-tax accounts (401k, HSA) to reduce taxable income. Use this
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">How can I increase my take-home pay in 2026?</div>
+        <p class="faq-answer">Contribute to pre-tax accounts (401k, HSA) to reduce taxable income. Use this
                         calculator 2026 to see how different contribution amounts affect net pay.</p>
-                </div>
-
-                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <h4 style="margin-top: 0; color: #1e293b;">What's the difference between a tax estimator and
-                        paycheck calculator?</h4>
-                    <p style="margin: 0;">This tool is bothóit calculates paycheck withholdings AND annual tax
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">What's the difference between a tax estimator and
+                        paycheck calculator?</div>
+        <p class="faq-answer">This tool is both‚Äîit calculates paycheck withholdings AND annual tax
                         liability, making it a comprehensive 2026 tax calculator free solution for both purposes.</p>
-                </div>
+    </div>
+</section>
 
-                <!-- Conclusion -->
-                <h3>Complete 2026 Tax Planning Solution</h3>
-                <p>
-                    This 2026 income tax calculator provides accurate take-home pay estimates using the latest IRS
-                    brackets, updated Social Security wage base ($184,500), and comprehensive federal and state tax
-                    calculations. Whether budgeting for major purchases or <a
-                        href="../../calculators/retirement-calculator/">planning retirement</a> contributions, our free
-                    <a href="../../calculators/salary-calculator/">salary calculator 2026</a> gives you the financial
-                    clarity you need.
-                </p>
-
-                <div
-                    style="background: #f8fafc; border-left: 4px solid #64748b; padding: 15px; margin: 30px 0; border-radius: 4px;">
-                    <p style="margin: 0; font-size: 0.85rem; color: #475569;">
-                        <strong>Disclaimer:</strong> This 2026 tax calculator free tool is for estimation purposes only.
-                        For official tax advice, consult a qualified tax professional or visit <a
-                            href="https://www.irs.gov" target="_blank" rel="nofollow">IRS.gov</a>. Based on IRS Revenue
-                        Procedure 2025-32 and SSA announcements.
-                    </p>
-                </div>
-                <div id="related-calculators"></div>
-    </main>
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- 6. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Simple, fast, and accurate online calculators for 2026 tax planning.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -937,13 +953,13 @@
                     <h4>Legal</h4>
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="../../legal/terms-of-service.html">Terms</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

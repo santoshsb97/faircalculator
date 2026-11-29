@@ -53,7 +53,7 @@
     outline: none;
     border-color: var(--primary);
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
 }
 
 /* Action Button */
@@ -167,7 +167,7 @@
 
 /* Border Colors for Cards */
 .card-blue {
-    border-top: 4px solid #3b82f6;
+    border-top: 4px solid #1a73e8;
 }
 
 .card-purple {
@@ -175,7 +175,7 @@
 }
 
 .card-orange {
-    border-top: 4px solid #f97316;
+    border-top: 4px solid #1a73e8;
 }
 
 /* SEO Content */

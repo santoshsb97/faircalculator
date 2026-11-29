@@ -120,7 +120,7 @@
 }
 
 .dot.net {
-    background: #3b82f6;
+    background: #1a73e8;
 }
 
 .dot.tax {
@@ -138,7 +138,7 @@
     height: 180px;
     position: relative;
     border-radius: 50%;
-    background: conic-gradient(#ef4444 0% var(--tax), #3b82f6 var(--tax) 100%);
+    background: conic-gradient(#ef4444 0% var(--tax), #1a73e8 var(--tax) 100%);
 }
 
 .chart-hole {

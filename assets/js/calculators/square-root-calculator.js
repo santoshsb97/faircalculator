@@ -18,14 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const equationElement = document.getElementById('equation');
     const exponentForm = document.getElementById('exponentForm');
 
-    // Search Hiding Logic
-    const searchInput = document.getElementById('searchInput');
-    const toolContainer = document.getElementById('tool-container');
-    if (searchInput && toolContainer) {
-        searchInput.addEventListener('input', (e) => {
-            toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-        });
-    }
 
     // --- LIVE UPDATES ---
     function updateVisuals() {
@@ -61,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- CALCULATE ---
     calculateBtn.addEventListener('click', () => {
         const num = parseFloat(numberInput.value);
-        let root = (rootType.value === 'custom') ? parseInt(customRoot.value) : parseInt(rootType.value);
+        let root = (rootType.value === 'custom') ? parseFloat(customRoot.value) : parseInt(rootType.value, 10);
 
         // Validation
         if (isNaN(num)) {
@@ -76,11 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Logic
         let result;
 
-        // Even Root of Negative Number
-        if (num < 0 && root % 2 === 0) {
+        // Even or Fractional Root of Negative Number
+        if (num < 0 && (!Number.isInteger(root) || root % 2 === 0)) {
             resultElement.textContent = "Imaginary";
-            equationElement.textContent = "Even roots of negative numbers are not real numbers.";
-            exponentForm.textContent = `Result contains 'i' (imaginary unit).`;
+            equationElement.textContent = "Even or fractional roots of negative numbers are not real numbers.";
+            exponentForm.textContent = `Result is complex (contains 'i').`;
             resultContainer.style.display = 'block';
             return;
         }

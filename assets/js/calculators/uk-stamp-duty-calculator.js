@@ -54,7 +54,7 @@
       } else if (id === 'additionalProperty') {
         // Only re-enable FTB if price <= 500k
         var priceRaw = document.getElementById('purchasePrice').value;
-        var price = parseInt(priceRaw.replace(/[^0-9]/g, '') || '0', 10);
+        var price = parseFloat(priceRaw.replace(/[^0-9.]/g, '') || '0');
         checkFTBValidation(price);
       }
     }
@@ -63,22 +63,31 @@
   // Max price safeguard to protect layout
   var MAX_PRICE = 100000000;
 
-  // Format input with commas and check FTB eligibility
+  // Format input with commas (preserving decimal point if typed) and check FTB eligibility
   function formatInput(input) {
-    var raw = input.value.replace(/[^0-9]/g, '');
-    if (!raw) {
+    var cleaned = input.value.replace(/[^0-9.]/g, '');
+    var dotParts = cleaned.split('.');
+    if (dotParts.length > 2) cleaned = dotParts[0] + '.' + dotParts.slice(1).join('');
+    if (!cleaned) {
       input.value = '';
       checkFTBValidation(0);
       return;
     }
-    var n = parseInt(raw, 10);
-
-    // Sanity Check: Max £100m to prevent UI break
-    if (n > MAX_PRICE) {
-      n = MAX_PRICE;
+    var n = parseFloat(cleaned);
+    if (isNaN(n)) {
+      input.value = '';
+      checkFTBValidation(0);
+      return;
     }
 
-    input.value = n.toLocaleString('en-GB');
+    if (n > MAX_PRICE) {
+      n = MAX_PRICE;
+      cleaned = String(MAX_PRICE);
+    }
+
+    var intPart = parseInt(cleaned.split('.')[0] || '0', 10).toLocaleString('en-GB');
+    var decPart = cleaned.includes('.') ? '.' + cleaned.split('.')[1].slice(0, 2) : '';
+    input.value = intPart + decPart;
     checkFTBValidation(n);
   }
 
@@ -123,7 +132,7 @@
   // Calculate SDLT
   function calculateSDLT() {
     var priceRaw = document.getElementById('purchasePrice').value;
-    var price = parseFloat(priceRaw.replace(/[^0-9]/g, ''));
+    var price = parseFloat(priceRaw.replace(/[^0-9.]/g, ''));
 
     if (isNaN(price) || price <= 0) {
       showError();
@@ -175,10 +184,10 @@
         applyBands(RATES.standard, 'Standard Rate');
       }
 
-      // Calculate surcharges
+      // Calculate surcharges (HMRC exempts properties under £40,000 from the 5% higher rate)
       var additionalSurcharge = 0;
       var nonUKSurcharge = 0;
-      if (hasAdditional) {
+      if (hasAdditional && price >= 40000) {
         additionalSurcharge = price * (RATES.additionalPropertySurchargePct / 100);
       }
       if (isNonUK) {

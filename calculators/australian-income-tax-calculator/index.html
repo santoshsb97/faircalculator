@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Australian Income Tax Calculator (1983�2026) � Historical & Current Rates</title>
+    <title>Australian Income Tax Calculator (1983–2026) – Historical & Current Rates</title>
+    <meta name="robots" content="index, follow" />
     <meta name="description"
-        content="Free Australian Income Tax Calculator. Calculate tax payable and Medicare levy for financial years 1983�2026, including Stage 3 tax cuts where applicable.">
+        content="Free Australian Income Tax Calculator. Calculate tax payable and Medicare levy for financial years 1983–2026, including Stage 3 tax cuts where applicable.">
     <meta name="keywords"
         content="income tax calculator 2026, takehome pay calculator, tax bracket calculator, after tax income calculator, calculating medicare levy surcharge, medicare levy surcharge rate, medicare levy calculation">
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/australian-income-tax-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/australian-income-tax-calculator" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -29,7 +30,7 @@
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Australian Income Tax Calculator",
-      "description": "Calculate Australian income tax and Medicare levy for financial years 1983�2026.",
+      "description": "Calculate Australian income tax and Medicare levy for financial years 1983–2026.",
       "mainEntity": {
         "@type": "SoftwareApplication",
         "name": "Australian Income Tax Calculator",
@@ -264,7 +265,7 @@
 
         /* Red */
         .dot.med {
-            background: #3b82f6;
+            background: #1a73e8;
         }
 
         /* Blue */
@@ -288,7 +289,7 @@
             border-radius: 50%;
             /* Gradient Logic: Tax -> Medicare -> Net */
             background: conic-gradient(#ef4444 0% var(--tax),
-                    #3b82f6 var(--tax) var(--med),
+                    #1a73e8 var(--tax) var(--med),
                     #10b981 var(--med) 100%);
             transition: --tax 1s, --med 1s;
         }
@@ -376,6 +377,20 @@
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, "clarity", "script", "udqk27trde");
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/australian-income-tax-calculator" />
+    <meta property="og:title" content="Australian Income Tax Calculator (1983–2026) – Historical &amp; Current Rates" />
+    <meta property="og:description" content="Free Australian Income Tax Calculator. Calculate tax payable and Medicare levy for financial years 1983–2026, including Stage 3 tax cuts where applicable." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/australian-income-tax-calculator" />
+    <meta name="twitter:title" content="Australian Income Tax Calculator (1983–2026) – Historical &amp; Current Rates" />
+    <meta name="twitter:description" content="Free Australian Income Tax Calculator. Calculate tax payable and Medicare levy for financial years 1983–2026, including Stage 3 tax cuts where applicable." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
@@ -383,37 +398,88 @@
     <!-- Header -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <nav class="nav-desktop">
-                <a href="/" style="margin-right: 20px;">Home</a>
-                <a href="../../categories/finance-calculators"
-                    style="font-weight: 600; color: var(--primary);">Finance</a>
-                <a href="../../about.html" style="margin-left: 20px;">About</a>
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
             </nav>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <main class="main-content">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
+            <ul id="category-list">
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html" class="active">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+            </ul>
+        </div>
+    </nav>
 
-            <!-- Breadcrumb -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted);">
-                <a href="/">Home</a> /
-                <a href="../../categories/finance-calculators">Finance</a> /
-                <span style="color: var(--text-main);">Aus Income Tax</span>
-            </div>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
+            <ul class="sidebar-list">
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
+            </ul>
+        </div>
+    </div>
 
-            <!-- Page Header -->
+    
+
+    
+
+    <main class="main-content">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/finance-calculators.html">Finance Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Australian Income Tax Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-money-bill-wave"></i>
+                    Australian Income Tax Calculator</h1>
+    <p class="fc-tool-subtitle">Estimate your income tax payable and Medicare levy for financial years 1983-2026. Updated for Stage 3 tax cuts.</p>
+</header>
+
+<!-- Page Header -->
             <div class="section-header" style="display:block; border:none; margin-bottom: 2rem;">
-                <h1 style="font-size: 2rem; margin-bottom: 10px;">
-                    <i class="fas fa-money-bill-wave" style="color: #10b981; margin-right: 10px;"></i>
-                    Australian Income Tax Calculator
-                </h1>
-                <p style="font-weight: 400; color: var(--text-muted); font-size: 1.1rem; max-width: 800px;">
-                    Estimate your income tax payable and Medicare levy for financial years 1983-2026. Updated for Stage
-                    3 tax cuts.
-                </p>
+                
             </div>
 
             <!-- Main Widget Area -->
@@ -536,7 +602,9 @@
             </div>
 
             <!-- Content Side -->
-            <article style="max-width:800px; margin: 40px auto 0;">
+
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<article style="max-width:800px; margin: 40px auto 0;">
                 <h2>How Australian Income Tax Works</h2>
                 <p>
                     Australia uses a <strong>progressive tax system</strong>, meaning you pay higher rates of tax
@@ -548,7 +616,7 @@
                     income, to help fund the public health system. This is calculated separately from income tax.
                 </p>
 
-                <h3>Tax Rates by Year (1983�2026)</h3>
+                <h3>Tax Rates by Year (1983–2026)</h3>
                 <p>
                     This calculator allows you to go back in time and see how tax rates have changed over the last
                     40 years. For example, in the mid-1980s, the top marginal tax rate was 60%, significantly higher
@@ -556,10 +624,10 @@
                 </p>
                 <div class="fc-formula-box">
                     <strong>Current 2024-25 Residents Structure (Stage 3):</strong><br><br>
-                    $0 � $18,200: <strong>0%</strong><br>
-                    $18,201 � $45,000: <strong>16%</strong><br>
-                    $45,001 � $135,000: <strong>30%</strong><br>
-                    $135,001 � $190,000: <strong>37%</strong><br>
+                    $0 – $18,200: <strong>0%</strong><br>
+                    $18,201 – $45,000: <strong>16%</strong><br>
+                    $45,001 – $135,000: <strong>30%</strong><br>
+                    $135,001 – $190,000: <strong>37%</strong><br>
                     Over $190,000: <strong>45%</strong>
                 </div>
 
@@ -574,22 +642,12 @@
                     <li>It applies the specific tax rate to each chunk and sums the total.</li>
                     <li>It calculates the Medicare Levy (if you are a resident) and adds it to the total.</li>
                 </ol>
+</article>
+</section>
 
-                <!-- Related Links Placeholder -->
-                <div style="margin-top: 40px; padding: 20px; background: #f1f5f9; border-radius: 8px;">
-                    <h4 style="margin-top:0;">See Also:</h4>
-                    <ul style="margin-bottom:0;">
-                        <li><a href="../salary-calculator/index.html">Salary Calculator</a></li>
-                        <li><a href="../../categories/finance-calculators">All Finance Tools</a></li>
-                    </ul>
-                </div>
-            </article>
-
-            <!-- FAQ Section -->
-            <section class="info-section">
-                <!-- FAQ Content (Kept as is, just wrapped in section) -->
-                <h2>Frequently Asked Questions</h2>
-                <div class="faq-item">
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+    <h2>Frequently Asked Questions</h2>
+<div class="faq-item">
                     <div class="faq-question">How do I work out my residency status for tax purposes?</div>
                     <div class="faq-answer">
                         <p>The ATO uses four specific tests to determine if you are a resident for tax purposes:</p>
@@ -605,7 +663,7 @@
                         <p>Meeting any one of these generally makes you a tax resident.</p>
                     </div>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">What are the tax implications of residency?</div>
                     <div class="faq-answer">
                         <p><strong>Residents:</strong> Taxed on worldwide income, entitled to the tax-free threshold
@@ -614,7 +672,7 @@
                             threshold (tax paid from first dollar), but generally exempt from Medicare Levy.</p>
                     </div>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">What are some common situations regarding your residency status?</div>
                     <div class="faq-answer">
                         <ul>
@@ -628,7 +686,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">What is taxable income?</div>
                     <p class="faq-answer">
                         Taxable income is your <strong>Total Assessable Income</strong> (all wages, interest, dividends,
@@ -637,7 +695,7 @@
                         to calculate your tax bill.
                     </p>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">What is the "Stage 3" tax cut?</div>
                     <p class="faq-answer">
                         The Stage 3 tax cuts were a major reform to the Australian tax system that took effect on 1 July
@@ -645,7 +703,7 @@
                         and increasing the threshold for the 37% bracket, effectively lowering tax for many Australians.
                     </p>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">Do non-residents pay tax on all income?</div>
                     <p class="faq-answer">
                         Non-residents for tax purposes generally only pay tax on Australian-sourced income. Unlike
@@ -653,41 +711,46 @@
                         the first dollar earned.
                     </p>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">Does this include HECS/HELP repayments?</div>
                     <p class="faq-answer">
                         No, this calculator only estimates base income tax and the Medicare levy. Study loan repayments
                         (HECS/HELP) are separate calculations based on your repayment income.
                     </p>
                 </div>
-                <div class="faq-item">
+<div class="faq-item">
                     <div class="faq-question">Why is my net income lower than expected?</div>
                     <p class="faq-answer">
                         Remember to account for the Medicare Levy (2%) which is added on top of your standard income
                         tax. This calculator includes that levy in the "Total Tax Payable" figure for residents.
                     </p>
                 </div>
-            </section>
+</section>
 
-            <div id="related-calculators"></div>
-        </div>
-    </main>
+
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <a href="/" class="logo" style="font-size: 1.2rem;">FairCalculator</a>
-                    <p style="margin-top: 15px;">
-                        Professional grade calculators for finance, math, health, and science.
-                        Fast, accurate, and free to use.
-                    </p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Quick Links</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -697,13 +760,12 @@
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
                         <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

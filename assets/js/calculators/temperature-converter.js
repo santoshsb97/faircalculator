@@ -9,14 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const resultValue = document.getElementById('resultValue');
             const conversionFormula = document.getElementById('conversionFormula');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // Auto-convert on input change
             const performConversion = () => {
@@ -40,6 +32,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     celsius = (value - 32) * 5 / 9;
                 } else if (from === 'kelvin') {
                     celsius = value - 273.15;
+                }
+
+                if (celsius < -273.15) {
+                    resultValue.textContent = 'Below Absolute Zero';
+                    conversionFormula.textContent = 'Temperature cannot be below -273.15°C (-459.67°F / 0 K).';
+                    resultContainer.style.display = 'block';
+                    return;
                 }
 
                 // Convert from Celsius to target unit

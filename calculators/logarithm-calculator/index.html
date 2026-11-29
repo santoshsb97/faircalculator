@@ -6,16 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Free Logarithm Solver. Use our fast, accurate tool to simplify math and algebra calculations. Get precise results and guidance on Fair Calculator.">
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/logarithm-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/logarithm-calculator" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         as="style">
     <title>Logarithm Calculator - Solve Log Base 10, Log Base 2, and ln</title>
+    <meta name="robots" content="index, follow" />
 
     <!-- 1. GLOBAL ASSETS -->
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
 
     <!-- Fonts & Icons -->
@@ -66,66 +67,145 @@
       ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/logarithm-calculator" />
+    <meta property="og:title" content="Logarithm Calculator - Solve Log Base 10, Log Base 2, and ln" />
+    <meta property="og:description" content="Free Logarithm Solver. Use our fast, accurate tool to simplify math and algebra calculations. Get precise results and guidance on Fair Calculator." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/logarithm-calculator" />
+    <meta name="twitter:title" content="Logarithm Calculator - Solve Log Base 10, Log Base 2, and ln" />
+    <meta name="twitter:description" content="Free Logarithm Solver. Use our fast, accurate tool to simplify math and algebra calculations. Get precise results and guidance on Fair Calculator." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why can't I take the log of a negative number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because there is no power to which you can raise a positive base to get a negative number. The result of b^y is always positive for any real number y."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the value of ln(e)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The value is 1 . Since the base of the natural log (ln) is e , you are asking \"to what power must I raise e to get e?\". The answer is 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between log and ln?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "log usually refers to base 10, while ln refers to base e (approx 2.718). They function the same way, just with different scaling factors."
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
     <!-- 3. HEADER -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <div class="header-search"><input type="text" id="searchInput" class="search-input"
-                    placeholder="Search tools..."></div>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- 4. CATEGORY BAR -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="/">All</a></li>
-                <li><a href="../../categories/finance-calculators">Finance</a></li>
-                <li><a href="../../categories/math-calculators"
-                        style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">Math</a></li>
-                <li><a href="../../categories/health-calculators">Health</a></li>
-                <li><a href="../../categories/date-time-calculators">Date</a></li>
-                <li><a href="../../categories/unit-converters">Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html" class="active">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="../../index.html#calculators">All Calculators</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../../contact.html">Contact</a></li>
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
 
+    
+
+    
+
+    <!-- 4. CATEGORY BAR -->
+    
+
+    <!-- Mobile Menu -->
+    
+
     <!-- 5. MAIN CONTENT -->
     <main class="main-content">
-        <div class="container">
-            <!-- Breadcrumbs -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-                <a href="/" style="text-decoration: underline;">Home</a> /
-                <a href="../../categories/math-calculators" style="text-decoration: underline;">Math</a> /
-                <span style="font-weight: 600; color: #0f172a;">Logarithm</span>
-            </div>
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/math-calculators.html">Math Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Logarithm Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-calculator"></i> Logarithm Calculator</h1>
+    <p class="fc-tool-subtitle">Free Logarithm Solver. Use our fast, accurate tool to simplify math and algebra calculations. Get precise results and guidance on Fair Calculator.</p>
+</header>
 
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <div class="section-header">Search Results</div>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
-
-            <div class="log-widget-container" id="tool-container">
-                <h1 class="section-header" style="justify-content:center; font-size: 2rem; margin-bottom: 30px;">
-                    <i class="fas fa-calculator" style="color: #2563eb; margin-right: 15px;"></i> Logarithm Calculator
-                </h1>
+<div class="log-widget-container" id="tool-container">
+                
 
                 <div class="calculator-form">
                     <div class="quick-btn-row">
@@ -167,8 +247,10 @@
                         </div>
                     </div>
                 </div>
+</div>
 
-                <!-- SEO Content -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- SEO Content -->
                 <div class="info-section">
                     <h2><i class="fas fa-book-open" style="color: #2563eb; margin-right: 12px;"></i> Detailed Guide to
                         Logarithms</h2>
@@ -186,7 +268,7 @@
                     <div class="formula-card">If b<sup>y</sup> = x, then log<sub>b</sub>(x) = y</div>
                     <p><strong>Key Conditions:</strong></p>
                     <ul>
-                        <li>The Base <strong>b</strong> must be positive and not equal to 1 (b > 0, b ? 1).</li>
+                        <li>The Base <strong>b</strong> must be positive and not equal to 1 (b > 0, b ≠ 1).</li>
                         <li>The Argument <strong>x</strong> must be a positive number (x > 0).</li>
                     </ul>
 
@@ -230,11 +312,11 @@
                     <h3>Logarithm Rules & Properties</h3>
                     <p>Knowing these rules makes solving logarithmic equations much easier:</p>
                     <ul>
-                        <li><strong>Product Rule:</strong> log<sub>b</sub>(M � N) = log<sub>b</sub> M + log<sub>b</sub>
+                        <li><strong>Product Rule:</strong> log<sub>b</sub>(M · N) = log<sub>b</sub> M + log<sub>b</sub>
                             N</li>
                         <li><strong>Quotient Rule:</strong> log<sub>b</sub>(M / N) = log<sub>b</sub> M - log<sub>b</sub>
                             N</li>
-                        <li><strong>Power Rule:</strong> log<sub>b</sub>(M<sup>p</sup>) = p � log<sub>b</sub> M</li>
+                        <li><strong>Power Rule:</strong> log<sub>b</sub>(M<sup>p</sup>) = p · log<sub>b</sub> M</li>
                         <li><strong>Identity Rule:</strong> log<sub>b</sub> b = 1</li>
                         <li><strong>Zero Rule:</strong> log<sub>b</sub> 1 = 0</li>
                     </ul>
@@ -250,52 +332,59 @@
 
                 <!-- FAQ SECTION -->
                 <div class="info-section">
-                    <h2><i class="fas fa-question-circle" style="color: #2563eb; margin-right: 12px;"></i> Frequently
-                        Asked Questions (FAQ)</h2>
+                    </div>
+</section>
 
-                    <div class="faq-item">
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+    <h2>Frequently Asked Questions</h2>
+<div class="faq-item">
                         <div class="faq-q" onclick="toggleFAQ(this)">1. Why can't I take the log of a negative number?
-                            <span>?</span>
+                            <span>▼</span>
                         </div>
                         <div class="faq-a">Because there is no power to which you can raise a positive base to get a
                             negative number. The result of b<sup>y</sup> is always positive for any real number y.</div>
                     </div>
-
-                    <div class="faq-item">
-                        <div class="faq-q" onclick="toggleFAQ(this)">2. What is the value of ln(e)? <span>?</span></div>
+<div class="faq-item">
+                        <div class="faq-q" onclick="toggleFAQ(this)">2. What is the value of ln(e)? <span>▼</span></div>
                         <div class="faq-a">The value is <strong>1</strong>. Since the base of the natural log (ln) is
                             <em>e</em>, you are asking "to what power must I raise <em>e</em> to get <em>e</em>?". The
                             answer is 1.
                         </div>
                     </div>
-
-                    <div class="faq-item">
+<div class="faq-item">
                         <div class="faq-q" onclick="toggleFAQ(this)">3. What is the difference between log and ln?
-                            <span>?</span>
+                            <span>▼</span>
                         </div>
                         <div class="faq-a"><strong>log</strong> usually refers to base 10, while <strong>ln</strong>
                             refers to base <em>e</em> (approx 2.718). They function the same way, just with different
                             scaling factors.</div>
                     </div>
-                </div>
-            </div>
-        </div>
-        <div id="related-calculators"></div>
-    </main>
+</section>
+
+
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- 6. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Simple, fast, and accurate online calculators.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -304,10 +393,13 @@
                     <h4>Legal</h4>
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">&copy; 2026 FairCalculator. All rights reserved.</div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

@@ -58,7 +58,7 @@
 .input-group-custom input[type="text"]:focus,
 .input-group-custom select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
     background-color: #fff;
 }
 
@@ -89,7 +89,7 @@
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: transform 0.1s, box-shadow 0.2s;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
     margin: 1rem 0;
     display: flex;
     align-items: center;
@@ -99,7 +99,7 @@
 
 .convert-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 6px 16px rgba(26, 115, 232, 0.4);
 }
 
 .convert-btn:active {
@@ -216,7 +216,7 @@
 }
 
 .highlight-card {
-    background: #eff6ff;
+    background: #e8f0fe;
     border-left: 4px solid var(--primary);
     padding: 1.5rem;
     margin: 1.5rem 0;

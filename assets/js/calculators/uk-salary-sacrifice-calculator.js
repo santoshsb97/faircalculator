@@ -107,7 +107,9 @@ function performComparison() {
     const salary = parseFloat(document.getElementById('annualSalary').value) || 0;
     const sacrifice = parseFloat(document.getElementById('sacrificeAmount').value) || 0;
     const category = document.getElementById('niCategory').value;
-    const hours = parseFloat(document.getElementById('weeklyHours').value) || 37.5;
+    const hoursRaw = document.getElementById('weeklyHours').value.trim();
+    const parsedHours = hoursRaw === '' ? 37.5 : parseFloat(hoursRaw);
+    const hours = (isNaN(parsedHours) || parsedHours <= 0) ? 0 : parsedHours;
 
     // Basic Validation
     let valid = true;
@@ -167,15 +169,15 @@ function performComparison() {
     results.classList.add('show');
 
     // Summary Cards
-    document.getElementById('employeeAnnualSaving').textContent = '£' + (taxSaved + eniSaved).toLocaleString(undefined, { maximumFractionDigits: 0 });
-    document.getElementById('employerAnnualSaving').textContent = '£' + erniSaved.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    document.getElementById('employeeAnnualSaving').textContent = '£' + Math.floor(taxSaved + eniSaved).toLocaleString();
+    document.getElementById('employerAnnualSaving').textContent = '£' + Math.floor(erniSaved).toLocaleString();
 
     const costPerPound = sacrifice > 0 ? (netReduction / sacrifice) : 0;
     document.getElementById('effectiveCost').innerHTML = `${Math.round(costPerPound * 100)}p <span style="font-size: 0.9rem; font-weight: 400;">per £1 boost</span>`;
 
-    // Comparison Table Numbers (Consistent Formatting)
+    // Comparison Table Numbers (Consistent Flooring)
     const formatCurrency = (val) => '£' + Math.floor(val).toLocaleString();
-    const formatDiff = (val) => (val >= 0 ? '+£' : '-£') + Math.abs(Math.floor(val)).toLocaleString();
+    const formatDiff = (val) => (val >= 0 ? '+£' : '-£') + Math.floor(Math.abs(val)).toLocaleString();
 
     document.getElementById('res_gross_base').textContent = formatCurrency(salary);
     document.getElementById('res_gross_sac').textContent = formatCurrency(adjustedSalary);

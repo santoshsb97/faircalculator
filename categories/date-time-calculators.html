@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Date & Time Calculators - FairCalculator</title>
+    <meta name="robots" content="index, follow" />
     <meta name="description"
         content="Calculate age, date differences, business days, and time durations with our free online tools. Navigate complex calendar math and project timelines.">
 
-    <link rel="canonical" href="https://www.faircalculator.com/categories/date-time-calculators">
+    <link rel="canonical" href="https://www.faircalculator.com/categories/date-time-calculators" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../assets/css/style.css" as="style">
@@ -58,6 +59,28 @@
       ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/categories/date-time-calculators" />
+    <meta property="og:title" content="Date &amp; Time Calculators - FairCalculator" />
+    <meta property="og:description" content="Calculate age, date differences, business days, and time durations with our free online tools. Navigate complex calendar math and project timelines." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/categories/date-time-calculators" />
+    <meta name="twitter:title" content="Date &amp; Time Calculators - FairCalculator" />
+    <meta name="twitter:description" content="Calculate age, date differences, business days, and time durations with our free online tools. Navigate complex calendar math and project timelines." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Date & Time Calculators - FairCalculator",
+  "url": "https://www.faircalculator.com/categories/date-time-calculators",
+  "description": "Calculate age, date differences, business days, and time durations with our free online tools. Navigate complex calendar math and project timelines."
+}
+    </script>
 </head>
 
 <body>
@@ -65,47 +88,75 @@
     <!-- Header -->
     <header class="header">
         <div class="container header-inner">
-            <a href="../index.html" class="logo">FairCalculator</a>
+            <div class="logo">
+                <a href="../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
 
             <div class="header-search">
                 <input type="text" id="searchInput" class="search-input"
-                    placeholder="Search tools (e.g. Mortgage, BMI)..." aria-label="Search">
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
             </div>
 
-            <button class="menu-btn" id="menuToggle">
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </header>
 
-    <!-- Category Bar -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="../index.html">All</a></li>
-                <li><a href="finance-calculators">Financial Tools</a></li>
-                <li><a href="math-calculators">Math Calculators</a></li>
-                <li><a href="health-calculators">Health & Fitness</a></li>
-                <!-- Active State for Date -->
-                <li><a href="date-time-calculators"
-                        style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">Date & Time</a></li>
-                <li><a href="unit-converters">Unit Converters</a></li>
+                <li><a href="../">All</a></li>
+                <li><a href="../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../categories/date-time-calculators.html" class="active">📅 Date & Time</a></li>
+                <li><a href="../categories/unit-converters.html">🔄 Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../index.html#calculators">All Calculators</a></li>
-                <li><a href="../about.html">About</a></li>
-                <li><a href="../contact.html">Contact</a></li>
+                <li><a href="../">🏠 Home</a></li>
+                <li><a href="../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../about.html">ℹ️ About Us</a></li>
+                <li><a href="../contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
+
+    
+
+    
+
+    <!-- Category Bar -->
+    
+
+    <!-- Mobile Menu -->
+    
 
     <!-- Main Content -->
     <main class="main-content">
@@ -129,10 +180,7 @@
             </div>
 
             <!-- Search Results Container -->
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <h2 class="section-header">Search Results</h2>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
+            
 
             <!-- Date Tools Grid -->
             <h2 class="section-header">Date & Time Tools List</h2>
@@ -247,30 +295,35 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Simple, fast, and accurate online calculators.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Quick Links</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../">Home</a></li>
+                        <li><a href="../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../categories/health-calculators.html">Health Tools</a></li>
+                        <li><a href="../about.html">About Us</a></li>
                         <li><a href="../contact.html">Contact</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4>Legal</h4>
                     <ul>
-                        <li><a href="../legal/privacy-policy.html">Privacy</a></li>
-                        <li><a href="../legal/terms-of-service.html">Terms</a></li>
+                        <li><a href="../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

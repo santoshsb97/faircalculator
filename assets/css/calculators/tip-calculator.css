@@ -1,6 +1,6 @@
 :root {
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
     --bg-light: #f8fafc;
     --card-bg: #ffffff;
     --text-main: #0f172a;
@@ -94,7 +94,7 @@ label {
     outline: none;
     border-color: var(--primary);
     background: #fff;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
 }
 
 /* Tip Buttons Grid */
@@ -222,17 +222,17 @@ label {
 }
 
 .per-person-row {
-    background: #eff6ff;
+    background: #e8f0fe;
     border: 1px solid #dbeafe;
 }
 
 .per-person-row .result-label {
-    color: #2563eb;
+    color: #1a73e8;
     font-weight: 700;
 }
 
 .per-person-row .result-value {
-    color: #2563eb;
+    color: #1a73e8;
 }
 
 /* SEO Content */

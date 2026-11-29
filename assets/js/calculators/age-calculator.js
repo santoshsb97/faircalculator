@@ -135,9 +135,9 @@ const AgeCalc = (() => {
 
         if (days < 0) {
             months--;
-            // Days in prev month relative to target
-            const copy = new Date(target.getFullYear(), target.getMonth(), 0);
-            days += copy.getDate();
+            // Days in prev month relative to target; clamp so short months (e.g. Feb) never produce negative days
+            const prevMonthDays = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+            days = target.getDate() + Math.max(0, prevMonthDays - birth.getDate());
         }
         if (months < 0) {
             years--;
@@ -227,7 +227,7 @@ const AgeCalc = (() => {
         els.valHours.textContent = totals.totalHours.toLocaleString();
 
         if (nextBday.isToday) {
-            els.nextText.textContent = "Happy Birthday! ‚";
+            els.nextText.textContent = "Happy Birthday! 🎉";
             els.nextSub.textContent = "It's today!";
         } else {
             els.nextText.textContent = `${nextBday.diffDays} Days`;

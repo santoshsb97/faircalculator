@@ -44,13 +44,13 @@
 
 .mc-tab.active {
     background: #fff;
-    color: #2563eb;
-    border-bottom: 3px solid #2563eb;
+    color: #1a73e8;
+    border-bottom: 3px solid #1a73e8;
 }
 
 .mc-tab:hover:not(.active) {
     background: rgba(255, 255, 255, 0.7);
-    color: #1e40af;
+    color: #1557b0;
 }
 
 /* ── Quick Presets ───────────────────────────── */
@@ -81,9 +81,9 @@
 }
 
 .mc-preset-btn:hover {
-    border-color: #2563eb;
-    background: #eff6ff;
-    color: #2563eb;
+    border-color: #1a73e8;
+    background: #e8f0fe;
+    color: #1a73e8;
 }
 
 /* ── Error ───────────────────────────────────── */
@@ -120,7 +120,7 @@
 }
 
 .mc-breakdown-card.mc-highlight .mc-breakdown-value {
-    color: #2563eb;
+    color: #1a73e8;
 }
 
 .mc-breakdown-card.mc-green .mc-breakdown-value {
@@ -128,7 +128,7 @@
 }
 
 .mc-breakdown-card.mc-purple .mc-breakdown-value {
-    color: #7c3aed;
+    color: #1a73e8;
 }
 
 /* ── Comparison Table ────────────────────────── */
@@ -169,7 +169,7 @@
 }
 
 .mc-comp-table .mc-highlight-row td {
-    background: #eff6ff !important;
+    background: #e8f0fe !important;
     color: #1e293b;
     font-weight: 700;
 }
@@ -258,7 +258,7 @@
 
     .mc-tab.active {
         border-bottom: none;
-        border-left: 3px solid #2563eb;
+        border-left: 3px solid #1a73e8;
     }
 
     /* H1: scale down on small screens */
@@ -325,7 +325,7 @@
 .mc-tab:focus,
 .mc-preset-btn:focus,
 .calc-action-btn:focus {
-    outline: 3px solid #2563eb;
+    outline: 3px solid #1a73e8;
     outline-offset: 2px;
 }
 

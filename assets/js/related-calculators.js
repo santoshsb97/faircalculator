@@ -1,69 +1,66 @@
+/* assets/js/related-calculators.js */
+
 document.addEventListener('DOMContentLoaded', function () {
     const relatedContainer = document.getElementById('related-calculators');
     if (!relatedContainer) return;
 
-    if (typeof calculatorsData === 'undefined') {
-        console.error('calculatorsData not loaded');
+    if (typeof calculatorsData === 'undefined' || !Array.isArray(calculatorsData)) {
         return;
     }
 
-    // Identify current page
     const currentPath = window.location.pathname;
-
-    // Robust matching strategy:
-    // Extract folder name from path (e.g. /calculators/savings-calculator/index.html -> savings-calculator)
     const pathSegments = currentPath.split('/').filter(s => s.length > 0);
+    if (pathSegments.length === 0) return;
 
     let currentFolder = '';
-    if (pathSegments.length > 0) {
-        if (pathSegments[pathSegments.length - 1].toLowerCase() === 'index.html') {
-            currentFolder = pathSegments[pathSegments.length - 2];
-        } else {
-            currentFolder = pathSegments[pathSegments.length - 1];
-        }
+    if (pathSegments[pathSegments.length - 1].toLowerCase() === 'index.html') {
+        if (pathSegments.length < 2) return;
+        currentFolder = pathSegments[pathSegments.length - 2];
+    } else {
+        currentFolder = pathSegments[pathSegments.length - 1];
     }
+    if (!currentFolder) return;
 
-    const currentCalc = calculatorsData.find(c => c.url.includes(currentFolder));
+    // Exact slug match (prevents 'age-calculator' matching 'mortgage-calculator')
+    const currentCalc = calculatorsData.find(c => {
+        const slug = (c.url || '').replace(/\/+$/, '').split('/').pop();
+        return slug === currentFolder;
+    });
 
-    // Fallback: If not found, maybe just show random ones? But let's stick to category if possible.
     if (!currentCalc) return;
 
     const category = currentCalc.category;
-
-    // Filter related
-    const related = calculatorsData.filter(c =>
+    let related = calculatorsData.filter(c =>
         c.category === category &&
-        c.name !== currentCalc.name // Exclude self
+        c.name !== currentCalc.name
     );
 
-    // Shuffle and pick 4
-    const shuffled = related.sort(() => 0.5 - Math.random());
-    const selected = shuffled.slice(0, 4);
+    // If a small category (e.g. Health with 2 tools) has fewer than 4, keep category tools first
+    // Unbiased Fisher-Yates shuffle
+    for (let i = related.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [related[i], related[j]] = [related[j], related[i]];
+    }
 
+    const selected = related.slice(0, 4);
     if (selected.length === 0) return;
 
-    // Render content
+    const rootPrefix = (typeof ROOT_PATH !== 'undefined') ? ROOT_PATH : '../../';
+
     let html = `
-        <div class="container" style="margin-top: 60px; padding-top: 40px; border-top: 1px solid #e2e8f0;">
+        <div class="container related-section">
             <div class="section-header">
-                <h3><i class="fas fa-random" style="margin-right:10px; color:#64748b;"></i> Related Calculators</h3>
+                <h3><i class="fas fa-th-large" style="margin-right:8px; color:var(--primary);"></i> Related Calculators</h3>
             </div>
             <div class="grid">
     `;
 
     selected.forEach(calc => {
-        // Construct relative path from current page (inside calculators/X/) back to root then to target
-        // current page is at root/calculators/X/index.html
-        // target is at root/calculators/Y/index.html
-        // absolute relative path: ../../calculators/Y/index.html
-
-        // Ensure calc.url doesn't start with /
-        const infoUrl = calc.url.startsWith('/') ? calc.url.substring(1) : calc.url;
-
+        const infoUrl = (calc.url || '').replace(/^\/+/, '').replace(/\/+$/, '');
         html += `
-            <a href="../../${infoUrl.endsWith('/') ? infoUrl.slice(0, -1) : infoUrl}" class="card">
-                <h3><i class="fas ${calc.icon}" style="color: #2563eb; margin-right: 8px;"></i> ${calc.name}</h3>
-                <p>${calc.desc}</p>
+            <a href="${rootPrefix}${infoUrl}" class="card">
+                <h3><i class="fas ${calc.icon || 'fa-calculator'}"></i> ${calc.name || ''}</h3>
+                <p>${calc.desc || ''}</p>
             </a>
         `;
     });

@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Disclaimer - Important information about using FairCalculator tools. Understand the educational nature of our calculators and the need for expert verification.">
-    <link rel="canonical" href="https://www.faircalculator.com/legal/disclaimer.html">
+    <link rel="canonical" href="https://www.faircalculator.com/legal/disclaimer.html" />
     <title>Disclaimer - FairCalculator</title>
+    <meta name="robots" content="index, follow" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../assets/css/style.css" as="style">
@@ -34,18 +35,53 @@
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, "clarity", "script", "udqk27trde");
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/legal/disclaimer.html" />
+    <meta property="og:title" content="Disclaimer - FairCalculator" />
+    <meta property="og:description" content="Disclaimer - Important information about using FairCalculator tools. Understand the educational nature of our calculators and the need for expert verification." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/legal/disclaimer.html" />
+    <meta name="twitter:title" content="Disclaimer - FairCalculator" />
+    <meta name="twitter:description" content="Disclaimer - Important information about using FairCalculator tools. Understand the educational nature of our calculators and the need for expert verification." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Disclaimer - FairCalculator",
+  "url": "https://www.faircalculator.com/legal/disclaimer.html",
+  "description": "Disclaimer - Important information about using FairCalculator tools. Understand the educational nature of our calculators and the need for expert verification."
+}
+    </script>
 </head>
 
 <body>
     <!-- Header containing Logo and Search Bar -->
     <header class="header">
         <div class="container header-inner">
-            <h1 class="logo"><a href="../index.html" style="color: var(--primary);">FairCalculator</a></h1>
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
 
             <div class="header-search">
                 <input type="text" id="searchInput" class="search-input"
-                    placeholder="Search tools (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
             </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
 
             <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
                 <i class="fas fa-bars"></i>
@@ -53,32 +89,49 @@
         </div>
     </header>
 
-    <!-- Sticky Category Filter -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="../index.html">All</a></li>
-                <li><a href="../categories/finance-calculators.html">Financial Tools</a></li>
-                <li><a href="../categories/math-calculators.html">Math Calculators</a></li>
-                <li><a href="../categories/health-calculators.html">Health & Fitness</a></li>
-                <li><a href="../categories/date-time-calculators.html">Date & Time</a></li>
-                <li><a href="../categories/unit-converters.html">Unit Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../index.html#calculators">All Calculators</a></li>
-                <li><a href="../about.html">About Us</a></li>
-                <li><a href="../contact.html">Contact</a></li>
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
+
+    
+
+    
+
+    <!-- Sticky Category Filter -->
+    
+
+    <!-- Mobile Menu Overlay -->
+    
 
     <div class="main-layout">
         <main class="main-content" style="max-width: 900px; margin: 0 auto; grid-column: 1 / -1;">
@@ -201,39 +254,35 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>
-                        Simple, fast, and accurate online calculators for finance, math, health, and daily life
-                        problems.
-                    </p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
-
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../about.html">About Us</a></li>
-                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
+                        <li><a href="../../about.html">About Us</a></li>
+                        <li><a href="../../contact.html">Contact</a></li>
                     </ul>
                 </div>
-
                 <div>
                     <h4>Legal</h4>
                     <ul>
-                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="terms-of-service.html">Terms of Service</a></li>
-                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
-                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

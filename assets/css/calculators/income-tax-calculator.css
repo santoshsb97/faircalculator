@@ -85,7 +85,7 @@ select.input-field:focus {
 }
 
 .calc-action-btn:hover {
-    background: var(--primary-hover, #2563eb);
+    background: var(--primary-hover, #1a73e8);
     transform: translateY(-2px);
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
@@ -193,7 +193,7 @@ select.input-field:focus {
 }
 
 .dot.fica {
-    background: #3b82f6;
+    background: #1a73e8;
 }
 
 .chart-wrapper {
@@ -212,7 +212,7 @@ select.input-field:focus {
     --fica: 0%;
     background: conic-gradient(#ef4444 0% var(--fed),
             #f59e0b var(--fed) var(--state),
-            #3b82f6 var(--state) var(--fica),
+            #1a73e8 var(--state) var(--fica),
             #10b981 var(--fica) 100%);
     transition: --fed 0.8s ease, --state 0.8s ease, --fica 0.8s ease;
 }

@@ -9,7 +9,7 @@
     position: absolute;
     top: -40px;
     left: 0;
-    background: #2563eb;
+    background: #1a73e8;
     color: white;
     padding: 8px 16px;
     text-decoration: none;
@@ -75,9 +75,9 @@
 }
 
 .notification.info {
-    background: #eff6ff;
-    border-left-color: #3b82f6;
-    color: #1e40af;
+    background: #e8f0fe;
+    border-left-color: #1a73e8;
+    color: #1557b0;
 }
 
 .notification-icon {
@@ -169,15 +169,15 @@
 }
 
 .tool-tab:focus {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1a73e8;
     outline-offset: 2px;
 }
 
 .tool-tab.active {
     background: #fff;
-    color: #2563eb;
+    color: #1a73e8;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 2px 8px rgba(26, 115, 232, 0.12);
 }
 
 .tool-tab:active {
@@ -261,8 +261,8 @@
 .input-with-unit input:focus,
 .input-with-unit select:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
 }
 
 .input-with-unit input:invalid:not(:placeholder-shown) {
@@ -307,11 +307,11 @@
 
 .tooltip-icon:hover,
 .tooltip-icon:focus {
-    color: #2563eb;
+    color: #1a73e8;
 }
 
 .tooltip-icon:focus {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1a73e8;
     outline-offset: 2px;
     border-radius: 50%;
 }
@@ -327,7 +327,7 @@
 }
 
 .calc-action-btn {
-    background: #2563eb;
+    background: #1a73e8;
     color: white;
     border: none;
     padding: 14px 28px;
@@ -341,9 +341,9 @@
 }
 
 .calc-action-btn:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: #1557b0;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
 }
 
 .calc-action-btn:active:not(:disabled) {
@@ -351,7 +351,7 @@
 }
 
 .calc-action-btn:focus {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1a73e8;
     outline-offset: 2px;
 }
 
@@ -412,7 +412,7 @@
 }
 
 .calc-reset-btn:focus {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1a73e8;
     outline-offset: 2px;
 }
 
@@ -451,7 +451,7 @@
     background: #f8fafc;
     padding: 15px;
     border-radius: 8px;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid #1a73e8;
     position: relative;
     transition: all 0.2s ease;
 }
@@ -481,7 +481,7 @@
 }
 
 .highlight {
-    color: #2563eb;
+    color: #1a73e8;
     font-weight: 700;
     font-size: 20px;
 }
@@ -511,7 +511,7 @@
 
 .copy-btn:hover {
     background: #cbd5e1;
-    color: #2563eb;
+    color: #1a73e8;
 }
 
 .copy-btn:active {
@@ -519,7 +519,7 @@
 }
 
 .copy-btn:focus {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1a73e8;
     outline-offset: 2px;
     opacity: 1;
 }
@@ -543,9 +543,9 @@
 }
 
 .example-box {
-    background: #eff6ff;
+    background: #e8f0fe;
     border: 1px solid #bfdbfe;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid #1a73e8;
     padding: 20px;
     border-radius: 8px;
     margin: 30px 0;
@@ -553,19 +553,19 @@
 
 .example-box h3 {
     margin-top: 0;
-    color: #2563eb;
+    color: #1a73e8;
     font-size: 1.1rem;
     margin-bottom: 10px;
 }
 
 .example-box p {
     margin-bottom: 10px;
-    color: #1e40af;
+    color: #1557b0;
 }
 
 .example-box ul {
     margin: 10px 0 0 20px;
-    color: #1e40af;
+    color: #1557b0;
 }
 
 .example-box li {
@@ -731,7 +731,7 @@
     }
 
     .calc-action-btn:active:not(:disabled) {
-        background: #1e40af;
+        background: #1557b0;
     }
 
     .calc-reset-btn:active {
@@ -803,14 +803,14 @@
 
 @media (prefers-contrast: high) {
     .tool-tab.active {
-        border: 2px solid #2563eb;
+        border: 2px solid #1a73e8;
     }
 
     .calc-action-btn {
-        border: 2px solid #1d4ed8;
+        border: 2px solid #1557b0;
     }
 
     .result-item {
-        border: 1px solid #2563eb;
+        border: 1px solid #1a73e8;
     }
 }

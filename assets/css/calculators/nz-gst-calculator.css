@@ -1,9 +1,9 @@
 /* assets/css/calculators/gst-calculator.css */
 
 :root {
-    --primary: #2563eb;
+    --primary: #1a73e8;
     /* Professional blue */
-    --primary-hover: #1d4ed8;
+    --primary-hover: #1557b0;
     --india-saffron: #FF9933;
     --india-white: #FFFFFF;
     --india-green: #138808;
@@ -94,7 +94,7 @@
     outline: none;
     border-color: var(--primary);
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
 }
 
 /* Percentage Buttons */
@@ -148,7 +148,7 @@
 .equation-item .total-value {
     font-size: clamp(1.2rem, 4vw, 2.2rem);
     font-weight: 800;
-    color: #2563eb;
+    color: #1a73e8;
     white-space: nowrap;
 }
 
@@ -211,9 +211,9 @@
 
 .mode-card.active {
     border-color: var(--primary);
-    background: #eff6ff;
+    background: #e8f0fe;
     color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
 }
 
 .mode-card h4 {
@@ -244,13 +244,13 @@
     cursor: pointer;
     transition: transform 0.2s, background 0.2s;
     font-family: 'Inter', sans-serif;
-    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 4px 6px rgba(26, 115, 232, 0.25);
 }
 
 .calc-action-btn:hover {
     background: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 8px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 6px 8px rgba(26, 115, 232, 0.3);
 }
 
 /* Result Section */
@@ -571,7 +571,7 @@
 .step-number {
     width: 40px;
     height: 40px;
-    background: #eff6ff;
+    background: #e8f0fe;
     color: var(--primary);
     border-radius: 50%;
     display: flex;

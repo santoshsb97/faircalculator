@@ -13,14 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalDisplay = document.getElementById('totalAmount');
     const modeSelect = document.getElementById('mode');
 
-    // Search Logic
-    const searchInput = document.getElementById('searchInput');
-    const toolContainer = document.getElementById('tool-container');
-    if (searchInput && toolContainer) {
-        searchInput.addEventListener('input', (e) => {
-            toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-        });
-    }
 
     /**
      * Format Number as AUD
@@ -43,6 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const mode = modeSelect.value;
 
         if (isNaN(amount) || isNaN(rate) || amount < 0 || rate < 0) {
+            netDisplay.textContent = formatMoney(0);
+            gstDisplay.textContent = formatMoney(0);
+            totalDisplay.textContent = formatMoney(0);
             return;
         }
 
@@ -66,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         totalDisplay.textContent = formatMoney(totalAmount);
 
         // Scroll on mobile
-        if (window.innerWidth < 768) {
+        if (resultContainer && window.innerWidth < 768) {
             resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     }

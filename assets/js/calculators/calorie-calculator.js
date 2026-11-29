@@ -15,14 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const resLoss = document.getElementById('resLoss');
             const resGain = document.getElementById('resGain');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // --- 1. Render Inputs ---
             function renderHeightInputs() {
@@ -64,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const unit = heightUnitSelect.value;
                 const v1 = parseFloat(document.getElementById('h_val1')?.value || 0);
                 const v2 = parseFloat(document.getElementById('h_val2')?.value || 0);
+                if (v1 < 0 || v2 < 0) return -1;
 
                 if (unit === 'cm') return v1;
                 if (unit === 'ft_in') return ((v1 * 12) + v2) * 2.54;
@@ -73,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             function getWeightKg() {
                 const unit = weightUnitSelect.value;
                 const v1 = parseFloat(document.getElementById('w_val1')?.value || 0);
+                if (v1 < 0) return -1;
 
                 if (unit === 'kg') return v1;
                 if (unit === 'lb') return v1 * 0.453592;
@@ -89,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const weightKg = getWeightKg();
 
                 // Validation
-                if (isNaN(age) || age <= 0 || heightCm <= 0 || weightKg <= 0) {
+                if (isNaN(age) || age <= 0 || isNaN(activity) || heightCm <= 0 || weightKg <= 0) {
                     alert('Please enter valid positive numbers for all fields.');
                     return;
                 }
@@ -103,12 +97,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     bmr -= 161;
                 }
 
-                const tdee = bmr * activity;
+                const tdee = Math.max(0, bmr * activity);
 
-                // Update UI
+                // Update UI (clamp below 0 for safety)
                 resMaintain.textContent = Math.round(tdee);
-                resLossMild.textContent = Math.round(tdee - 250);
-                resLoss.textContent = Math.round(tdee - 500);
+                resLossMild.textContent = Math.max(0, Math.round(tdee - 250));
+                resLoss.textContent = Math.max(0, Math.round(tdee - 500));
                 resGain.textContent = Math.round(tdee + 250);
 
                 resultContainer.style.display = 'block';

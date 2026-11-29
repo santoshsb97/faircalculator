@@ -7,6 +7,7 @@
 
         <!-- ✅ FIX: H1-aligned title for SEO -->
         <title>SIP Calculator India 2026 — Free Online Systematic Investment Plan Calculator</title>
+    <meta name="robots" content="index, follow" />
 
         <meta name="description"
             content="Free SIP Calculator India 2026. Calculate SIP returns instantly with Step-Up SIP support, donut chart breakdown, and monthly/yearly schedule. Built for Indian investors." />
@@ -19,7 +20,7 @@
         <meta property="og:title" content="Free SIP Calculator India 2026 — With Step-Up SIP" />
         <meta property="og:description"
             content="Calculate SIP returns, see wealth breakdown, and download your investment schedule. Free, accurate, made for Indian investors." />
-        <meta property="og:url" content="https://www.faircalculator.com/calculators/sip-calculator/" />
+        <meta property="og:url" content="https://www.faircalculator.com/calculators/sip-calculator" />
         <meta property="og:image" content="https://www.faircalculator.com/assets/og-sip-calculator.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Free SIP Calculator India 2026" />
@@ -89,11 +90,11 @@
                 --ink: #0F1923;
                 --ink-soft: #3A4A58;
                 --ink-muted: #7A8A96;
-                --accent: #2563eb;
-                --accent-light: #eff6ff;
+                --accent: #1a73e8;
+                --accent-light: #e8f0fe;
                 --gold: #f59e0b;
                 --gold-light: #fffbeb;
-                --surface: #f8fafc;
+                --surface: #f8f9fa;
                 --white: #FFFFFF;
                 --rule: #E2E8EC;
                 --danger-bg: #FFF7F0;
@@ -134,7 +135,7 @@
                 position: absolute;
                 inset: 0;
                 background:
-                    radial-gradient(ellipse 70% 80% at 80% 50%, rgba(37, 99, 235, 0.15), transparent),
+                    radial-gradient(ellipse 70% 80% at 80% 50%, rgba(26, 115, 232, 0.15), transparent),
                     radial-gradient(ellipse 50% 60% at 10% 80%, rgba(245, 158, 11, 0.1), transparent);
                 pointer-events: none;
             }
@@ -622,84 +623,103 @@
       ]
     }
     </script>
-    </head>
+        <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
+</head>
 
     <body>
-        <div id="reading-progress"></div>
-
         <!-- HEADER -->
         <header class="header">
-            <div class="container header-inner">
-                <a href="/" class="logo">FairCalculator</a>
-                <div class="header-search">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search tools..."
-                        aria-label="Search calculators" />
-                </div>
-                <button class="menu-btn" id="menuToggle" aria-label="Open menu">
-                    <i class="fas fa-bars"></i>
-                </button>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
             </div>
-        </header>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <nav class="category-bar" aria-label="Calculator categories">
+        <div class="container">
+            <ul id="category-list">
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html" class="active">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
+            <ul class="sidebar-list">
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    
+
+    
 
         <!-- CATEGORY BAR -->
-        <nav class="category-bar" aria-label="Calculator categories">
-            <div class="container">
-                <ul id="category-list">
-                    <li><a href="/">All</a></li>
-                    <li><a href="../../categories/finance-calculators"
-                            style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe;">Finance</a></li>
-                    <li><a href="../../categories/math-calculators">Math</a></li>
-                    <li><a href="../../categories/health-calculators">Health</a></li>
-                    <li><a href="../../categories/indian-calculators">Indian</a></li>
-                    <li><a href="../../categories/unit-converters">Converters</a></li>
-                </ul>
-            </div>
-        </nav>
+        
 
         <!-- MOBILE MENU -->
-        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-            <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
-            <div style="margin-top:40px;">
-                <ul class="sidebar-list">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="../../index.html#calculators">All Calculators</a></li>
-                    <li><a href="../../about.html">About</a></li>
-                    <li><a href="../../contact.html">Contact</a></li>
-                </ul>
-            </div>
-        </div>
+        
 
         <!-- ✅ HERO with H1 at top (SEO fix) -->
-        <div class="hero">
-            <div class="hero-inner">
-                <div class="hero-breadcrumb">
-                    <a href="/" style="color:inherit; text-decoration:none;">Home</a> <span>/</span>
-                    <a href="../../categories/finance-calculators"
-                        style="color:inherit; text-decoration:none;">Finance</a> <span>/</span>
-                    <a href="../../categories/indian-calculators"
-                        style="color:inherit; text-decoration:none;">INDIAN
-                        CALCULATORS</a> <span>/</span>
-                    SIP Calculator
-                </div>
-                <h1>Free <em>SIP Calculator</em> India 2026</h1>
-                <div class="hero-meta">
-                    <span class="byline">Updated March 2026 &nbsp;·&nbsp; With Step-Up SIP Support</span>
-                    <span class="pill pill-green">SEBI Compliant Formula</span>
-                    <span class="pill pill-gold">Free Tool</span>
-                </div>
-            </div>
-        </div>
+        
 
-        <main>
-            <div class="article-wrap">
-                <p class="lead" data-aos="fade-up">
-                    Whether you earn ₹20,000 or ₹2 Lakh a month, a SIP is the single most effective way
+        <main class="main-content">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/indian-calculators.html">Indian Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">SIP Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1>Free <em>SIP Calculator</em> India 2026</h1>
+    <p class="fc-tool-subtitle">Whether you earn ₹20,000 or ₹2 Lakh a month, a SIP is the single most effective way
                     to build real, long-term wealth in India — without needing to time the market or pick individual
-                    stocks.
-                </p>
-            </div>
+                    stocks.</p>
+</header>
 
-            <!-- ═══ THE CALCULATOR ═══ -->
+<!-- ═══ THE CALCULATOR ═══ -->
             <div class="calculator-container" id="tool-container">
                 <div class="sip-app-wrapper">
 
@@ -818,7 +838,7 @@
                                             <span class="legend-pct" id="chart-invested-percent">—</span>
                                         </div>
                                         <div
-                                            style="font-size:0.78rem; color:rgba(255,255,255,0.6); margin-bottom:10px; margin-left:18px;">
+                                            style="font-size:0.78rem; color:#5f6368; margin-bottom:10px; margin-left:18px;">
                                             <span id="chart-invested-amount">—</span>
                                         </div>
                                         <div class="donut-legend-item">
@@ -826,7 +846,7 @@
                                             <span>Returns</span>
                                             <span class="legend-pct" id="chart-returns-percent">—</span>
                                         </div>
-                                        <div style="font-size:0.78rem; color:rgba(255,255,255,0.6); margin-left:18px;">
+                                        <div style="font-size:0.78rem; color:#5f6368; margin-left:18px;">
                                             <span id="chart-returns-amount">—</span>
                                         </div>
                                     </div>
@@ -893,7 +913,8 @@
                 </div>
             </div>
 
-            <!-- ARTICLE CONTENT -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- ARTICLE CONTENT -->
             <div class="article-wrap article-content">
 
                 <!-- Descriptive H2 instead of duplicate H1 -->
@@ -1186,8 +1207,22 @@
                 </section>
 
                 <!-- FAQ -->
-                <section id="faq" data-aos="fade-up">
-                    <h2>Frequently Asked Questions</h2>
+                
+
+                <!-- DISCLAIMER -->
+                <div class="disclaimer">
+                    <p>⚠️ <strong>Disclaimer:</strong> Mutual Fund investments are subject to market risks. All
+                        calculations provided here are for educational purposes only and do not guarantee future
+                        returns. The SIP formula used is the standard ordinary annuity formula as recommended by
+                        AMFI India. Please consult a SEBI-registered financial advisor before investing. Read all
+                        scheme-related documents carefully.</p>
+                </div>
+
+            </div>
+</section>
+
+<section id="faq" class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+<h2>Frequently Asked Questions</h2>
 
                     <div class="faq-item">
                         <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
@@ -1264,51 +1299,49 @@
                                 simple e-KYC process.</p>
                         </div>
                     </div>
-                </section>
+</section>
 
-                <!-- DISCLAIMER -->
-                <div class="disclaimer">
-                    <p>⚠️ <strong>Disclaimer:</strong> Mutual Fund investments are subject to market risks. All
-                        calculations provided here are for educational purposes only and do not guarantee future
-                        returns. The SIP formula used is the standard ordinary annuity formula as recommended by
-                        AMFI India. Please consult a SEBI-registered financial advisor before investing. Read all
-                        scheme-related documents carefully.</p>
-                </div>
 
-            </div><!-- /.article-content -->
-        </main>
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
         <!-- FOOTER -->
         <footer class="footer">
-            <div class="container">
-                <div class="footer-grid">
-                    <div>
-                        <span
-                            style="font-weight:800;font-size:1.2rem;display:block;margin-bottom:10px;">FairCalculator</span>
-                        <p>Simple, fast, and accurate online calculators.</p>
-                    </div>
-                    <div>
-                        <h4>Quick Links</h4>
-                        <ul>
-                            <li><a href="/">Home</a></li>
-                            <li><a href="../../about.html">About</a></li>
-                            <li><a href="../../contact.html">Contact</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="../../legal/privacy-policy.html">Privacy</a></li>
-                            <li><a href="../../legal/terms-of-service.html">Terms</a></li>
-                            <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
-                        </ul>
-                    </div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
-                <div class="copyright">
-                    &copy; <span id="currentYear"></span> FairCalculator. All rights reserved.
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
+                        <li><a href="../../about.html">About Us</a></li>
+                        <li><a href="../../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
+                    </ul>
                 </div>
             </div>
-        </footer>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
+        </div>
+    </footer>
 
         <!-- SCRIPTS -->
         <script>
@@ -1316,8 +1349,11 @@
 
             // Reading progress bar
             window.addEventListener('scroll', () => {
-                const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
-                document.getElementById('reading-progress').style.width = progress + '%';
+                const rp = document.getElementById('reading-progress');
+                if (rp) {
+                    const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+                    rp.style.width = progress + '%';
+                }
             });
 
             // Slider gradient track — update as user drags
@@ -1344,7 +1380,8 @@
         </script>
 
         <script src="../../assets/js/data.js"></script>
-        <script src="../../assets/js/search.js"></script>
+        <script>var ROOT_PATH = '../../';</script>
+    <script src="../../assets/js/search.js"></script>
         <script src="../../assets/js/mobile-menu.js"></script>
         <!-- ✅ FIX: removed defer so calculateSIP() is available immediately -->
         <script src="../../assets/js/calculators/sip-calculator.js"></script>
@@ -1367,4 +1404,5 @@
                 y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
             })(window, document, "clarity", "script", "udqk27trde");
         </script>
-    </body>
+        <script src="../../assets/js/related-calculators.js" defer></script>
+</body>

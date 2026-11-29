@@ -145,8 +145,11 @@ document.addEventListener('DOMContentLoaded', function () {
      * Copy text to clipboard
      */
     function copyToClipboard(text, button) {
-        // Remove units and formatting for pure number
-        const cleanText = text.replace(/[^\d.-]/g, '');
+        // Extract leading numeric value (preserving scientific notation like 1.23e+15) or keep full text for durations
+        const trimmed = text.trim();
+        const numMatch = trimmed.match(/^-?\d+(?:,\d{3})*(?:\.\d+)?(?:e[+-]?\d+)?$/i) ||
+                         trimmed.match(/^(-?\d+(?:,\d{3})*(?:\.\d+)?(?:e[+-]?\d+)?)\s+[a-zA-Z/%]+$/i);
+        const cleanText = numMatch ? (numMatch[1] || numMatch[0]).replace(/,/g, '') : trimmed;
         
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(cleanText).then(() => {
@@ -406,6 +409,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function formatTime(seconds) {
         if (!isFinite(seconds) || seconds < 0) {
             return 'Invalid';
+        }
+        if (seconds > 0 && seconds < 1) {
+            return `${seconds.toFixed(2)}s`;
         }
 
         const days = Math.floor(seconds / 86400);

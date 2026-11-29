@@ -21,7 +21,7 @@
 .section-header-custom {
     text-align: center;
     margin-bottom: 2rem;
-    color: #ea580c;
+    color: #1557b0;
 }
 
 .section-header-custom h1 {
@@ -45,14 +45,14 @@
 
 /* Banners */
 .current-week-banner {
-    background: #fff7ed;
+    background: #e8f0fe;
     color: #c2410c;
     text-align: center;
     padding: 1rem;
     border-radius: 12px;
     font-weight: 700;
     margin-bottom: 2rem;
-    border: 1px solid #fed7aa;
+    border: 1px solid #e8eaed;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -84,12 +84,12 @@
 }
 
 .week-tab-btn:hover {
-    color: #ea580c;
+    color: #1557b0;
     background: #fffafa;
 }
 
 .week-tab-btn.active {
-    color: #ea580c;
+    color: #1557b0;
 }
 
 .week-tab-btn.active::after {
@@ -99,7 +99,7 @@
     left: 0;
     width: 100%;
     height: 3px;
-    background: #f97316;
+    background: #1a73e8;
     border-radius: 50px;
 }
 
@@ -152,8 +152,8 @@
 
 .select-row select:focus {
     outline: none;
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
     background-color: #fff;
 }
 
@@ -170,8 +170,8 @@
 
 .input-field:focus {
     outline: none;
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
     background-color: #fff;
 }
 
@@ -200,7 +200,7 @@
     padding: 1rem;
     border: none;
     border-radius: 50px;
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
     color: white;
     font-size: 1.1rem;
     font-weight: 700;
@@ -208,7 +208,7 @@
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: transform 0.1s, box-shadow 0.2s;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -217,7 +217,7 @@
 
 .calculate-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
+    box-shadow: 0 6px 16px rgba(26, 115, 232, 0.4);
 }
 
 .calculate-btn:active {
@@ -227,7 +227,7 @@
 /* Results Display */
 .results-wrapper {
     margin-top: 2.5rem;
-    border-top: 2px dashed #fed7aa;
+    border-top: 2px dashed #e8eaed;
     padding-top: 2.5rem;
     display: none;
     animation: slideDown 0.4s ease-out;
@@ -239,8 +239,8 @@
 
 .main-result {
     text-align: center;
-    background: #fff7ed;
-    border: 1px solid #ffedd5;
+    background: #e8f0fe;
+    border: 1px solid #c5d9f8;
     padding: 2.5rem;
     border-radius: 12px;
     margin-bottom: 2rem;
@@ -315,17 +315,17 @@
 
 /* Quick Answer Box */
 .quick-answer-box {
-    background: #eef2ff;
-    border-left: 4px solid #f97316;
+    background: #e8f0fe;
+    border-left: 4px solid #1a73e8;
     padding: 15px;
     margin: 15px 0;
     border-radius: 4px;
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.15);
     font-size: 1.05rem;
 }
 
 .quick-answer-box h3 {
-    color: #f97316;
+    color: #1a73e8;
     margin-top: 0;
 }
 

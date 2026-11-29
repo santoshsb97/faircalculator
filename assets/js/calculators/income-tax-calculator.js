@@ -159,9 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Some states (like NY, CA) have specific married tables, but doubling is the standard "estimator" approximation
         let adjustedBrackets = brackets;
         if (status === 'married') {
-            // Deep copy and double specific limits (simplified)
-            // Note: Many states simply double the widths.
-            if (['AL', 'AZ', 'CA', 'CT', 'HI', 'ID', 'KS', 'LA', 'ME', 'NE', 'NM', 'NY', 'OK', 'OR', 'RI', 'UT', 'VT'].includes(state)) {
+            if (['AL', 'CA', 'CT', 'DE', 'HI', 'KS', 'LA', 'MD', 'ME', 'MN', 'MO', 'ND', 'NE', 'NJ', 'NM', 'NY', 'OK', 'OR', 'RI', 'VA', 'VT', 'WI', 'WV'].includes(state)) {
                 adjustedBrackets = brackets.map(b => [b[0] === Infinity ? Infinity : b[0] * 2, b[1]]);
             }
         }
@@ -240,10 +238,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const status = filingStatus.value;
-        const state = stateSelect.value;
-        const useDeduction = deductions.checked;
-        const earners = parseInt(earnersInput.value || 1, 10);
+        const status = filingStatus ? filingStatus.value : 'single';
+        const state = stateSelect ? stateSelect.value : 'none';
+        const useDeduction = deductions ? deductions.checked : true;
+        const earners = Math.max(1, parseInt(earnersInput ? earnersInput.value : '1', 10) || 1);
 
         const deductionAmount = useDeduction ? standardDeductions[status] : 0;
         const taxableIncome = Math.max(0, income - deductionAmount);

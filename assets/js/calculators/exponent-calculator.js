@@ -13,14 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const expansionElement = document.getElementById('expansion');
             const sciDisplay = document.getElementById('scientificDisplay');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             calculateBtn.addEventListener('click', () => {
                 const base = parseFloat(baseInput.value);
@@ -40,10 +32,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Calculation
                 const result = Math.pow(base, exponent);
 
+                if (isNaN(result)) {
+                    resultElement.textContent = "Complex / Non-Real";
+                    equationElement.innerHTML = `${base}<sup>${exponent}</sup> = Not a real number`;
+                    expansionElement.textContent = "A negative base raised to a fractional exponent has no real-number solution.";
+                    sciDisplay.style.display = 'none';
+                    resultContainer.style.display = 'block';
+                    return;
+                }
+
                 if (!isFinite(result)) {
-                    resultElement.textContent = "Infinity";
-                    equationElement.textContent = `${base}^${exponent} = Infinity`;
-                    expansionElement.textContent = "Number is too large to display.";
+                    const infText = result < 0 ? "-Infinity" : "Infinity";
+                    resultElement.textContent = infText;
+                    equationElement.innerHTML = `${base}<sup>${exponent}</sup> = ${infText}`;
+                    expansionElement.textContent = "Number exceeds floating-point range.";
                     sciDisplay.style.display = 'none';
                     resultContainer.style.display = 'block';
                     return;

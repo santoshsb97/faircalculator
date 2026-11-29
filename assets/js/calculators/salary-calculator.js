@@ -20,14 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const donutChart = document.getElementById('donutChart');
             const donutPercent = document.getElementById('donutPercent');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // Format Money Helper
             const formatMoney = (amount) => {
@@ -45,8 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const hoursPerWeek = parseFloat(hoursPerWeekInput.value);
                 const daysPerWeek = parseFloat(daysPerWeekInput.value);
 
-                if (isNaN(amount) || isNaN(hoursPerWeek) || isNaN(daysPerWeek) || amount < 0 || hoursPerWeek <= 0 || daysPerWeek <= 0) {
-                    alert('Please enter valid positive numbers.');
+                if (isNaN(amount) || isNaN(hoursPerWeek) || isNaN(daysPerWeek) || amount < 0 || hoursPerWeek <= 0 || hoursPerWeek > 168 || daysPerWeek <= 0 || daysPerWeek > 7) {
+                    alert('Please enter valid numbers (hours/week: 1–168, days/week: 1–7).');
                     return;
                 }
 

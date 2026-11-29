@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Free Gold Loan Solver. Use our fast, accurate tool for finance and loan calculations. Get precise results and expert guidance on Fair Calculator.">
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/gold-loan-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/gold-loan-calculator" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -14,9 +14,10 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         as="style">
     <title>Gold Loan EMI Calculator - US Gold Loan Estimator</title>
+    <meta name="robots" content="index, follow" />
 
     <!-- 1. GLOBAL ASSETS -->
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/calculators/gold-loan-calculator.css">
 
@@ -67,66 +68,146 @@
       ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/gold-loan-calculator" />
+    <meta property="og:title" content="Gold Loan EMI Calculator - US Gold Loan Estimator" />
+    <meta property="og:description" content="Free Gold Loan Solver. Use our fast, accurate tool for finance and loan calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/gold-loan-calculator" />
+    <meta name="twitter:title" content="Gold Loan EMI Calculator - US Gold Loan Estimator" />
+    <meta name="twitter:description" content="Free Gold Loan Solver. Use our fast, accurate tool for finance and loan calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is gold loan eligibility calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lenders calculate the value of pure gold (Weight × Karat/24 × Gold Price per Gram) and apply the Loan-to-Value (LTV) ratio—typically up to 75%—to determine your maximum loan amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does gold purity affect my loan amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Higher purity gold (such as 22K or 24K) has a higher gold content per gram, increasing the appraised collateral value and eligible loan principal compared to 18K gold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the gold loan repayment schedule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Show Amortization Schedule to review monthly principal and interest splits, or use Export CSV to download the complete repayment table."
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
     <!-- 3. HEADER -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <div class="header-search"><input type="text" id="searchInput" class="search-input"
-                    placeholder="Search tools..."></div>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- 4. CATEGORY BAR -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="/">All</a></li>
-                <li><a href="../../categories/finance-calculators"
-                        style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">Finance</a></li>
-                <li><a href="../../categories/math-calculators">Math</a></li>
-                <li><a href="../../categories/health-calculators">Health</a></li>
-                <li><a href="../../categories/date-time-calculators">Date</a></li>
-                <li><a href="../../categories/unit-converters">Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html" class="active">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="../../index.html#calculators">All Calculators</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../../contact.html">Contact</a></li>
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
 
+    
+
+    
+
+    <!-- 4. CATEGORY BAR -->
+    
+
+    <!-- Mobile Menu -->
+    
+
     <!-- 5. MAIN CONTENT -->
     <main class="main-content">
-        <div class="container">
-            <!-- Breadcrumbs -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-                <a href="/" style="text-decoration: underline;">Home</a> /
-                <a href="../../categories/finance-calculators" style="text-decoration: underline;">Finance</a> /
-                <span style="font-weight: 600; color: #0f172a;">Gold Loan Estimator</span>
-            </div>
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/finance-calculators.html">Financial Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Gold Loan Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-coins"></i> Gold Loan EMI Estimator</h1>
+    <p class="fc-tool-subtitle">Free Gold Loan Solver. Use our fast, accurate tool for finance and loan calculations. Get precise results and expert guidance on Fair Calculator.</p>
+</header>
 
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <div class="section-header">Search Results</div>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
-
+<div class="container">
             <div class="gold-widget-container" id="tool-container">
-                <h1 class="section-header" style="justify-content:center; font-size: 2rem; margin-bottom: 30px;">
-                    <i class="fas fa-coins" style="color: #D4AF37; margin-right: 15px;"></i> Gold Loan EMI Estimator
-                </h1>
+                
 
                 <div class="calculator-form">
                     <div class="gold-calc-form-grid">
@@ -209,14 +290,17 @@
                         </div>
                     </div>
                 </div>
+</div>
+</div>
 
-                <!-- SEO Content -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- SEO Content -->
                 <div class="info-section">
                     <h2><i class="fas fa-gem" style="color: #D4AF37; margin-right: 15px;"></i>Understanding Gold
                         Valuation</h2>
                     <p>Calculating the value of a gold loan isn't as simple as checking the daily ticker. Lenders look
                         at
-                        the "melt value" of your items�the intrinsic value of the gold if it were to be melted down and
+                        the "melt value" of your items—the intrinsic value of the gold if it were to be melted down and
                         purified. Our <strong>Gold Loan Estimator</strong> helps you approximate this by accounting for
                         weight, purity, and the current market spread.</p>
 
@@ -299,24 +383,46 @@
                         check of your gold. Always consult with a financial advisor before committing to a loan.
                     </div>
                 </div>
-            </div>
-        </div>
-        <div id="related-calculators"></div>
-    </main>
+</section>
+
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+<h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question">How is gold loan eligibility calculated?</div>
+                    <p class="faq-answer">Lenders calculate the value of pure gold (Weight × Karat/24 × Gold Price per Gram) and apply the Loan-to-Value (LTV) ratio—typically up to 75%—to determine your maximum loan amount.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Does gold purity affect my loan amount?</div>
+                    <p class="faq-answer">Yes. Higher purity gold (such as 22K or 24K) has a higher gold content per gram, increasing the appraised collateral value and eligible loan principal compared to 18K gold.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I export the gold loan repayment schedule?</div>
+                    <p class="faq-answer">Yes. Click Show Amortization Schedule to review monthly principal and interest splits, or use Export CSV to download the complete repayment table.</p>
+                </div>
+</section>
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- 6. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Simple, fast, and accurate online calculators.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -325,10 +431,13 @@
                     <h4>Legal</h4>
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">&copy; 2026 FairCalculator. All rights reserved.</div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

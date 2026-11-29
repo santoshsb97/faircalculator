@@ -13,14 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const formulaDisplayEl = document.getElementById('formulaDisplay');
             const stepDisplayEl = document.getElementById('stepDisplay');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // CONFIGURATION: 12 MODES
             const modes = {
@@ -42,16 +34,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 "3": { // Percentage Increase
                     labels: ['Original Value', 'New Value'],
                     placeholders: ['e.g., 50', 'e.g., 65'],
-                    calculate: (oldVal, newVal) => ((newVal - oldVal) / oldVal) * 100,
-                    formula: (oldVal, newVal) => `((${newVal} - ${oldVal}) / ${oldVal}) × 100`,
+                    calculate: (oldVal, newVal) => ((newVal - oldVal) / Math.abs(oldVal)) * 100,
+                    formula: (oldVal, newVal) => `((${newVal} - ${oldVal}) / |${oldVal}|) × 100`,
                     label: "Increase",
                     suffix: "%"
                 },
                 "4": { // Percentage Decrease
                     labels: ['Original Value', 'New Value'],
                     placeholders: ['e.g., 80', 'e.g., 60'],
-                    calculate: (oldVal, newVal) => ((oldVal - newVal) / oldVal) * 100,
-                    formula: (oldVal, newVal) => `((${oldVal} - ${newVal}) / ${oldVal}) × 100`,
+                    calculate: (oldVal, newVal) => ((oldVal - newVal) / Math.abs(oldVal)) * 100,
+                    formula: (oldVal, newVal) => `((${oldVal} - ${newVal}) / |${oldVal}|) × 100`,
                     label: "Decrease",
                     suffix: "%"
                 },
@@ -159,15 +151,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 if ((mode === "3" || mode === "4") && valA === 0) {
                     alert('Original value cannot be zero for % change.'); return;
                 }
+                if (mode === "5" && (valA + valB) === 0) {
+                    alert('The sum of Value 1 and Value 2 cannot be zero for percentage difference.'); return;
+                }
+                if (mode === "8" && valB === -100) {
+                    alert('Included percentage cannot be -100%.'); return;
+                }
+                if (mode === "11" && valB === 100) {
+                    alert('Discount percentage cannot be 100% (original price is undefined).'); return;
+                }
 
                 const result = config.calculate(valA, valB);
-                let resultString = parseFloat(result.toFixed(2));
+                const roundedResult = parseFloat(result.toFixed(2));
+                let resultString = String(roundedResult);
 
                 // Add suffix
                 if (config.suffix) {
                     resultString += config.suffix;
-                    // Add '+' sign for positive increase/change if applicable
-                    if ((mode === "3" || mode === "12") && result > 0) resultString = '+' + resultString;
+                    // Add '+' sign for positive increase/change if non-zero after rounding
+                    if ((mode === "3" || mode === "12") && roundedResult > 0) resultString = '+' + resultString;
                 }
 
                 // Update UI

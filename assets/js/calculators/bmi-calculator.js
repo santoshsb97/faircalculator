@@ -15,14 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const bmiMarker = document.getElementById('bmiMarker');
     const healthyRangeEl = document.getElementById('healthyRange');
 
-    // Search Hiding Logic
-    const searchInput = document.getElementById('searchInput');
-    const toolContainer = document.getElementById('tool-container');
-    if (searchInput && toolContainer) {
-        searchInput.addEventListener('input', (e) => {
-            toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-        });
-    }
 
     // Table Rows
     const rows = {
@@ -92,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const unit = heightUnitSelect.value;
         const val1 = parseFloat(document.getElementById('h_val1')?.value || 0);
         const val2 = parseFloat(document.getElementById('h_val2')?.value || 0);
+        if (val1 < 0 || val2 < 0) return -1;
 
         if (unit === 'cm') return val1 / 100;
         if (unit === 'ft_in') return ((val1 * 12) + val2) * 0.0254;
@@ -104,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const unit = weightUnitSelect.value;
         const val1 = parseFloat(document.getElementById('w_val1')?.value || 0);
         const val2 = parseFloat(document.getElementById('w_val2')?.value || 0);
+        if (val1 < 0 || val2 < 0) return -1;
 
         if (unit === 'kg') return val1;
         if (unit === 'lb') return val1 * 0.453592;
@@ -122,14 +116,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const maxLb = maxKg * 2.20462;
             return `${minLb.toFixed(0)} - ${maxLb.toFixed(0)} lbs`;
         } else if (unit === 'st_lb') {
-            const minTotalLbs = minKg * 2.20462;
-            const maxTotalLbs = maxKg * 2.20462;
+            const minRoundedLbs = Math.round(minKg * 2.20462);
+            const maxRoundedLbs = Math.round(maxKg * 2.20462);
 
-            const minSt = Math.floor(minTotalLbs / 14);
-            const minLbRem = Math.round(minTotalLbs % 14);
+            const minSt = Math.floor(minRoundedLbs / 14);
+            const minLbRem = minRoundedLbs % 14;
 
-            const maxSt = Math.floor(maxTotalLbs / 14);
-            const maxLbRem = Math.round(maxTotalLbs % 14);
+            const maxSt = Math.floor(maxRoundedLbs / 14);
+            const maxLbRem = maxRoundedLbs % 14;
 
             return `${minSt}st ${minLbRem}lb - ${maxSt}st ${maxLbRem}lb`;
         }
@@ -147,31 +141,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // BMI Formula
         const bmi = weightKg / (heightM * heightM);
-        const roundedBmi = bmi.toFixed(1);
+        const displayBmi = parseFloat(bmi.toFixed(1));
+        const roundedBmi = displayBmi.toFixed(1);
 
         // Highlight Table Row Logic
         // Reset all rows
-        Object.values(rows).forEach(r => r.classList.remove('active-row'));
+        Object.values(rows).forEach(r => { if (r) r.classList.remove('active-row'); });
 
         let category = '', color = '';
-        if (bmi < 18.5) {
+        if (displayBmi < 18.5) {
             category = 'Underweight'; color = '#3498db';
-            rows.under.classList.add('active-row');
-        } else if (bmi < 25) {
+            if (rows.under) rows.under.classList.add('active-row');
+        } else if (displayBmi < 25) {
             category = 'Normal Weight'; color = '#2ecc71';
-            rows.normal.classList.add('active-row');
-        } else if (bmi < 30) {
+            if (rows.normal) rows.normal.classList.add('active-row');
+        } else if (displayBmi < 30) {
             category = 'Overweight'; color = '#f1c40f';
-            rows.over.classList.add('active-row');
-        } else if (bmi < 35) {
+            if (rows.over) rows.over.classList.add('active-row');
+        } else if (displayBmi < 35) {
             category = 'Obesity Class I'; color = '#e67e22';
-            rows.obese1.classList.add('active-row');
-        } else if (bmi < 40) {
+            if (rows.obese1) rows.obese1.classList.add('active-row');
+        } else if (displayBmi < 40) {
             category = 'Obesity Class II'; color = '#e74c3c';
-            rows.obese2.classList.add('active-row');
+            if (rows.obese2) rows.obese2.classList.add('active-row');
         } else {
             category = 'Obesity Class III'; color = '#c0392b';
-            rows.obese3.classList.add('active-row');
+            if (rows.obese3) rows.obese3.classList.add('active-row');
         }
 
         // Healthy Range (18.5 - 24.9)

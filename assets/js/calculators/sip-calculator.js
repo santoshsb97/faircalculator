@@ -63,7 +63,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     timeInput.addEventListener('input', e => {
-        let val = parseInt(e.target.value);
+        if (e.target.value === '') return;
+        let val = parseInt(e.target.value, 10);
+        if (isNaN(val)) return;
+        if (val > 40) { val = 40; e.target.value = 40; }
+        if (val >= 1) {
+            timeSlider.value = val;
+            timeSlider.setAttribute('aria-valuenow', val);
+        }
+        calculateSIP();
+    });
+    timeInput.addEventListener('blur', e => {
+        let val = parseInt(e.target.value, 10);
         if (isNaN(val) || val < 1) val = 1;
         if (val > 40) val = 40;
         e.target.value = val;
@@ -100,6 +111,11 @@ document.addEventListener('DOMContentLoaded', () => {
         /* ── VALIDATION ────────────────────────────────────────── */
         if (P <= 0 || annualRate <= 0 || years <= 0) {
             showError('Please enter valid positive values for Monthly Investment, Return Rate, and Time Period.');
+            resetDisplay();
+            return;
+        }
+        if (stepUp < 0 || stepUp > 100) {
+            showError('Annual step-up percentage must be between 0% and 100%.');
             resetDisplay();
             return;
         }
@@ -205,21 +221,28 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ── SVG DONUT CHART ──────────────────────────────────────── */
     function updateDonut(invested, returns, total) {
         const donut = document.getElementById('donut-chart');
-        if (!donut || total <= 0) return;
+        if (!donut) return;
 
         const R = 54;
-        const CX = 64, CY = 64;
         const CIRC = 2 * Math.PI * R;
+        const invSlice = donut.querySelector('.donut-invested');
+        const retSlice = donut.querySelector('.donut-returns');
+        const label = donut.querySelector('.donut-label-main');
+        const sublabel = donut.querySelector('.donut-label-sub');
+
+        if (total <= 0) {
+            if (invSlice) invSlice.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+            if (retSlice) retSlice.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+            if (label) label.textContent = '₹0';
+            if (sublabel) sublabel.textContent = 'Total Value';
+            return;
+        }
+
         const invPct = invested / total;
         const retPct = returns / total;
 
         const invArc = invPct * CIRC;
         const retArc = retPct * CIRC;
-
-        const invSlice = donut.querySelector('.donut-invested');
-        const retSlice = donut.querySelector('.donut-returns');
-        const label = donut.querySelector('.donut-label-main');
-        const sublabel = donut.querySelector('.donut-label-sub');
 
         if (invSlice) {
             invSlice.setAttribute('stroke-dasharray', `${invArc} ${CIRC - invArc}`);
@@ -350,3 +373,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ── INITIAL CALC ─────────────────────────────────────────── */
     calculateSIP();
+});

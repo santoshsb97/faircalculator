@@ -133,10 +133,12 @@ function calcWeekDiff() {
 function calcWeekAdd() {
     const d1 = getFromSelects('add-start');
     if (isNaN(d1.getTime())) { alert("Invalid start date"); return; }
-    var num = parseInt(document.getElementById('add-num-weeks').value);
-    var op = document.querySelector('input[name="w-op"]:checked').value;
+    var num = parseInt(document.getElementById('add-num-weeks').value, 10);
+    var opEl = document.querySelector('input[name="w-op"]:checked');
+    var op = opEl ? opEl.value : 'add';
 
     if (isNaN(num)) num = 0;
+    if (num < 0) { alert("Please enter a non-negative number of weeks."); return; }
     var daysToAdd = num * 7;
     if (op === 'sub') daysToAdd = -daysToAdd;
 
@@ -166,14 +168,6 @@ document.querySelectorAll('.month-sel, .year-sel').forEach(sel => {
     });
 });
 
-// Search Hide Logic
-const searchInput = document.getElementById('searchInput');
-const toolContainer = document.getElementById('tool-container');
-if (searchInput && toolContainer) {
-    searchInput.addEventListener('input', (e) => {
-        toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-    });
-}
 
 window.addEventListener('load', () => {
     populateAllDropdowns();

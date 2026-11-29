@@ -7,14 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const donutChart = document.getElementById('donutChart');
             const donutText = document.getElementById('donutText');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // Calculation Logic
             calculateBtn.addEventListener('click', () => {
@@ -24,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const unit = document.getElementById('timeUnit').value;
                 const currency = document.getElementById('currency').value;
 
-                if (isNaN(P) || isNaN(R) || isNaN(T) || P <= 0 || T <= 0) {
+                if (isNaN(P) || isNaN(R) || isNaN(T) || P <= 0 || R < 0 || T <= 0) {
                     errorBox.style.display = 'block';
                     resultContainer.style.display = 'none';
                     return;
@@ -45,37 +37,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('interest').innerText = formatter.format(totalInterest);
 
                 // Chart Animation
-                let interestPercent = (totalInterest / totalAmount) * 100;
-                if (interestPercent > 100) interestPercent = 100; // Visual clamp
+                let interestPercent = totalAmount > 0 ? (totalInterest / totalAmount) * 100 : 0;
+                interestPercent = Math.max(0, Math.min(100, interestPercent));
 
                 requestAnimationFrame(() => {
                     donutChart.style.setProperty('--p', `${interestPercent}%`);
                 });
                 donutText.innerText = `${interestPercent.toFixed(1)}%`;
 
-                // Table Generation
+                // Table Generation (cap at 1200 periods to prevent UI freeze)
                 const tableBody = document.getElementById('breakdownTable');
-                tableBody.innerHTML = '';
-                const loops = Math.ceil(T);
+                const loops = Math.min(1200, Math.ceil(T));
                 const interestPerUnit = (P * R) / (unit === 'years' ? 100 : 1200);
+                const rowsHtml = [];
 
                 for (let i = 1; i <= loops; i++) {
                     let accInterest = interestPerUnit * i;
                     let label = `${unit === 'years' ? 'Year' : 'Month'} ${i}`;
 
-                    if (i === loops && T % 1 !== 0) {
-                        accInterest = totalInterest; // Precise total for partial last period
+                    if (i === loops && (T % 1 !== 0 || Math.ceil(T) > 1200)) {
+                        accInterest = totalInterest;
                         label = 'End';
                     }
 
-                    const row = `<tr>
+                    rowsHtml.push(`<tr>
                         <td>${label}</td>
                         <td>${formatter.format(P)}</td>
                         <td>${formatter.format(accInterest)}</td>
                         <td><strong>${formatter.format(P + accInterest)}</strong></td>
-                    </tr>`;
-                    tableBody.innerHTML += row;
+                    </tr>`);
                 }
+                tableBody.innerHTML = rowsHtml.join('');
 
                 resultContainer.style.display = 'block';
                 resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });

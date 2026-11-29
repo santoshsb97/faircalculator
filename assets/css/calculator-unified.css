@@ -1,0 +1,658 @@
+/* =========================================================
+   CLEAN LIGHT — UNIFIED CALCULATOR LAYOUT & CONTENT SYSTEM
+   Applied across all 55 calculator pages for 100% consistency
+   ========================================================= */
+
+.main-content {
+    padding: 24px 0 56px;
+}
+
+.main-content > .container {
+    max-width: var(--container, 1200px);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ── 1. Unified Centered Column Shell (920px) ── */
+.fc-page-shell,
+.fc-widget-shell,
+.fc-guide-card,
+.fc-faq-section,
+.main-content .age-calculator-wrapper,
+.main-content .bmi-widget-container,
+.main-content .cal-widget-container,
+.main-content .pct-widget-container,
+.main-content .abs-widget-container,
+.main-content .area-widget-container,
+.main-content .ci-widget-container,
+.main-content .discount-widget-container,
+.main-content .exp-widget-container,
+.main-content .fc-widget-container,
+.main-content .frequency-widget-container,
+.main-content .gold-widget-container,
+.main-content .gst-widget-container,
+.main-content .tax-widget-container,
+.main-content .inv-widget-container,
+.main-content .log-widget-container,
+.main-content .margin-widget-container,
+.main-content .mortgage-tool-wrapper,
+.main-content .ret-widget-container,
+.main-content .rmd-widget-container,
+.main-content .salary-widget-container,
+.main-content .savings-app-wrapper,
+.main-content .si-widget-container,
+.main-content .sq-widget-container,
+.main-content .system-widget-container,
+.main-content .temp-widget-container,
+.main-content .tip-widget-container,
+.main-content .vol-widget-container,
+.main-content .wavelength-widget-container,
+.main-content .calculator-widget-container,
+.main-content .calculator-wrapper,
+.main-content .calculator-container,
+.main-content .neo-calculator-container,
+.main-content .sdlt-calculator-wrapper,
+.main-content .sac-calculator-wrapper,
+.main-content .us-transfer-tax-wrapper,
+.main-content .emi-app-wrapper,
+.main-content .sip-app-wrapper,
+.main-content .ssy-app-wrapper,
+.main-content .rd-app-wrapper,
+.main-content .featured-calculator {
+    max-width: 920px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Remove redundant reading progress bars & prevent AOS scroll-hide bugs */
+#reading-progress {
+    background: var(--primary, #1a73e8) !important;
+    height: 3px !important;
+}
+
+.main-content [data-aos="fade-up"] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* ── 2. Unified Breadcrumb ── */
+.fc-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 920px;
+    margin: 0 auto 18px;
+    font-size: 0.85rem;
+    color: var(--text-muted, #5f6368);
+}
+
+.fc-breadcrumb a {
+    color: var(--text-muted, #5f6368);
+    text-decoration: none;
+    transition: color var(--transition, 0.16s ease);
+}
+
+.fc-breadcrumb a:hover {
+    color: var(--primary, #1a73e8);
+    text-decoration: underline;
+}
+
+.fc-breadcrumb .fc-crumb-sep {
+    color: var(--text-light, #80868b);
+    user-select: none;
+}
+
+.fc-breadcrumb .fc-crumb-current {
+    color: var(--text-main, #202124);
+    font-weight: 600;
+}
+
+/* ── 3. Unified Tool Header (Title + 1-Line Subtitle) ── */
+.fc-tool-header {
+    max-width: 920px;
+    margin: 0 auto 24px;
+    text-align: center;
+    padding: 0 8px;
+}
+
+.fc-tool-header h1 {
+    font-size: clamp(1.65rem, 3.2vw, 2.15rem) !important;
+    font-weight: 700 !important;
+    color: var(--text-main, #202124) !important;
+    letter-spacing: -0.4px !important;
+    line-height: 1.25 !important;
+    margin: 0 0 10px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border: none !important;
+}
+
+.fc-tool-header h1::after {
+    display: none !important;
+    content: none !important;
+}
+
+.fc-tool-header h1 i,
+.fc-tool-header h1 svg {
+    color: var(--primary, #1a73e8) !important;
+}
+
+.fc-tool-header h1 em {
+    font-style: normal;
+    color: var(--primary, #1a73e8) !important;
+}
+
+.fc-tool-subtitle {
+    font-size: 0.96rem !important;
+    color: var(--text-muted, #5f6368) !important;
+    max-width: 660px !important;
+    margin: 0 auto !important;
+    line-height: 1.55 !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* ── 4. Unified Clean Light Widget Chrome ── */
+.main-content .calc-card,
+.main-content .calculator-form,
+.main-content .calculator-section,
+.main-content .glass-card,
+.main-content .sdlt-calculator,
+.main-content .sac-calculator,
+.main-content .input-panel,
+.main-content .results-panel,
+.main-content .neo-calculator-container > .glass-card {
+    background: #ffffff !important;
+    border: 1px solid var(--border, #e8eaed) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(60, 64, 67, 0.06), 0 1px 3px rgba(60, 64, 67, 0.04)) !important;
+    color: var(--text-main, #202124);
+}
+
+.main-content .sdlt-calculator .calculator-body,
+.main-content .sac-calculator .calculator-body {
+    background: #ffffff !important;
+    padding: 28px !important;
+}
+
+/* Primary Buttons across all 55 calculators */
+.main-content .calc-action-btn,
+.main-content .calculate-btn,
+.main-content .hcf-btn-calculate,
+.main-content .lcm-btn-calculate,
+.main-content .btn-calc,
+.main-content #calculateBtn,
+.main-content #convertBtn,
+.main-content #calculateButton {
+    background: var(--primary, #1a73e8) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(26, 115, 232, 0.25)) !important;
+    transition: background var(--transition, 0.16s ease), transform var(--transition, 0.16s ease) !important;
+}
+
+.main-content .calc-action-btn:hover,
+.main-content .calculate-btn:hover,
+.main-content .hcf-btn-calculate:hover,
+.main-content .lcm-btn-calculate:hover,
+.main-content .btn-calc:hover,
+.main-content #calculateBtn:hover,
+.main-content #convertBtn:hover,
+.main-content #calculateButton:hover {
+    background: var(--primary-hover, #1557b0) !important;
+    background-image: none !important;
+}
+
+/* Inputs & Focus Rings */
+.main-content input[type="text"],
+.main-content input[type="number"],
+.main-content input[type="date"],
+.main-content select,
+.main-content textarea {
+    border-color: #dadce0;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.main-content input[type="text"]:focus,
+.main-content input[type="number"]:focus,
+.main-content input[type="date"]:focus,
+.main-content select:focus,
+.main-content textarea:focus {
+    outline: none;
+    border-color: var(--primary, #1a73e8) !important;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12) !important;
+    background-color: #ffffff;
+}
+
+.main-content .price-input-symbol,
+.main-content .input-prefix,
+.main-content .symbol-prefix {
+    background: var(--primary-light, #e8f0fe) !important;
+    color: var(--primary, #1a73e8) !important;
+    border-color: #dadce0 !important;
+    font-weight: 600 !important;
+}
+
+/* Primary Result Banners (preserve white text readability) */
+.main-content .hero-card,
+.main-content .sdlt-calculator .results-header,
+.main-content .res-main-card,
+.main-content .main-result {
+    background: var(--primary, #1a73e8) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.main-content .main-result *,
+.main-content .hero-card *,
+.main-content .sdlt-calculator .results-header *,
+.main-content .res-main-card,
+.main-content .res-main-card * {
+    color: #ffffff !important;
+}
+
+/* Ensure white results-panel & res-card from formerly dark calculators have dark readable text */
+.main-content .results-panel {
+    background: #ffffff !important;
+    color: var(--text-main, #202124) !important;
+}
+
+.main-content .results-panel h2,
+.main-content .results-panel h3,
+.main-content .results-panel h4,
+.main-content .results-panel .legend-item,
+.main-content .results-panel .res-card,
+.main-content .results-panel .result-value,
+.main-content .results-panel .res-value,
+.main-content .results-panel .donut-center,
+.main-content .results-panel .donut-center * {
+    color: var(--text-main, #202124) !important;
+}
+
+.main-content .results-panel .result-card,
+.main-content .results-panel .res-card,
+.main-content .results-panel .donut-container,
+.main-content .results-panel .donut-wrapper {
+    background: var(--bg-body, #f8f9fa) !important;
+    border: 1px solid var(--border, #e8eaed) !important;
+}
+
+.main-content .results-panel .res-label,
+.main-content .results-panel .result-label,
+.main-content .results-panel .result-short,
+.main-content .results-panel .result-detail {
+    color: var(--text-muted, #5f6368) !important;
+    opacity: 1 !important;
+}
+
+.main-content .results-panel .emi-primary-card,
+.main-content .results-panel .sip-primary-card,
+.main-content .results-panel .res-main-card {
+    background: var(--primary, #1a73e8) !important;
+    border-color: var(--primary, #1a73e8) !important;
+    color: #ffffff !important;
+}
+
+.main-content .results-panel .emi-primary-card *,
+.main-content .results-panel .sip-primary-card *,
+.main-content .results-panel .res-main-card * {
+    color: #ffffff !important;
+}
+
+/* Donut SVG & Legends inside Clean Light .results-panel */
+.main-content .results-panel .donut-bg {
+    stroke: #e8eaed !important;
+}
+
+.main-content .results-panel .donut-principal,
+.main-content .results-panel .donut-invested {
+    stroke: var(--primary, #1a73e8) !important;
+}
+
+.main-content .results-panel .donut-interest,
+.main-content .results-panel .donut-returns {
+    stroke: var(--accent-orange, #f29900) !important;
+}
+
+.main-content .results-panel .donut-label-main {
+    fill: var(--text-main, #202124) !important;
+}
+
+.main-content .results-panel .donut-label-sub {
+    fill: var(--text-muted, #5f6368) !important;
+}
+
+.main-content .results-panel .donut-legend,
+.main-content .results-panel .donut-legend div,
+.main-content .results-panel .donut-legend-item,
+.main-content .results-panel .donut-legend-item *,
+.main-content .results-panel .legend-item,
+.main-content .results-panel .legend-item *,
+.main-content .results-panel .legend-pct {
+    color: var(--text-main, #202124) !important;
+}
+
+.main-content .results-panel .legend-dot.principal,
+.main-content .results-panel .legend-dot.invested,
+.main-content .results-panel .dot-inv {
+    background: var(--primary, #1a73e8) !important;
+}
+
+.main-content .results-panel .legend-dot.interest,
+.main-content .results-panel .legend-dot.returns,
+.main-content .results-panel .dot-int {
+    background: var(--accent-orange, #f29900) !important;
+}
+
+/* Clean Light callout override for formerly dark .insight-card */
+.main-content .insight-card {
+    background: var(--primary-light, #e8f0fe) !important;
+    border: 1px solid #c5d9f8 !important;
+    border-left: 4px solid var(--primary, #1a73e8) !important;
+    color: var(--text-main, #202124) !important;
+    font-style: normal !important;
+}
+
+.main-content .insight-card * {
+    color: var(--text-main, #202124) !important;
+}
+
+.main-content .result-container .result-value,
+.main-content .res-value {
+    color: inherit;
+}
+
+/* Active tabs / mode pills inside widgets */
+.main-content .mode-card.active,
+.main-content .percent-btn.active,
+.main-content .preset-btn.active,
+.main-content .neo-freq-btn.active,
+.main-content .q-btn.active,
+.main-content .tab-btn.active,
+.main-content .week-tab-btn.active {
+    background: var(--primary, #1a73e8) !important;
+    border-color: var(--primary, #1a73e8) !important;
+    color: #ffffff !important;
+}
+
+/* ── 5. Unified Below-the-Fold On-Page Guide Card ── */
+.fc-guide-card {
+    background: #ffffff;
+    border: 1px solid var(--border, #e8eaed);
+    border-radius: 14px;
+    padding: 30px 32px;
+    margin-top: 32px;
+    box-shadow: var(--shadow-sm);
+    color: #3c4043;
+    line-height: 1.72;
+}
+
+/* Flatten inner redundant white card wrappers inside .fc-guide-card */
+.fc-guide-card .info-section,
+.fc-guide-card .info-content,
+.fc-guide-card .article-wrap,
+.fc-guide-card .article-content,
+.fc-guide-card .neo-seo-container,
+.fc-guide-card .neo-seo-content,
+.fc-guide-card .sdlt-seo-content,
+.fc-guide-card .us-seo-content,
+.fc-guide-card .seo-content,
+.fc-guide-card .content-block {
+    max-width: none !important;
+    margin: 0 0 24px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.fc-guide-card > *:last-child,
+.fc-guide-card .info-section:last-child,
+.fc-guide-card .info-content:last-child {
+    margin-bottom: 0 !important;
+}
+
+.fc-guide-card article {
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.fc-guide-card h2 {
+    font-size: 1.38rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main, #202124) !important;
+    margin: 28px 0 12px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid var(--border, #e8eaed) !important;
+    letter-spacing: -0.3px !important;
+    line-height: 1.3 !important;
+}
+
+.fc-guide-card h2::after {
+    display: none !important;
+    content: none !important;
+}
+
+.fc-guide-card > h2:first-child,
+.fc-guide-card > div:first-child > h2:first-child,
+.fc-guide-card > section:first-child > h2:first-child,
+.fc-guide-card > article:first-child > h2:first-child {
+    margin-top: 0 !important;
+}
+
+.fc-guide-card h3 {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: var(--text-main, #202124) !important;
+    margin: 22px 0 8px !important;
+    line-height: 1.35 !important;
+}
+
+.fc-guide-card h4 {
+    font-size: 0.98rem !important;
+    font-weight: 600 !important;
+    color: var(--text-main, #202124) !important;
+    margin: 16px 0 6px !important;
+}
+
+.fc-guide-card p {
+    font-size: 0.95rem !important;
+    color: #3c4043 !important;
+    line-height: 1.72 !important;
+    margin-bottom: 14px !important;
+}
+
+.fc-guide-card ul {
+    list-style: disc !important;
+    margin: 0 0 16px 22px !important;
+    padding-left: 0 !important;
+}
+
+.fc-guide-card ol {
+    list-style: decimal !important;
+    margin: 0 0 16px 22px !important;
+    padding-left: 0 !important;
+}
+
+.fc-guide-card li {
+    font-size: 0.94rem;
+    color: #3c4043;
+    margin-bottom: 7px;
+    line-height: 1.65;
+}
+
+.fc-guide-card ul li::marker {
+    color: var(--primary, #1a73e8);
+}
+
+.fc-guide-card a {
+    color: var(--primary, #1a73e8);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.fc-guide-card a:hover {
+    color: var(--primary-hover, #1557b0);
+}
+
+/* Unified Formula Boxes inside Guide Card */
+.fc-guide-card .fc-formula-box,
+.fc-guide-card .formula-box,
+.fc-guide-card .formula-card,
+.fc-guide-card .formula-section,
+.fc-guide-card .calculation-box {
+    background: var(--primary-light, #e8f0fe) !important;
+    border: 1px solid #c5d9f8 !important;
+    border-left: 4px solid var(--primary, #1a73e8) !important;
+    border-radius: 10px !important;
+    padding: 18px 20px !important;
+    margin: 20px 0 !important;
+    color: var(--text-main, #202124) !important;
+}
+
+.fc-guide-card .fc-formula-box code,
+.fc-guide-card .formula-box .formula,
+.fc-guide-card .formula-card code {
+    color: var(--primary-hover, #1557b0) !important;
+}
+
+/* Unified Responsive Tables inside Guide Card */
+.fc-guide-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    border: 1px solid var(--border, #e8eaed);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+
+.fc-guide-card th {
+    background: var(--bg-body, #f8f9fa) !important;
+    color: var(--text-main, #202124) !important;
+    font-weight: 600 !important;
+    padding: 11px 14px !important;
+    text-align: left;
+    border-bottom: 1px solid var(--border, #e8eaed) !important;
+}
+
+.fc-guide-card td {
+    padding: 10px 14px !important;
+    border-bottom: 1px solid var(--border, #e8eaed) !important;
+    color: #3c4043;
+}
+
+/* ── 6. Unified Below-the-Fold FAQ Section ── */
+.fc-faq-section {
+    max-width: 920px !important;
+    margin: 32px auto 0 !important;
+}
+
+.fc-faq-section > h2,
+.fc-faq-section > h3 {
+    font-size: 1.38rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main, #202124) !important;
+    margin: 0 0 16px !important;
+    letter-spacing: -0.3px;
+}
+
+.fc-faq-section .faq-item,
+.fc-faq-section .faq-card {
+    background: #ffffff !important;
+    border: 1px solid var(--border, #e8eaed) !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 10px !important;
+    box-shadow: none !important;
+    transition: border-color var(--transition, 0.16s ease) !important;
+}
+
+.fc-faq-section .faq-item:hover,
+.fc-faq-section .faq-card:hover {
+    border-color: #c5d9f8 !important;
+}
+
+.fc-faq-section .faq-question,
+.fc-faq-section .faq-q {
+    font-weight: 600 !important;
+    color: var(--text-main, #202124) !important;
+    font-size: 0.96rem !important;
+    line-height: 1.45;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.fc-faq-section .faq-answer,
+.fc-faq-section .faq-a {
+    color: var(--text-muted, #5f6368) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.65 !important;
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+}
+
+.fc-faq-section .faq-item.active .faq-answer,
+.fc-faq-section .faq-item.open .faq-answer {
+    max-height: 1500px !important;
+    padding-bottom: 6px !important;
+}
+
+.fc-faq-section .faq-item:not(.active):not(.open) .faq-answer[style*="max-height"],
+.fc-faq-section .faq-answer:empty {
+    margin-top: 0 !important;
+}
+
+.fc-faq-section .faq-answer p {
+    margin: 0 !important;
+    padding-bottom: 4px !important;
+    font-size: 0.9rem !important;
+    color: var(--text-muted, #5f6368) !important;
+}
+
+.fc-faq-section .faq-item h3,
+.fc-faq-section .faq-item h4 {
+    font-size: 0.96rem !important;
+    font-weight: 600 !important;
+    color: var(--text-main, #202124) !important;
+    margin: 0 0 6px !important;
+}
+
+/* Keep Related Calculators aligned to 920px too */
+#related-calculators .related-section {
+    max-width: 920px;
+    margin: 40px auto 0;
+}
+
+/* ── 7. Responsive Adjustments ── */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 18px 0 36px;
+    }
+
+    .fc-guide-card {
+        padding: 20px 18px;
+        margin-top: 24px;
+    }
+
+    .fc-tool-header {
+        margin-bottom: 18px;
+    }
+}

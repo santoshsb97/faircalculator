@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>EMI Calculator India 2026 — Free Online Loan EMI Calculator</title>
+    <meta name="robots" content="index, follow" />
   <meta name="description"
     content="Free EMI Calculator India 2026. Calculate Home Loan, Car Loan, and Personal Loan EMI instantly. Get full amortisation schedule, donut chart breakdown, and CSV download. Built for Indian borrowers." />
   <meta name="keywords"
@@ -17,7 +18,7 @@
   <meta property="og:title" content="Free EMI Calculator India 2026 — Home, Car & Personal Loan" />
   <meta property="og:description"
     content="Calculate your loan EMI in seconds. Full amortisation schedule, prepayment impact, and CSV download. Free tool for Indian borrowers." />
-  <meta property="og:url" content="https://www.faircalculator.com/calculators/emi-calculator/" />
+  <meta property="og:url" content="https://www.faircalculator.com/calculators/emi-calculator" />
   <meta property="og:image" content="https://www.faircalculator.com/assets/og-emi-calculator.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free EMI Calculator India 2026" />
@@ -85,11 +86,11 @@
       --ink: #0F1923;
       --ink-soft: #3A4A58;
       --ink-muted: #7A8A96;
-      --accent: #2563eb;
-      --accent-light: #eff6ff;
+      --accent: #1a73e8;
+      --accent-light: #e8f0fe;
       --gold: #f59e0b;
       --gold-light: #fffbeb;
-      --surface: #f8fafc;
+      --surface: #f8f9fa;
       --white: #FFFFFF;
       --rule: #E2E8EC;
       --danger-bg: #FFF7F0;
@@ -110,7 +111,7 @@
       top: 0;
       left: 0;
       height: 3px;
-      background: linear-gradient(90deg, #1e40af, #d97706);
+      background: linear-gradient(90deg, #1557b0, #d97706);
       width: 0%;
       z-index: 1000;
       transition: width 0.1s;
@@ -118,7 +119,7 @@
 
     /* ── HERO ── */
     .hero {
-      background: #0f172a;
+      background: #ffffff; border: 1px solid #e8eaed; color: #202124;
       padding: 72px 24px 64px;
       position: relative;
       overflow: hidden;
@@ -130,7 +131,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 65% 80% at 85% 50%, rgba(37, 99, 235, 0.2), transparent),
+        radial-gradient(ellipse 65% 80% at 85% 50%, rgba(26, 115, 232, 0.2), transparent),
         radial-gradient(ellipse 50% 60% at 10% 80%, rgba(245, 158, 11, 0.1), transparent);
       pointer-events: none;
     }
@@ -329,7 +330,7 @@
 
     /* ── FORMULA BOX ── */
     .formula-box {
-      background: #0f172a;
+      background: #ffffff; border: 1px solid #e8eaed; color: #202124;
       border-radius: 12px;
       padding: 28px 32px;
       margin: 36px 0;
@@ -439,7 +440,7 @@
 
     /* ── INSIGHT CARD ── */
     .insight-card {
-      background: #0f172a;
+      background: #ffffff; border: 1px solid #e8eaed; color: #202124;
       border-radius: 14px;
       padding: 36px;
       margin: 44px 0;
@@ -466,7 +467,7 @@
     }
 
     .callout-blue {
-      background: #eff6ff;
+      background: #e8f0fe;
       border: 1px solid #bfdbfe;
     }
 
@@ -500,7 +501,7 @@
     .step-num {
       width: 38px;
       height: 38px;
-      background: linear-gradient(135deg, #1e40af, #1e3a8a);
+      background: linear-gradient(135deg, #1557b0, #1557b0);
       color: white;
       border-radius: 50%;
       display: flex;
@@ -541,8 +542,7 @@
     }
 
     th {
-      background: #0f172a;
-      color: white;
+      background: #f8f9fa; border: 1px solid #e8eaed; color: #202124;
       padding: 13px 16px;
       text-align: left;
       font-family: 'Inter', sans-serif;
@@ -567,7 +567,7 @@
     }
 
     .td-accent {
-      color: #1e40af;
+      color: #1557b0;
       font-weight: 700;
     }
 
@@ -614,7 +614,7 @@
       border-radius: 50%;
       background: var(--accent-light);
       border: 1.5px solid rgba(30, 64, 175, 0.2);
-      color: #1e40af;
+      color: #1557b0;
       font-size: 1.1rem;
       display: flex;
       align-items: center;
@@ -703,79 +703,102 @@
       ]
     }
     </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
-  <div id="reading-progress"></div>
-
   <!-- HEADER -->
   <header class="header">
-    <div class="container header-inner">
-      <a href="/" class="logo">FairCalculator</a>
-      <div class="header-search">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search tools..."
-          aria-label="Search calculators" />
-      </div>
-      <button class="menu-btn" id="menuToggle" aria-label="Open menu">
-        <i class="fas fa-bars"></i>
-      </button>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <nav class="category-bar" aria-label="Calculator categories">
+        <div class="container">
+            <ul id="category-list">
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html" class="active">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
+            <ul class="sidebar-list">
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
+            </ul>
+        </div>
     </div>
-  </header>
+
+    
+
+    
 
   <!-- CATEGORY BAR -->
-  <nav class="category-bar" aria-label="Calculator categories">
-    <div class="container">
-      <ul id="category-list">
-        <li><a href="/">All</a></li>
-        <li><a href="../../categories/finance-calculators"
-            style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe;">Finance</a></li>
-        <li><a href="../../categories/math-calculators">Math</a></li>
-        <li><a href="../../categories/health-calculators">Health</a></li>
-        <li><a href="../../categories/indian-calculators">Indian</a></li>
-        <li><a href="../../categories/unit-converters">Converters</a></li>
-      </ul>
-    </div>
-  </nav>
+  
 
   <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
-    <div style="margin-top:40px;">
-      <ul class="sidebar-list">
-        <li><a href="/">Home</a></li>
-        <li><a href="../../index.html#calculators">All Calculators</a></li>
-        <li><a href="../../about.html">About</a></li>
-        <li><a href="../../contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </div>
+  
 
   <!-- HERO with H1 -->
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="hero-breadcrumb">
-        <a href="/">Home</a> <span>/</span> <a href="../../categories/indian-calculators">INDIAN
-          CALCULATORS</a> <span>/</span> emi Calculator
-      </div>
-      <h1>Free <em>EMI Calculator</em> India 2026</h1>
-      <div class="hero-meta">
-        <span class="byline">Updated March 2026 &nbsp;·&nbsp; Home, Car &amp; Personal Loan</span>
-        <span class="pill pill-blue">RBI Standard Formula</span>
-        <span class="pill pill-amber">Prepayment Simulator</span>
-      </div>
-    </div>
-  </div>
+  
 
-  <main>
-    <div class="article-wrap">
-      <p class="lead" data-aos="fade-up">
-        Whether you are taking a Home Loan of ₹50 Lakhs or a Personal Loan of ₹2 Lakhs,
-        knowing your exact monthly EMI before signing is the smartest financial move you can make.
-        Calculate it here in seconds — for free.
-      </p>
-    </div>
+  <main class="main-content">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/indian-calculators.html">Indian Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">EMI Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1>Free <em>EMI Calculator</em> India 2026</h1>
+    <p class="fc-tool-subtitle">Whether you are taking a Home Loan of ₹50 Lakhs or a Personal Loan of ₹2 Lakhs,
+        knowing your exact monthly EMI before signing is the smartest financial move you can make.</p>
+</header>
 
-    <!-- ═══ THE CALCULATOR ═══ -->
+<!-- ═══ THE CALCULATOR ═══ -->
     <div class="calculator-container" id="tool-container">
       <div class="emi-app-wrapper">
 
@@ -921,7 +944,7 @@
                     <span>Principal</span>
                     <span class="legend-pct" id="chart-principal-percent">—</span>
                   </div>
-                  <div style="font-size:0.78rem; color:rgba(255,255,255,0.55); margin-bottom:10px; margin-left:18px;">
+                  <div style="font-size:0.78rem; color:#5f6368; margin-bottom:10px; margin-left:18px;">
                     <span id="chart-principal-amount">—</span>
                   </div>
                   <div class="donut-legend-item">
@@ -929,7 +952,7 @@
                     <span>Interest</span>
                     <span class="legend-pct" id="chart-interest-percent">—</span>
                   </div>
-                  <div style="font-size:0.78rem; color:rgba(255,255,255,0.55); margin-left:18px;">
+                  <div style="font-size:0.78rem; color:#5f6368; margin-left:18px;">
                     <span id="chart-interest-amount">—</span>
                   </div>
                 </div>
@@ -973,7 +996,8 @@
       </div>
     </div>
 
-    <!-- ARTICLE CONTENT -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- ARTICLE CONTENT -->
     <div class="article-wrap article-content">
 
       <h2 style="margin-top:0;" data-aos="fade-up">
@@ -1287,8 +1311,22 @@
       </section>
 
       <!-- FAQ -->
-      <section id="faq" data-aos="fade-up">
-        <h2>Frequently Asked Questions</h2>
+      
+
+      <!-- DISCLAIMER -->
+      <div class="disclaimer">
+        <p>⚠️ <strong>Disclaimer:</strong> EMI calculations provided here are based on the standard
+          reducing-balance formula and are for educational and planning purposes only. Actual EMI
+          may vary slightly based on your bank's rounding, processing fees, GST on interest, and
+          specific loan terms. Always confirm your exact EMI with your lender before signing any
+          loan agreement. FairCalculator is not a bank, NBFC, or SEBI-registered financial advisor.</p>
+      </div>
+
+    </div>
+</section>
+
+<section id="faq" class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+<h2>Frequently Asked Questions</h2>
 
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
@@ -1376,50 +1414,49 @@
             </p>
           </div>
         </div>
-      </section>
+</section>
 
-      <!-- DISCLAIMER -->
-      <div class="disclaimer">
-        <p>⚠️ <strong>Disclaimer:</strong> EMI calculations provided here are based on the standard
-          reducing-balance formula and are for educational and planning purposes only. Actual EMI
-          may vary slightly based on your bank's rounding, processing fees, GST on interest, and
-          specific loan terms. Always confirm your exact EMI with your lender before signing any
-          loan agreement. FairCalculator is not a bank, NBFC, or SEBI-registered financial advisor.</p>
-      </div>
 
-    </div><!-- /.article-content -->
-  </main>
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <span style="font-weight:800;font-size:1.2rem;display:block;margin-bottom:10px;">FairCalculator</span>
-          <p>Simple, fast, and accurate online calculators.</p>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
+                        <li><a href="../../about.html">About Us</a></li>
+                        <li><a href="../../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
-        <div>
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="../../about.html">About</a></li>
-            <li><a href="../../contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="../../legal/privacy-policy.html">Privacy</a></li>
-            <li><a href="../../legal/terms-of-service.html">Terms</a></li>
-            <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright">
-        &copy; <span id="currentYear"></span> FairCalculator. All rights reserved.
-      </div>
-    </div>
-  </footer>
+    </footer>
 
   <!-- SCRIPTS -->
   <script>
@@ -1427,8 +1464,11 @@
 
     // Reading progress bar
     window.addEventListener('scroll', () => {
-      const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
-      document.getElementById('reading-progress').style.width = progress + '%';
+      const rp = document.getElementById('reading-progress');
+      if (rp) {
+        const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        rp.style.width = progress + '%';
+      }
     });
 
     // Slider track fill on load
@@ -1455,7 +1495,8 @@
   </script>
 
   <script src="../../assets/js/data.js"></script>
-  <script src="../../assets/js/search.js"></script>
+  <script>var ROOT_PATH = '../../';</script>
+    <script src="../../assets/js/search.js"></script>
   <script src="../../assets/js/mobile-menu.js"></script>
   <script src="../../assets/js/calculators/emi-calculator.js"></script>
   <!-- Performance Optimized: Analytics scripts at end of body -->
@@ -1477,6 +1518,7 @@
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, "clarity", "script", "udqk27trde");
   </script>
+    <script src="../../assets/js/related-calculators.js" defer></script>
 </body>
 
 </html>

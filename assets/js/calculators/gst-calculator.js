@@ -16,14 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const gstDisplay = document.getElementById('gstAmount');
             const totalDisplay = document.getElementById('totalAmount');
 
-            // Search Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             let currentMode = 'exclusive'; // Default
 

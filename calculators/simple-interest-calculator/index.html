@@ -7,13 +7,14 @@
 
     <!-- OPTIMIZED META TAGS FOR BING -->
     <title>Simple Interest Calculator Free Online Tool - Calculate Interest by Days & Years</title>
+    <meta name="robots" content="index, follow" />
     <meta name="description"
         content="Free simple interest calculator online tool. Calculate simple interest by days or years instantly with our simple interest formula calculator. Get yearly breakdown and total interest earnings.">
     <meta name="bingbot" content="index, follow">
     <meta name="keywords"
         content="simple interest calculator, simple interest calculator online, free simple interest calculator, simple interest calculator tool, calculate simple interest online, simple interest formula calculator, simple interest calculator by days, simple interest calculator yearly">
 
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/simple-interest-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/simple-interest-calculator" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -21,7 +22,7 @@
         as="style">
 
     <!-- 1. GLOBAL ASSETS (Go up 2 folders) -->
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
 
     <!-- Fonts & Icons -->
@@ -79,7 +80,7 @@
           "name": "How do I calculate simple interest online?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use our free simple interest calculator tool by entering your principal amount, interest rate, and time period. The calculator instantly shows total interest, final amount, and a yearly breakdown using the simple interest formula I = P ◊ R ◊ T."
+            "text": "Use our free simple interest calculator tool by entering your principal amount, interest rate, and time period. The calculator instantly shows total interest, final amount, and a yearly breakdown using the simple interest formula I = P √ó R √ó T."
           }
         },
         {
@@ -87,7 +88,7 @@
           "name": "What is the simple interest formula?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The simple interest formula is I = P ◊ R ◊ T, where I is interest, P is principal amount, R is annual rate (as decimal), and T is time in years. For example, $10,000 at 5% for 3 years = $10,000 ◊ 0.05 ◊ 3 = $1,500 interest."
+            "text": "The simple interest formula is I = P √ó R √ó T, where I is interest, P is principal amount, R is annual rate (as decimal), and T is time in years. For example, $10,000 at 5% for 3 years = $10,000 √ó 0.05 √ó 3 = $1,500 interest."
           }
         },
         {
@@ -95,7 +96,7 @@
           "name": "How do I calculate simple interest by days?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To calculate simple interest by days, use the formula: I = P ◊ R ◊ (Days/365). For example, $5,000 at 4% for 90 days = $5,000 ◊ 0.04 ◊ (90/365) = $49.32. Our calculator handles both yearly and daily calculations."
+            "text": "To calculate simple interest by days, use the formula: I = P √ó R √ó (Days/365). For example, $5,000 at 4% for 90 days = $5,000 √ó 0.04 √ó (90/365) = $49.32. Our calculator handles both yearly and daily calculations."
           }
         },
         {
@@ -155,6 +156,20 @@
       ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/simple-interest-calculator" />
+    <meta property="og:title" content="Simple Interest Calculator Free Online Tool - Calculate Interest by Days &amp; Years" />
+    <meta property="og:description" content="Free simple interest calculator online tool. Calculate simple interest by days or years instantly with our simple interest formula calculator. Get yearly breakdown and total interest earnings." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/simple-interest-calculator" />
+    <meta name="twitter:title" content="Simple Interest Calculator Free Online Tool - Calculate Interest by Days &amp; Years" />
+    <meta name="twitter:description" content="Free simple interest calculator online tool. Calculate simple interest by days or years instantly with our simple interest formula calculator. Get yearly breakdown and total interest earnings." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
@@ -162,73 +177,97 @@
     <!-- 3. HEADER (Standard Site Header) -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <div class="header-search">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search tools..."
-                    aria-label="Search">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
             </div>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- 4. CATEGORY BAR -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="/">All</a></li>
-                <li><a href="../../categories/finance-calculators"
-                        style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">Finance</a></li>
-                <li><a href="../../categories/math-calculators">Math</a></li>
-                <li><a href="../../categories/health-calculators">Health</a></li>
-                <li><a href="../../categories/date-time-calculators">Date</a></li>
-                <li><a href="../../categories/unit-converters">Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html" class="active">üí∞ Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">üáÆüá≥ Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">üìê Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">‚ö° Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">‚ù§Ô∏è Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">üìÖ Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">üîÑ Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="../../index.html#calculators">All Calculators</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../../contact.html">Contact</a></li>
+                <li><a href="../../">üè† Home</a></li>
+                <li><a href="../../#calculators">üßÆ All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">üí∞ Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">üáÆüá≥ Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">üìê Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">‚ö° Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">‚ù§Ô∏è Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">üìÖ Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">üîÑ Converters</a></li>
+                <li><a href="../../about.html">‚ÑπÔ∏è About Us</a></li>
+                <li><a href="../../contact.html">‚úâÔ∏è Contact</a></li>
             </ul>
         </div>
     </div>
 
+    
+
+    
+
+    <!-- 4. CATEGORY BAR -->
+    
+
+    <!-- Mobile Menu -->
+    
+
     <!-- 5. MAIN CONTENT -->
     <main class="main-content">
-        <div class="container">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/finance-calculators.html">Financial Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Simple Interest Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-percent"></i> Simple Interest Calculator
+                    Free Online Tool</h1>
+    <p class="fc-tool-subtitle">Calculate simple interest online instantly with our free simple interest calculator tool.</p>
+</header>
 
-            <!-- Breadcrumbs -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-                <a href="/" style="text-decoration: underline;">Home</a> /
-                <a href="../../categories/finance-calculators" style="text-decoration: underline;">Finance</a> /
-                <span style="font-weight: 600; color: #0f172a;">Simple Interest Calculator</span>
-            </div>
-
-            <!-- Search Results Placeholder -->
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <div class="section-header">Search Results</div>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
-
-            <!-- TOOL CONTAINER -->
+<!-- TOOL CONTAINER -->
             <div class="si-widget-container" id="tool-container">
 
                 <!-- OPTIMIZED H1 -->
-                <h1 class="section-header" style="justify-content:center; font-size: 2rem; margin-bottom: 30px;">
-                    <i class="fas fa-percent" style="color:#f59e0b; margin-right: 15px;"></i> Simple Interest Calculator
-                    Free Online Tool
-                </h1>
-
-                <p style="text-align: center; font-size: 1.05rem; color: #475569; margin-bottom: 30px;">
-                    Calculate simple interest online instantly with our free simple interest calculator tool. Get yearly
-                    breakdown, use the simple interest formula calculator, and calculate interest by days or years.
-                </p>
+                
 
                 <!-- Calculator Card -->
                 <div class="calculator-card">
@@ -239,9 +278,9 @@
                             Principal Amount
                             <select id="currency" class="form-select" style="width: auto; padding: 4px 8px;">
                                 <option value="USD">USD ($)</option>
-                                <option value="EUR">EUR (Ä)</option>
-                                <option value="GBP">GBP (£)</option>
-                                <option value="INR">INR (?)</option>
+                                <option value="EUR">EUR (‚Ç¨)</option>
+                                <option value="GBP">GBP (¬£)</option>
+                                <option value="INR">INR (‚Çπ)</option>
                             </select>
                         </label>
                         <input type="number" id="principal" class="form-input" placeholder="e.g. 10000">
@@ -297,8 +336,8 @@
                             </div>
                         </div>
                         <div style="text-align:center; font-size:0.9rem;">
-                            <span style="color:var(--primary);">? Principal</span> &nbsp;&nbsp;
-                            <span style="color:#f59e0b;">? Interest</span>
+                            <span style="color:var(--primary);">‚óè Principal</span> &nbsp;&nbsp;
+                            <span style="color:#f59e0b;">‚óè Interest</span>
                         </div>
                     </div>
 
@@ -353,7 +392,7 @@
                         style="background:#f8fafc; padding:20px; border-left:4px solid var(--primary); margin: 20px 0; border-radius: 8px;">
                         <h3 style="margin-top: 0;">Simple Interest Formula</h3>
                         <p style="font-size: 1.3rem; font-weight: 600; color: var(--primary); margin: 15px 0;">
-                            I = P ◊ R ◊ T
+                            I = P √ó R √ó T
                         </p>
                         <p><strong>Where:</strong></p>
                         <ul style="margin-left: 20px;">
@@ -373,7 +412,7 @@
                         <strong>Example:</strong> You invest $5,000 in a CD at 4% annual simple interest for 3
                         years.<br><br>
                         <strong>Calculate:</strong><br>
-                        I = $5,000 ◊ 0.04 ◊ 3 = $600<br>
+                        I = $5,000 √ó 0.04 √ó 3 = $600<br>
                         Total Amount = $5,000 + $600 = <strong>$5,600</strong>
                     </p>
                 </div>
@@ -391,7 +430,7 @@
                     <div
                         style="background:#fff7ed; padding:20px; border-left:4px solid #f59e0b; margin: 20px 0; border-radius: 8px;">
                         <p style="font-size: 1.2rem; font-weight: 600; color: #ea580c;">
-                            I = P ◊ R ◊ (Days ˜ 365)
+                            I = P √ó R √ó (Days √∑ 365)
                         </p>
                         <p style="margin-top: 10px;"><em>Note: Some banks use 360 days (called "ordinary simple
                                 interest"), but 365 is the standard.</em></p>
@@ -401,8 +440,8 @@
                     <p style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b;">
                         <strong>Example:</strong> Calculate interest on a $3,000 personal loan at 6% for 90
                         days.<br><br>
-                        I = $3,000 ◊ 0.06 ◊ (90/365)<br>
-                        I = $3,000 ◊ 0.06 ◊ 0.2466<br>
+                        I = $3,000 √ó 0.06 √ó (90/365)<br>
+                        I = $3,000 √ó 0.06 √ó 0.2466<br>
                         I = <strong>$44.39</strong> interest for 90 days
                     </p>
 
@@ -452,22 +491,22 @@
 
                     <div class="breakdown-grid" style="margin-top: 20px;">
                         <div class="mini-card" style="text-align: left; border-top: 3px solid #10b981;">
-                            <h4 style="color: #10b981; margin-top: 0;">? Instant Results</h4>
+                            <h4 style="color: #10b981; margin-top: 0;">‚ö° Instant Results</h4>
                             <p style="font-size: 0.9rem; margin: 0;">Calculate simple interest in seconds, not minutes.
                                 No manual math required.</p>
                         </div>
                         <div class="mini-card" style="text-align: left; border-top: 3px solid #3b82f6;">
-                            <h4 style="color: #3b82f6; margin-top: 0;">? 100% Free</h4>
+                            <h4 style="color: #3b82f6; margin-top: 0;">‚úì 100% Free</h4>
                             <p style="font-size: 0.9rem; margin: 0;">No registration, no hidden fees. Use our simple
                                 interest calculator tool unlimited times.</p>
                         </div>
                         <div class="mini-card" style="text-align: left; border-top: 3px solid #f59e0b;">
-                            <h4 style="color: #f59e0b; margin-top: 0;">? Visual Breakdown</h4>
+                            <h4 style="color: #f59e0b; margin-top: 0;">üìä Visual Breakdown</h4>
                             <p style="font-size: 0.9rem; margin: 0;">See principal vs interest ratio with our
                                 interactive donut chart.</p>
                         </div>
                         <div class="mini-card" style="text-align: left; border-top: 3px solid #8b5cf6;">
-                            <h4 style="color: #8b5cf6; margin-top: 0;">? Multiple Formats</h4>
+                            <h4 style="color: #8b5cf6; margin-top: 0;">üìÖ Multiple Formats</h4>
                             <p style="font-size: 0.9rem; margin: 0;">Calculate by years, months, or days. Choose your
                                 currency.</p>
                         </div>
@@ -487,7 +526,7 @@
                         compound like other forms of interest.</p>
                     <div
                         style="background:#f8fafc; padding:15px; border-left:4px solid var(--primary); margin: 15px 0;">
-                        <strong>Formula:</strong> SI = (P ◊ R ◊ T) / 100
+                        <strong>Formula:</strong> SI = (P √ó R √ó T) / 100
                     </div>
 
                     <h3 style="margin-top:20px;">Frequently Asked Questions</h3>
@@ -498,8 +537,10 @@
                             certificates of deposit (CDs).</p>
                     </div>
                 </div>
+</div>
 
-                <!-- SEO Content -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- SEO Content -->
                 <div class="info-section">
                     <article>
                         <h2>The Ultimate Guide to Simple Interest: Formulas, Examples, and How It Works</h2>
@@ -507,7 +548,7 @@
                             Money doesn't just sit still; it grows. Whether you are borrowing funds for a new car or
                             setting aside cash for a rainy day, interest is the invisible force that changes the value
                             of your money over time. But not all interest is created equal. Enter <strong>Simple
-                                Interest</strong>óthe straightforward, transparent cousin of the more complex compound
+                                Interest</strong>‚Äîthe straightforward, transparent cousin of the more complex compound
                             interest.
                         </p>
                         <p>
@@ -521,7 +562,7 @@
                         <p>
                             <strong>Simple Interest</strong> is a method of calculating the interest charge on a loan or
                             the interest earned on a deposit. The defining characteristic of simple interest is that it
-                            is calculated <em>only</em> on the principal amountóthat is, the original sum of money
+                            is calculated <em>only</em> on the principal amount‚Äîthat is, the original sum of money
                             borrowed or deposited.
                         </p>
                         <p>
@@ -552,7 +593,7 @@
                             <li><strong>t</strong> = 3 years</li>
                         </ul>
                         <p>
-                            <code>I = 10,000 ◊ 0.04 ◊ 3 = $1,200</code><br>
+                            <code>I = 10,000 √ó 0.04 √ó 3 = $1,200</code><br>
                             You will pay $1,200 in interest over the three years. The total repayment will be
                             <strong>$11,200</strong>.
                         </p>
@@ -568,7 +609,7 @@
                             <li><strong>t</strong> = 0.5 (6 months is half a year)</li>
                         </ul>
                         <p>
-                            <code>I = 5,000 ◊ 0.03 ◊ 0.5 = $75</code><br>
+                            <code>I = 5,000 √ó 0.03 √ó 0.5 = $75</code><br>
                             At the end of 6 months, you get your $5,000 back plus $75 in interest.
                         </p>
 
@@ -653,7 +694,7 @@
                                     <strong style="color:#ef4444; margin-bottom:10px;">Cons</strong>
                                     <ul>
                                         <li>Generates less wealth for investors and savers over time.</li>
-                                        <li>Not account for inflationófixed simple returns might lose purchasing power.
+                                        <li>Not account for inflation‚Äîfixed simple returns might lose purchasing power.
                                         </li>
                                         <li>Less common in modern banking products than compound interest.</li>
                                     </ul>
@@ -661,57 +702,12 @@
                             </div>
                         </div>
 
-                        <h3>Frequently Asked Questions (FAQ)</h3>
-
-                        <div class="faq-item">
-                            <div class="faq-question">Why does the daily interest amount change on my student loans?
-                            </div>
-                            <p class="faq-answer">
-                                Although student loans often use simple interest, it is calculated
-                                <strong>daily</strong>. The formula is:
-                                <code>(Outstanding Principal ◊ Interest Rate) / 365</code>. This daily charge is added
-                                to what you owe. Effectively, the more days between payments, the more interest accrues,
-                                but it doesn't compound (interest isn't charged on the accrued interest) unless
-                                "capitalization" occurs.
-                            </p>
-                        </div>
-
-                        <div class="faq-item">
-                            <div class="faq-question">Can I use this calculator for savings accounts?</div>
-                            <p class="faq-answer">
-                                You can, but regular savings accounts typically use <strong>Compound Interest</strong>
-                                (APY). For savings accounts, our <a href="../savings-calculator/">Savings Calculator</a>
-                                or <a href="../compound-interest-calculator/">Compound Interest Calculator</a> would be
-                                more accurate. This tool is best for CDs with non-compounding payouts or private loans.
-                            </p>
-                        </div>
-
-                        <div class="faq-item">
-                            <div class="faq-question">What is the "Time Value of Money"?</div>
-                            <p class="faq-answer">
-                                Simple interest ignores the "Time Value of Money" principle, which states that a dollar
-                                today is worth more than a dollar tomorrow. Compound interest respects this by paying
-                                you for the interest you've already earned. Simple interest treats the 10th year of a
-                                loan exactly the same as the 1st year, disregarding inflation or opportunity cost.
-                            </p>
-                        </div>
-
-                        <div class="faq-item">
-                            <div class="faq-question">How do I calculate simple interest for days?</div>
-                            <p class="faq-answer">
-                                If you need to calculate interest for a specific number of days, convert days into years
-                                by dividing by 365 (or sometimes 360, depending on bank policy known as "Ordinary Simple
-                                Interest"). <br>
-                                <em>Formula:</em> <code>P ◊ r ◊ (Days / 365)</code>.
-                            </p>
-                        </div>
-
                         <h3>Conclusion</h3>
                         <p>
                             Simple interest is a powerful tool for predictability. Whether you are negotiating a private
                             loan with a family member or analyzing the cost of a promotional car lease, knowing how to
                             run these numbers ensures you aren't caught off guard. While it may not be the
-                            wealth-building engine that compound interest is, its simplicity provides clarityóand in
+                            wealth-building engine that compound interest is, its simplicity provides clarity‚Äîand in
                             finance, clarity is peace of mind.
                         </p>
                         <p>
@@ -720,24 +716,75 @@
                         </p>
                     </article>
                 </div>
-            </div>
-        </div>
-        <div id="related-calculators"></div>
-    </main>
+</section>
+
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+    <h2>Frequently Asked Questions</h2>
+<div class="faq-item">
+                            <div class="faq-question">Why does the daily interest amount change on my student loans?
+                            </div>
+                            <p class="faq-answer">
+                                Although student loans often use simple interest, it is calculated
+                                <strong>daily</strong>. The formula is:
+                                <code>(Outstanding Principal √ó Interest Rate) / 365</code>. This daily charge is added
+                                to what you owe. Effectively, the more days between payments, the more interest accrues,
+                                but it doesn't compound (interest isn't charged on the accrued interest) unless
+                                "capitalization" occurs.
+                            </p>
+                        </div>
+<div class="faq-item">
+                            <div class="faq-question">Can I use this calculator for savings accounts?</div>
+                            <p class="faq-answer">
+                                You can, but regular savings accounts typically use <strong>Compound Interest</strong>
+                                (APY). For savings accounts, our <a href="../savings-calculator/">Savings Calculator</a>
+                                or <a href="../compound-interest-calculator/">Compound Interest Calculator</a> would be
+                                more accurate. This tool is best for CDs with non-compounding payouts or private loans.
+                            </p>
+                        </div>
+<div class="faq-item">
+                            <div class="faq-question">What is the "Time Value of Money"?</div>
+                            <p class="faq-answer">
+                                Simple interest ignores the "Time Value of Money" principle, which states that a dollar
+                                today is worth more than a dollar tomorrow. Compound interest respects this by paying
+                                you for the interest you've already earned. Simple interest treats the 10th year of a
+                                loan exactly the same as the 1st year, disregarding inflation or opportunity cost.
+                            </p>
+                        </div>
+<div class="faq-item">
+                            <div class="faq-question">How do I calculate simple interest for days?</div>
+                            <p class="faq-answer">
+                                If you need to calculate interest for a specific number of days, convert days into years
+                                by dividing by 365 (or sometimes 360, depending on bank policy known as "Ordinary Simple
+                                Interest"). <br>
+                                <em>Formula:</em> <code>P √ó r √ó (Days / 365)</code>.
+                            </p>
+                        </div>
+</section>
+
+
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- 6. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Free online calculators for simple interest, loans, and investments.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -746,13 +793,13 @@
                     <h4>Legal</h4>
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="../../legal/terms-of-service.html">Terms</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

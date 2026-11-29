@@ -18,14 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const breakdownTable = document.getElementById('breakdownTable');
             const growthChart = document.getElementById('growthChart');
 
-            // Search Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // Format Helper
             const formatMoney = (amount) => {
@@ -38,14 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             calculateBtn.addEventListener('click', () => {
-                const initial = parseFloat(initialInput.value) || 0;
+                const initial = initialInput.value.trim() === '' ? 0 : parseFloat(initialInput.value);
                 const rate = parseFloat(rateInput.value) / 100;
                 const years = parseFloat(yearsInput.value);
-                const contribAmount = parseFloat(contribAmountInput.value) || 0;
+                const contribAmount = contribAmountInput.value.trim() === '' ? 0 : parseFloat(contribAmountInput.value);
                 const frequency = contribFreqInput.value;
 
-                if (isNaN(initial) || isNaN(rate) || isNaN(years) || years <= 0) {
-                    alert('Please enter valid positive numbers for rate and years.');
+                if (isNaN(initial) || isNaN(rate) || isNaN(years) || isNaN(contribAmount) ||
+                    initial < 0 || rate < 0 || years <= 0 || contribAmount < 0) {
+                    alert('Please enter valid non-negative numbers and years > 0.');
                     return;
                 }
 
@@ -53,62 +46,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 let currentBalance = initial;
                 let totalInvested = initial;
                 let chartData = [];
+                const rowsHtml = [];
 
                 breakdownTable.innerHTML = '';
                 growthChart.innerHTML = '';
 
-                const totalMonths = years * 12;
+                const totalMonths = Math.max(1, Math.round(years * 12));
                 const monthlyRate = rate / 12;
 
                 // Loop Month by Month
                 for (let m = 1; m <= totalMonths; m++) {
-
-                    // 1. Apply Investment Return (Compounded Monthly)
                     const interest = currentBalance * monthlyRate;
                     currentBalance += interest;
 
-                    // 2. Add Additional Contribution based on Frequency
                     let amountToAdd = 0;
-
                     if (frequency === 'monthly') {
                         amountToAdd = contribAmount;
-                    }
-                    else if (frequency === 'quarterly') {
-                        // Add on months 3, 6, 9, 12...
+                    } else if (frequency === 'quarterly') {
                         if (m % 3 === 0) amountToAdd = contribAmount;
-                    }
-                    else if (frequency === 'annually') {
-                        // Add on month 12, 24...
+                    } else if (frequency === 'annually') {
                         if (m % 12 === 0) amountToAdd = contribAmount;
-                    }
-                    else if (frequency === 'weekly') {
-                        // Approximation: 52 weeks / 12 months = ~4.33 weeks per month
+                    } else if (frequency === 'weekly') {
                         amountToAdd = (contribAmount * 52) / 12;
                     }
 
                     currentBalance += amountToAdd;
                     totalInvested += amountToAdd;
 
-                    // 3. Record Yearly Data
-                    if (m % 12 === 0) {
-                        const year = m / 12;
+                    // Record Yearly Data (and final partial year if fractional)
+                    if (m % 12 === 0 || m === totalMonths) {
+                        const yearLabel = (m % 12 === 0) ? (m / 12) : parseFloat((m / 12).toFixed(2));
                         const totalProfit = currentBalance - totalInvested;
 
-                        // Add Row
-                        const row = `
+                        rowsHtml.push(`
                         <tr>
-                            <td>Year ${year}</td>
+                            <td>Year ${yearLabel}</td>
                             <td>${formatMoney(totalInvested)}</td>
                             <td>${formatMoney(totalProfit)}</td>
                             <td><strong>${formatMoney(currentBalance)}</strong></td>
                         </tr>
-                    `;
-                        breakdownTable.innerHTML += row;
+                    `);
 
-                        // Push Data for Chart
-                        chartData.push({ year, invested: totalInvested, profit: totalProfit, total: currentBalance });
+                        chartData.push({ year: yearLabel, invested: totalInvested, profit: totalProfit, total: currentBalance });
                     }
                 }
+                breakdownTable.innerHTML = rowsHtml.join('');
 
                 // --- RESULTS ---
                 const finalProfit = currentBalance - totalInvested;
@@ -118,18 +100,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalReturnsEl.textContent = formatMoney(finalProfit);
 
                 // --- DRAW CHART ---
-                const maxVal = chartData[chartData.length - 1].total;
+                const maxVal = chartData.length ? chartData[chartData.length - 1].total : 0;
 
                 chartData.forEach(data => {
-                    const heightPercent = (data.total / maxVal) * 100;
-                    const profitHeightPercent = (data.profit / data.total) * 100;
+                    const heightPercent = maxVal > 0 ? (data.total / maxVal) * 100 : 0;
+                    const profitHeightPercent = data.total > 0 ? Math.max(0, (data.profit / data.total) * 100) : 0;
 
                     const bar = document.createElement('div');
                     bar.className = 'chart-bar';
                     bar.style.height = `${heightPercent}%`;
                     bar.title = `Year ${data.year}: ${formatMoney(data.total)}`;
 
-                    // Profit Overlay
                     const profitDiv = document.createElement('div');
                     profitDiv.className = 'bar-interest';
                     profitDiv.style.height = `${profitHeightPercent}%`;

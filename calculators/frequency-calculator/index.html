@@ -5,26 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Frequency Calculator | Calculate Wave Frequency, Wavelength & Period</title>
+    <meta name="robots" content="index, follow" />
     <meta name="description"
         content="Free Frequency Calculator for wave physics. Instantly calculate frequency, wavelength, period, and speed. Accurate results on Fair Calculator.">
     <meta name="theme-color" content="#8b5cf6">
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/frequency-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/frequency-calculator" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.faircalculator.com/calculators/frequency-calculator/">
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/frequency-calculator" />
     <meta property="og:title" content="Frequency Calculator - Wavelength, Period & Speed">
     <meta property="og:description"
         content="Calculate frequency, wavelength, period, or wave speed instantly. Perfect for physics students and audio engineers. Supports multiple units.">
     <meta property="og:image" content="https://faircalculator.com/assets/images/social-share.jpg">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.faircalculator.com/calculators/frequency-calculator/">
-    <meta property="twitter:title" content="Frequency Calculator - Wavelength, Period & Speed">
-    <meta property="twitter:description"
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/frequency-calculator" />
+    <meta name="twitter:title" content="Frequency Calculator - Wavelength, Period & Speed">
+    <meta name="twitter:description"
         content="Calculate frequency, wavelength, period, or wave speed instantly. Perfect for physics students and audio engineers. Supports multiple units.">
-    <meta property="twitter:image" content="https://faircalculator.com/assets/images/social-share.jpg">
+    <meta name="twitter:image" content="https://faircalculator.com/assets/images/social-share.jpg">
 
     <link rel="preload" href="../../assets/css/style.css" as="style">
     <link rel="preload" href="../../assets/css/calculators/frequency-calculator.css" as="style">
@@ -32,7 +33,7 @@
         as="style">
 
     <!-- Global Assets -->
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/calculators/frequency-calculator.css">
 
@@ -68,6 +69,7 @@
       ]
     }
     </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
@@ -75,65 +77,93 @@
     <!-- HEADER -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <div class="header-search">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search tools..."
-                    aria-label="Search">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
             </div>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- CATEGORY BAR -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="/">All</a></li>
-                <li><a href="../../categories/finance-calculators">Finance</a></li>
-                <li><a href="../../categories/math-calculators">Math</a></li>
-                <li><a href="../../categories/health-calculators">Health</a></li>
-                <li><a href="../../categories/date-time-calculators">Date</a></li>
-                <li><a href="../../categories/unit-converters">Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html" class="active">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="../../index.html#calculators">All Calculators</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../../contact.html">Contact</a></li>
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
 
+    
+
+    
+
+    <!-- CATEGORY BAR -->
+    
+
+    <!-- Mobile Menu -->
+    
+
     <main class="main-content">
-        <div class="container">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/physics-calculators.html">Physics Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Frequency Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-wave-square"></i> Frequency Calculator</h1>
+    <p class="fc-tool-subtitle">Calculate wave frequency, wavelength, period, and speed using the fundamental wave equation v = f × λ.</p>
+</header>
 
-            <!-- Breadcrumbs -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-                <a href="/" style="text-decoration: underline;">Home</a> /
-                <a href="../../categories/physics-calculators" style="text-decoration: underline;">Physics</a> /
-                <span style="font-weight: 600; color: #0f172a;">Frequency Calculator</span>
-            </div>
+<div class="frequency-widget-container" id="tool-container">
 
-            <div class="frequency-widget-container" id="tool-container">
-
-                <h1 class="section-header" style="justify-content:center; font-size: 2rem; margin-bottom: 30px;">
-                    <i class="fas fa-wave-square" style="color: #8b5cf6; margin-right: 15px;"></i> Frequency Calculator
-                </h1>
-
-                <!-- Definition Paragraph -->
-                <p
-                    style="text-align: center; max-width: 700px; margin: 0 auto 30px; font-size: 1.1rem; color: #475569; line-height: 1.6;">
-                    Calculate wave frequency, wavelength, period, and speed using the fundamental wave equation
-                    <strong>v = f × λ</strong>. Perfect for physics students, engineers, and anyone working with
-                    electromagnetic or mechanical waves.
-                </p>
+                
 
                 <!-- Calculator Form -->
                 <div class="calculator-form">
@@ -163,7 +193,7 @@
                                 <option value="m">m</option>
                                 <option value="cm">cm</option>
                                 <option value="mm">mm</option>
-                                <option value="μm">�m</option>
+                                <option value="μm">µm</option>
                                 <option value="nm">nm</option>
                             </select>
                         </div>
@@ -195,7 +225,7 @@
                             <select id="periodUnit" class="unit-select">
                                 <option value="s">s</option>
                                 <option value="ms">ms</option>
-                                <option value="μs">�s</option>
+                                <option value="μs">µs</option>
                                 <option value="ns">ns</option>
                             </select>
                         </div>
@@ -227,8 +257,10 @@
                         </div>
                     </div>
                 </div>
+</div>
 
-                <!-- Educational Content -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- Educational Content -->
                 <article>
                     <h2>Wave Physics Formulas</h2>
 
@@ -252,7 +284,7 @@
                         helps you understand the relationships between frequency, wavelength, period, and wave speed.
                         For related calculations, check out our <a href="../wavelength-calculator/"
                             style="color: var(--primary); text-decoration: underline;">wavelength calculator</a> or
-                        explore more <a href="../../categories/physics-calculators"
+                        explore more <a href="../../categories/physics-calculators.html"
                             style="color: var(--primary); text-decoration: underline;">physics calculators</a>.
                     </p>
 
@@ -285,8 +317,10 @@
                 </article>
 
                 <!-- FAQ Section -->
-                <section class="faq-section" style="max-width: 800px; margin: 40px auto;">
-                    <h2>Frequently Asked Questions</h2>
+</section>
+
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+<h2>Frequently Asked Questions</h2>
 
                     <div class="faq-item">
                         <div class="faq-question">1. What is the relationship between frequency and wavelength?</div>
@@ -339,25 +373,30 @@
                             a medium and travel at much slower speeds. Sound travels at ~343 m/s in air and ~1,480 m/s
                             in water.</div>
                     </div>
-                </section>
-            </div>
-        </div>
-        <div id="related-calculators"></div>
-    </main>
+</section>
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Simple, fast, and accurate online calculators.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -366,13 +405,13 @@
                     <h4>Legal</h4>
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
-                        <li><a href="../../legal/terms-of-service.html">Terms</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 
@@ -477,7 +516,7 @@
                 'm': 1,
                 'cm': 0.01,
                 'mm': 0.001,
-                '�m': 1e-6,
+                'µm': 1e-6,
                 'nm': 1e-9
             };
 
@@ -489,7 +528,7 @@
             const periodUnits = {
                 's': 1,
                 'ms': 0.001,
-                '�s': 1e-6,
+                'µs': 1e-6,
                 'ns': 1e-9
             };
 
@@ -621,7 +660,7 @@
                 } else if (wl >= 0.001) {
                     resultWavelength.textContent = (wl * 1000).toFixed(4) + ' mm';
                 } else if (wl >= 1e-6) {
-                    resultWavelength.textContent = (wl * 1e6).toFixed(4) + ' �m';
+                    resultWavelength.textContent = (wl * 1e6).toFixed(4) + ' µm';
                 } else {
                     resultWavelength.textContent = (wl * 1e9).toFixed(4) + ' nm';
                 }
@@ -632,7 +671,7 @@
                 } else if (per >= 1e-3) {
                     resultPeriod.textContent = (per * 1e3).toFixed(4) + ' ms';
                 } else if (per >= 1e-6) {
-                    resultPeriod.textContent = (per * 1e6).toFixed(4) + ' �s';
+                    resultPeriod.textContent = (per * 1e6).toFixed(4) + ' µs';
                 } else {
                     resultPeriod.textContent = (per * 1e9).toFixed(4) + ' ns';
                 }

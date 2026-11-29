@@ -10,21 +10,16 @@ let discountType = 'percentage';
                 });
             });
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
         });
 
-        function setDiscountType(type) {
+        function setDiscountType(type, btnEl) {
             discountType = type;
             const buttons = document.querySelectorAll('.type-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            const ev = typeof event !== 'undefined' ? event : null;
+            const activeBtn = btnEl || (ev && ev.target ? ev.target.closest('.type-btn') : null) ||
+                Array.from(buttons).find(b => (b.getAttribute('onclick') || '').includes(`'${type}'`));
+            if (activeBtn) activeBtn.classList.add('active');
 
             const label = document.getElementById('discountLabel');
             const input = document.getElementById('discountValue');
@@ -70,7 +65,8 @@ let discountType = 'percentage';
             // Inputs
             const originalPrice = parseFloat(document.getElementById('originalPrice').value) || 0;
             const discountValue = parseFloat(document.getElementById('discountValue').value) || 0;
-            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const qtyRaw = document.getElementById('quantity').value.trim();
+            const quantity = qtyRaw === '' ? 1 : parseInt(qtyRaw, 10);
             const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
             const shipping = parseFloat(document.getElementById('shipping').value) || 0;
             const couponCode = document.getElementById('couponCode').value.trim().toUpperCase();
@@ -78,7 +74,8 @@ let discountType = 'percentage';
             // Validation
             if (originalPrice <= 0) { showError('Please enter a valid original price'); return; }
             if (discountValue < 0) { showError('Discount cannot be negative'); return; }
-            if (quantity < 1) { showError('Quantity must be at least 1'); return; }
+            if (isNaN(quantity) || quantity < 1) { showError('Quantity must be at least 1'); return; }
+            if (taxRate < 0 || shipping < 0) { showError('Tax rate and shipping cannot be negative'); return; }
 
             let discountAmount, discountPercentage;
 

@@ -35,8 +35,8 @@
 
 .sd-data-input:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
     background-color: #fff;
 }
 
@@ -70,7 +70,7 @@
 .sd-sample-btn:hover {
     background: #e2e8f0;
     border-color: #cbd5e1;
-    color: #2563eb;
+    color: #1a73e8;
 }
 
 /* Type Selection */
@@ -95,7 +95,7 @@
     margin-right: 10px;
     width: 18px;
     height: 18px;
-    accent-color: #2563eb;
+    accent-color: #1a73e8;
 }
 
 .sd-radio-group label {
@@ -126,14 +126,14 @@
 }
 
 .sd-btn-calculate {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
     color: white;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
 }
 
 .sd-btn-calculate:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 6px 16px rgba(26, 115, 232, 0.4);
 }
 
 .sd-btn-clear {
@@ -192,7 +192,7 @@
 }
 
 .sd-result-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
     border: none;
     color: white;
     box-shadow: 0 10px 15px -3px rgba(118, 75, 162, 0.3);
@@ -328,7 +328,7 @@
 
 .sd-formula-result {
     font-weight: 700;
-    color: #2563eb;
+    color: #1a73e8;
     font-size: 1rem;
     margin-top: 5px;
 }
@@ -360,7 +360,7 @@
 
 .sd-bar {
     flex: 1;
-    background: linear-gradient(180deg, #764ba2 0%, #667eea 100%);
+    background: linear-gradient(180deg, #1557b0 0%, #1a73e8 100%);
     border-radius: 4px 4px 0 0;
     min-height: 2px;
 }

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator.">
-    <link rel="canonical" href="https://www.faircalculator.com/calculators/calorie-calculator">
+    <link rel="canonical" href="https://www.faircalculator.com/calculators/calorie-calculator" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -14,9 +14,10 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         as="style">
     <title>Calorie Calculator - Weight Loss & Gain</title>
+    <meta name="robots" content="index, follow" />
 
     <!-- 1. GLOBAL ASSETS (Go up 2 folders) -->
-    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/calculators/calorie-calculator.css">
 
@@ -68,6 +69,52 @@
       ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/calorie-calculator" />
+    <meta property="og:title" content="Calorie Calculator - Weight Loss &amp; Gain" />
+    <meta property="og:description" content="Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/calorie-calculator" />
+    <meta name="twitter:title" content="Calorie Calculator - Weight Loss &amp; Gain" />
+    <meta name="twitter:description" content="Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What formula does this Calorie Calculator use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses the Mifflin-St Jeor equation to estimate your Basal Metabolic Rate (BMR) from weight, height, age, and sex, then multiplies by your activity factor to find Total Daily Energy Expenditure (TDEE)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories should I eat to lose weight safely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A daily deficit of 250 calories supports mild weight loss (~0.25 kg/week), while a 500-calorie deficit targets about 0.5 kg (1 lb) of fat loss per week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator support both metric and imperial units?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can switch between centimeters (cm) or feet and inches (ft/in) for height, and kilograms (kg) or pounds (lb) for weight."
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
@@ -75,66 +122,95 @@
     <!-- 3. HEADER -->
     <header class="header">
         <div class="container header-inner">
-            <a href="/" class="logo">FairCalculator</a>
-            <div class="header-search">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search tools..."
-                    aria-label="Search">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
             </div>
-            <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- 4. CATEGORY BAR -->
-    <nav class="category-bar">
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <li><a href="/">All</a></li>
-                <li><a href="../../categories/finance-calculators">Finance</a></li>
-                <li><a href="../../categories/math-calculators">Math</a></li>
-                <li><a href="../../categories/health-calculators"
-                        style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;">Health</a></li>
-                <li><a href="../../categories/date-time-calculators">Date</a></li>
-                <li><a href="../../categories/unit-converters">Converters</a></li>
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html" class="active">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="../../index.html#calculators">All Calculators</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../../contact.html">Contact</a></li>
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
 
+    
+
+    
+
+    <!-- 4. CATEGORY BAR -->
+    
+
+    <!-- Mobile Menu -->
+    
+
     <!-- 5. MAIN CONTENT -->
     <main class="main-content">
-        <div class="container">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/health-calculators.html">Health Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">Calorie Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1><i class="fas fa-fire-alt"></i> Calorie Calculator</h1>
+    <p class="fc-tool-subtitle">Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator.</p>
+</header>
 
-            <!-- Breadcrumbs -->
-            <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-                <a href="/" style="text-decoration: underline;">Home</a> /
-                <a href="../../categories/health-calculators" style="text-decoration: underline;">Health</a> /
-                <span style="font-weight: 600; color: #0f172a;">Calorie Calculator</span>
-            </div>
-
-            <!-- Search Results Placeholder -->
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <div class="section-header">Search Results</div>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
-
-            <!-- TOOL CONTAINER -->
+<!-- TOOL CONTAINER -->
             <div class="cal-widget-container" id="tool-container">
 
-                <h1 class="section-header" style="justify-content:center; font-size: 2rem; margin-bottom: 30px;">
-                    <i class="fas fa-fire-alt" style="color: #f59e0b; margin-right: 15px;"></i> Calorie Calculator
-                </h1>
+                
 
                 <div class="featured-calculator">
                     <div class="calculator-form">
@@ -235,16 +311,17 @@
                         </div>
                     </div>
                 </div>
+</div>
 
-
-                <!-- Engaging SEO Guide -->
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<!-- Engaging SEO Guide -->
                 <div class="info-section">
                     <h2>Eat Smart, Not Less</h2>
                     <article>
                         <h3>The Math of Weight Loss</h3>
                         <p>Weight loss ultimately comes down to <strong>Calories In vs. Calories Out</strong>. But not
                             all calories are created equal, and starving yourself is rarely the answer. This calculator
-                            finds your "maintenance" number�the amount you can eat to stay exactly the same weight.</p>
+                            finds your "maintenance" number—the amount you can eat to stay exactly the same weight.</p>
 
                         <h3>What is TDEE?</h3>
                         <p>Your <strong>Total Daily Energy Expenditure (TDEE)</strong> is the total number of calories
@@ -260,27 +337,50 @@
                         <p>Experts recommend a deficit of 500 calories per day for a sustainable loss of 1 lb (0.45 kg)
                             per week. Drastic cuts often lead to muscle loss and a slowed metabolism, making it harder
                             to keep the weight off long-term.</p>
-                    </article>
+                    
+            
+        </article>
                 </div>
+</section>
 
-            </div>
-        </div>
-        <div id="related-calculators"></div>
-    </main>
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+<h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-question">What formula does this Calorie Calculator use?</div>
+                    <p class="faq-answer">It uses the Mifflin-St Jeor equation to estimate your Basal Metabolic Rate (BMR) from weight, height, age, and sex, then multiplies by your activity factor to find Total Daily Energy Expenditure (TDEE).</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How many calories should I eat to lose weight safely?</div>
+                    <p class="faq-answer">A daily deficit of 250 calories supports mild weight loss (~0.25 kg/week), while a 500-calorie deficit targets about 0.5 kg (1 lb) of fat loss per week.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Does this calculator support both metric and imperial units?</div>
+                    <p class="faq-answer">Yes. You can switch between centimeters (cm) or feet and inches (ft/in) for height, and kilograms (kg) or pounds (lb) for weight.</p>
+                </div>
+</section>
+
+<div id="related-calculators"></div>
+</div>
+</main>
 
     <!-- 6. FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>Simple, fast, and accurate online calculators.</p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="../../about.html">About Us</a></li>
                         <li><a href="../../contact.html">Contact</a></li>
                     </ul>
@@ -290,12 +390,12 @@
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 

@@ -144,29 +144,18 @@ function listingMethod(numbers) {
 
 function cakeMethod(numbers) {
     let working = [...numbers];
-    const primes = [];
+    const commonGcd = numbers.reduce((a, b) => gcd(a, b));
+    const primes = commonGcd > 1 ? getPrimeFactors(commonGcd) : [];
     const steps = [];
-    let p = 2;
-    const MAX_ITERATIONS = 2000;
-    let iterations = 0;
 
-    while (iterations < MAX_ITERATIONS) {
-        iterations++;
-        const allDivisible = working.every(n => n % p === 0);
-        if (allDivisible) {
-            const before = [...working];
-            working = working.map(n => n / p);
-            if (steps.length < 50) {
-                steps.push({ p, before, after: [...working] });
-            }
-            primes.push(p);
-        } else {
-            p = getNextPrime(p);
-            if (working.some(n => n <= 1 || p > n)) break;
+    for (const p of primes) {
+        const before = [...working];
+        working = working.map(n => n / p);
+        if (steps.length < 50) {
+            steps.push({ p, before, after: [...working] });
         }
     }
-    const hcf = primes.reduce((a, b) => a * b, 1);
-    return { hcf, steps, final: working, primes, isStepCapped: (steps.length >= 50) };
+    return { hcf: commonGcd, steps, final: working, primes, isStepCapped: (steps.length >= 50) };
 }
 
 // --- Controller ---
@@ -240,14 +229,19 @@ function calculateHCF() {
                 if (numbers.some(n => n > 100000)) {
                     html = `<div class="hcf-error" style="display:block;">Listing method is slow for numbers > 100,000. Using Prime Factorization instead.</div>`;
                     res = primeFactorization(numbers);
+                    const pfRows = res.factorsList.map(item => [item.n, item.factors.join(' × ')]);
+                    html += `<div class="hcf-step"><h3><i class="fas fa-atom"></i> Prime Factorization</h3>`;
+                    html += createTable(['Number', 'Prime Factors'], pfRows);
+                    html += `<p><strong>HCF = ${res.hcf}</strong></p></div>`;
+                } else {
+                    res = listingMethod(numbers);
+                    html += `<div class="hcf-step"><h3><i class="fas fa-list-ol"></i> Listing Factors</h3>`;
+                    res.allFactors.forEach(item => {
+                        html += `<p>Factors of ${item.n}: ${item.list.slice(0, 15).join(', ')}${item.list.length > 15 ? '...' : ''}</p>`;
+                    });
+                    html += `<p>Common Factors: ${res.common.join(', ')}</p>`;
+                    html += `<p>Highest Common Factor: <span class="highlight">${res.hcf}</span></p></div>`;
                 }
-                res = listingMethod(numbers);
-                html += `<div class="hcf-step"><h3><i class="fas fa-list-ol"></i> Listing Factors</h3>`;
-                res.allFactors.forEach(item => {
-                    html += `<p>Factors of ${item.n}: ${item.list.slice(0, 15).join(', ')}${item.list.length > 15 ? '...' : ''}</p>`;
-                });
-                html += `<p>Common Factors: ${res.common.join(', ')}</p>`;
-                html += `<p>Highest Common Factor: <span class="highlight">${res.hcf}</span></p></div>`;
                 break;
             case 'cake':
                 res = cakeMethod(numbers);

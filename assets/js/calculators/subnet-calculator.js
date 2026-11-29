@@ -10,9 +10,9 @@
     // Configuration
     // Configuration
     const CONFIG = {
-        minCIDR: 1,
+        minCIDR: 0,
         maxCIDR: 32,
-        minCIDRv6: 1,
+        minCIDRv6: 0,
         maxCIDRv6: 128,
         ipPattern: /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/,
         ipv6Pattern: /^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$|^(([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4})?::(([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4})?$/
@@ -155,14 +155,15 @@
         }
 
         // Real-time calculation on input
+        const debouncedCalculate = debounce(calculateSubnet, 500);
         if (elements.ipInput) {
-            elements.ipInput.addEventListener('input', debounce(calculateSubnet, 500));
+            elements.ipInput.addEventListener('input', debouncedCalculate);
         }
 
         if (elements.cidrInput) {
             elements.cidrInput.addEventListener('input', () => {
                 updateClassActiveState(elements.cidrInput.value);
-                debounce(calculateSubnet, 500)();
+                debouncedCalculate();
             });
         }
 
@@ -279,7 +280,15 @@
             }
             return true;
         } else {
-            return CONFIG.ipv6Pattern.test(ip);
+            if (!CONFIG.ipv6Pattern.test(ip)) return false;
+            if (ip.includes('::')) {
+                const parts = ip.split('::');
+                if (parts.length !== 2) return false;
+                const leftCount = parts[0] ? parts[0].split(':').length : 0;
+                const rightCount = parts[1] ? parts[1].split(':').length : 0;
+                if (leftCount + rightCount > 7) return false;
+            }
+            return true;
         }
     }
 
@@ -333,8 +342,16 @@
 
         const totalHosts = Math.pow(2, 32 - cidr);
         const usableHosts = cidr === 32 ? 1 : (cidr === 31 ? 2 : totalHosts - 2);
-        const firstHostArr = incrementIP(networkAddrArr);
-        const lastHostArr = decrementIP(broadcastAddrArr);
+        let hostRangeText;
+        if (cidr === 32) {
+            hostRangeText = `${formatIP(networkAddrArr)} (Single host)`;
+        } else if (cidr === 31) {
+            hostRangeText = `${formatIP(networkAddrArr)} to ${formatIP(broadcastAddrArr)}`;
+        } else {
+            const firstHostArr = incrementIP(networkAddrArr);
+            const lastHostArr = decrementIP(broadcastAddrArr);
+            hostRangeText = `${formatIP(firstHostArr)} to ${formatIP(lastHostArr)}`;
+        }
 
         // Advanced metrics
         const ipInt = ipToInt(ipArray);
@@ -344,8 +361,9 @@
         const inAddrArpa = ipArray.slice().reverse().join('.') + '.in-addr.arpa';
 
         // IPv6 Mappings
-        const ipv4Mapped = '::ffff:' + ipArray.map(octet => octet.toString(16).padStart(2, '0')).join('');
-        const sixToFour = '2002:' + ipArray.map(octet => octet.toString(16).padStart(2, '0')).slice(0, 2).join('') + ':' + ipArray.map(octet => octet.toString(16).padStart(2, '0')).slice(2, 4).join('') + '::/48';
+        const hexOctets = ipArray.map(octet => octet.toString(16).padStart(2, '0'));
+        const ipv4Mapped = `::ffff:${hexOctets[0]}${hexOctets[1]}:${hexOctets[2]}${hexOctets[3]}`;
+        const sixToFour = `2002:${hexOctets[0]}${hexOctets[1]}:${hexOctets[2]}${hexOctets[3]}::/48`;
 
         updateDisplay({
             resIpAddress: ip,
@@ -356,7 +374,7 @@
             binarySubnetMask: binaryMask,
             totalHosts: totalHosts.toLocaleString(),
             usableHosts: usableHosts.toLocaleString(),
-            hostRange: `${formatIP(firstHostArr)} to ${formatIP(lastHostArr)}`,
+            hostRange: hostRangeText,
             ipClass: determineIPClass(ipArray[0]),
             cidrNotation: '/' + cidr,
             ipType: isPrivateIP(ipArray) ? 'Private' : 'Public',
@@ -397,8 +415,8 @@
         const ipNibbles = fullIP.replace(/:/g, '').split('').reverse().join('.');
         const ip6arpa = ipNibbles + '.ip6.arpa';
 
-        const snmSuffix = fullIP.split(':').slice(-2).join(':').slice(-6).replace(':', '');
-        const solicitedNode = 'ff02::1:ff' + snmSuffix;
+        const last24 = fullIP.replace(/:/g, '').slice(-6);
+        const solicitedNode = 'ff02::1:ff' + last24.slice(0, 2) + ':' + last24.slice(2, 6);
 
         const binaryId = ipBigInt.toString(2).padStart(128, '0').match(/.{16}/g).join(' ');
 
@@ -476,11 +494,17 @@
     }
 
     function isPrivateIP(ipArray) {
-        // Class A: 10.0.0.0 - 10.255.255.255
+        // Class A: 10.0.0.0/8
         if (ipArray[0] === 10) return true;
-        // Class B: 172.16.0.0 - 172.31.255.255
+        // Loopback: 127.0.0.0/8
+        if (ipArray[0] === 127) return true;
+        // CGNAT: 100.64.0.0/10
+        if (ipArray[0] === 100 && ipArray[1] >= 64 && ipArray[1] <= 127) return true;
+        // Link-Local: 169.254.0.0/16
+        if (ipArray[0] === 169 && ipArray[1] === 254) return true;
+        // Class B: 172.16.0.0/12
         if (ipArray[0] === 172 && ipArray[1] >= 16 && ipArray[1] <= 31) return true;
-        // Class C: 192.168.0.0 - 192.168.255.255
+        // Class C: 192.168.0.0/16
         if (ipArray[0] === 192 && ipArray[1] === 168) return true;
         return false;
     }
@@ -565,7 +589,7 @@
             const parts = ip.split('::');
             const leftParts = parts[0] ? parts[0].split(':') : [];
             const rightParts = parts[1] ? parts[1].split(':') : [];
-            const missing = 8 - (leftParts.length + rightParts.length);
+            const missing = Math.max(0, 8 - (leftParts.length + rightParts.length));
             const middle = new Array(missing).fill('0000');
             fullIP = [...leftParts, ...middle, ...rightParts].join(':');
         }

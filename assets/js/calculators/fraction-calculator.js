@@ -2,14 +2,6 @@
 
 let currentOp = 'add';
 
-        // Search Hiding Logic
-        const searchInput = document.getElementById('searchInput');
-        const toolContainer = document.getElementById('tool-container');
-        if (searchInput && toolContainer) {
-            searchInput.addEventListener('input', (e) => {
-                toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-            });
-        }
 
         function fcSetOp(op, btn) {
             currentOp = op;
@@ -24,15 +16,21 @@ let currentOp = 'add';
         }
 
         function fcCalculate() {
-            const n1 = parseInt(document.getElementById('fcN1').value) || 0;
-            const d1 = parseInt(document.getElementById('fcD1').value) || 1;
-            const n2 = parseInt(document.getElementById('fcN2').value) || 0;
-            const d2 = parseInt(document.getElementById('fcD2').value) || 1;
+            const n1Raw = document.getElementById('fcN1').value.trim();
+            const d1Raw = document.getElementById('fcD1').value.trim();
+            const n2Raw = document.getElementById('fcN2').value.trim();
+            const d2Raw = document.getElementById('fcD2').value.trim();
+
+            const n1 = n1Raw === '' ? 0 : parseInt(n1Raw, 10);
+            const d1 = d1Raw === '' ? 1 : parseInt(d1Raw, 10);
+            const n2 = n2Raw === '' ? 0 : parseInt(n2Raw, 10);
+            const d2 = d2Raw === '' ? 1 : parseInt(d2Raw, 10);
 
             const errorDiv = document.getElementById('fcError');
             const resultDiv = document.getElementById('fcResult');
 
-            if (d1 === 0 || d2 === 0) {
+            if (isNaN(n1) || isNaN(d1) || isNaN(n2) || isNaN(d2) || d1 === 0 || d2 === 0) {
+                errorDiv.innerText = "Denominator cannot be zero. Please enter valid integers.";
                 errorDiv.style.display = 'block';
                 resultDiv.style.display = 'none';
                 return;
@@ -117,11 +115,17 @@ let currentOp = 'add';
 
         function fcCopy() {
             const n = document.getElementById('fcResNum').innerText;
-            const d = document.getElementById('fcResDen').innerText;
-            navigator.clipboard.writeText(`${n}/${d}`);
+            const dEl = document.getElementById('fcResDen');
+            const d = dEl.innerText;
+            const textToCopy = (dEl.style.display === 'none' || d === '1') ? `${n}` : `${n}/${d}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).catch(() => {});
+            }
             const btn = document.querySelector('.fc-copy');
-            btn.innerText = "Copied!";
-            setTimeout(() => btn.innerText = "Copy Result", 2000);
+            if (btn) {
+                btn.innerText = "Copied!";
+                setTimeout(() => { btn.innerText = "Copy Result"; }, 2000);
+            }
         }
 
         function fcReset() {
@@ -131,4 +135,6 @@ let currentOp = 'add';
             document.getElementById('fcD2').value = '';
             document.getElementById('fcResult').style.display = 'none';
             document.getElementById('fcError').style.display = 'none';
+            const firstTab = document.querySelector('.fc-tab');
+            if (firstTab) fcSetOp('add', firstTab);
         }

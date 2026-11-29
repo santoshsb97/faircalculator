@@ -1,8 +1,8 @@
 /* Mortgage Calculator CSS */
 
 :root {
-    --mortgage-blue: #2563eb;
-    --mortgage-dark: #1e3a8a;
+    --mortgage-blue: #1a73e8;
+    --mortgage-dark: #1557b0;
     --mortgage-green: #10b981;
     --mortgage-orange: #f59e0b;
     --mortgage-red: #ef4444;
@@ -111,7 +111,7 @@
     outline: none;
     border-color: var(--mortgage-blue);
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
 }
 
 select {
@@ -131,7 +131,7 @@ select {
 }
 
 .badge {
-    background: #eff6ff;
+    background: #e8f0fe;
     color: var(--mortgage-blue);
     padding: 2px 8px;
     border-radius: 12px;
@@ -201,13 +201,13 @@ select {
     cursor: pointer;
     transition: all 0.2s;
     margin-top: 1rem;
-    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 4px 6px rgba(26, 115, 232, 0.2);
 }
 
 .calc-btn:hover {
     background: var(--mortgage-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 6px 12px rgba(26, 115, 232, 0.3);
 }
 
 /* --- RESULTS --- */
@@ -216,7 +216,7 @@ select {
 }
 
 .result-card-main {
-    background: #eff6ff;
+    background: #e8f0fe;
     border-radius: 12px;
     padding: 1.5rem;
     text-align: center;
@@ -279,7 +279,7 @@ select {
 }
 
 .dot.principal {
-    background: #2563eb;
+    background: #1a73e8;
 }
 
 .dot.interest {
@@ -515,7 +515,7 @@ select {
 }
 
 .bg-highlight {
-    background: #eff6ff;
+    background: #e8f0fe;
     padding: 2rem;
     border-radius: 12px;
     border-left: 5px solid var(--mortgage-blue);

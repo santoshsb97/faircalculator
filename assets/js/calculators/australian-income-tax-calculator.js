@@ -1,6 +1,7 @@
 function calculateAustralianTax(income, year, residency, monthsResided = 12) {
     // 1. Validate Input
-    if (income < 0) return { incomeTax: 0, medicareLevy: 0, totalTax: 0, netIncome: 0 };
+    if (isNaN(income) || income < 0) return { incomeTax: 0, medicareLevy: 0, totalTax: 0, netIncome: 0 };
+    monthsResided = Math.min(12, Math.max(0, isNaN(monthsResided) ? 12 : monthsResided));
 
     // 2. Get Data for Year
     const yearData = australianTaxData[year];
@@ -126,7 +127,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function update() {
         const income = parseFloat(incomeInput.value) || 0;
         const year = yearSelect.value;
-        const residency = document.querySelector('input[name="residency"]:checked').value;
+        const resRadio = document.querySelector('input[name="residency"]:checked');
+        const residency = resRadio ? resRadio.value : 'resident';
         const months = parseInt(monthsSelect.value);
 
         // Toggle Months Dropdown

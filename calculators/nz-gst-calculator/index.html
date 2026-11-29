@@ -5,9 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free NZ GST Calculator 2026 – Add or Remove 15% GST</title>
+    <meta name="robots" content="index, follow" />
   <meta name="description"
     content="Free New Zealand GST Calculator: Add 15% GST to net prices or extract GST from inclusive totals instantly. Accurate and compliant with IRD guidelines.">
-  <link rel="canonical" href="https://www.faircalculator.com/calculators/nz-gst-calculator">
+  <link rel="canonical" href="https://www.faircalculator.com/calculators/nz-gst-calculator" />
 
   <!-- Preload Critical Assets -->
   <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -15,7 +16,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     as="style">
 
-  <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.png">
+  <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/calculators/nz-gst-calculator.css">
 
@@ -59,54 +60,170 @@
       ]
     }
     </script>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairCalculator" />
+    <meta property="og:url" content="https://www.faircalculator.com/calculators/nz-gst-calculator" />
+    <meta property="og:title" content="Free NZ GST Calculator 2026 – Add or Remove 15% GST" />
+    <meta property="og:description" content="Free New Zealand GST Calculator: Add 15% GST to net prices or extract GST from inclusive totals instantly. Accurate and compliant with IRD guidelines." />
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.faircalculator.com/calculators/nz-gst-calculator" />
+    <meta name="twitter:title" content="Free NZ GST Calculator 2026 – Add or Remove 15% GST" />
+    <meta name="twitter:description" content="Free New Zealand GST Calculator: Add 15% GST to net prices or extract GST from inclusive totals instantly. Accurate and compliant with IRD guidelines." />
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate GST in New Zealand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your price amount and select \"Add GST\" (Exclusive) if the price does not yet include GST, or \"Remove GST\" (Inclusive) if the price already includes it. The tool automatically applies the 15% rate and gives you a full NZD breakdown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the GST rate in New Zealand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard Goods and Services Tax (GST) rate in New Zealand is 15% . Unlike Australia, which has a reduced-rate category, NZ applies a single flat rate to all taxable goods and services. The rate has been 15% since 1 October 2010 (raised from 12.5%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I need to register for GST in NZ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You must register for GST if your taxable turnover is (or is expected to be) $60,000 or more in any 12-month period. You can also register voluntarily below this threshold — useful if you want to claim GST on business purchases from the start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I extract GST from a GST-inclusive price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the inclusive price by 1.15 to get the net (ex-GST) amount. The GST is the difference between the inclusive total and the net amount. Alternatively, multiply the inclusive price by 3 and divide by 23 — this gives the exact GST component. Our calculator does this automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for my GST return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GST-registered businesses can use this calculator to quickly establish the GST component of individual transactions. For high-volume accounting, use IRD's myIR portal or accounting software such as Xero or MYOB to prepare and file your full GST return."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are food and groceries GST-free in New Zealand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Unlike many other countries, all food and groceries in New Zealand are subject to 15% GST , including basic staples. There is no GST-free category for food. This is one reason NZ GST has such a broad base and a single rate."
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="../../assets/css/calculator-unified.css" />
 </head>
 
 <body>
 
   <header class="header">
-    <div class="container header-inner">
-      <a href="/" class="logo">FairCalculator</a>
-      <div class="header-search">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search GST tools..."
-          aria-label="Search GST calculators">
-      </div>
-      <button class="menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
-    </div>
-  </header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="../../">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
+            </div>
 
-  <nav class="category-bar">
-    <div class="container">
-      <ul id="category-list">
-        <li><a href="/">All</a></li>
-        <li><a href="../../categories/finance-calculators">Finance</a></li>
-        <li><a href="../../categories/math-calculators">Math</a></li>
-        <li><a href="../../categories/health-calculators">Health</a></li>
-        <li><a href="../../categories/date-time-calculators">Date</a></li>
-        <li><a href="../../categories/physics-calculators">Physics</a></li>
-        <li><a href="../../categories/unit-converters">Converters</a></li>
-      </ul>
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="../../about.html">About</a>
+                <a href="../../contact.html">Contact</a>
+            </nav>
+
+            <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <nav class="category-bar" aria-label="Calculator categories">
+        <div class="container">
+            <ul id="category-list">
+                <li><a href="../../">All</a></li>
+                <li><a href="../../categories/finance-calculators.html" class="active">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
+            <ul class="sidebar-list">
+                <li><a href="../../">🏠 Home</a></li>
+                <li><a href="../../#calculators">🧮 All Calculators</a></li>
+                <li><a href="../../categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="../../categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="../../categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="../../categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="../../categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="../../categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="../../categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="../../about.html">ℹ️ About Us</a></li>
+                <li><a href="../../contact.html">✉️ Contact</a></li>
+            </ul>
+        </div>
     </div>
-  </nav>
+
+    
+
+    
+
+  
 
   <main class="main-content">
-    <div class="container">
+<div class="container">
+<nav class="fc-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="fc-crumb-sep">/</span>
+    <a href="../../categories/finance-calculators.html">Financial Calculators</a>
+    <span class="fc-crumb-sep">/</span>
+    <span class="fc-crumb-current">NZ GST Calculator</span>
+</nav>
+<header class="fc-tool-header">
+    <h1>New Zealand GST
+            Calculator</h1>
+    <p class="fc-tool-subtitle">Quickly add or remove 15% GST from any amount. Accurate and compliant with the latest IRD guidelines.</p>
+</header>
 
-      <!-- Breadcrumb -->
-      <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
-        <a href="/" style="text-decoration: underline;">Home</a> /
-        <span style="font-weight: 600; color: #0f172a;">NZ GST Calculator</span>
-      </div>
+<div class="container">
 
       <div class="gst-widget-container" id="tool-container">
 
         <!-- Page Title -->
         <div style="text-align: center; margin-bottom: 40px;">
-          <h1 style="font-size: 2.5rem; font-weight: 800; color: #1e293b; margin-bottom: 15px;">New Zealand GST
-            Calculator</h1>
-          <p style="font-size: 1.1rem; color: #64748b; max-width: 600px; margin: 0 auto; line-height: 1.5;">
-            Quickly add or remove 15% GST from any amount. Accurate and compliant with the latest
-            IRD guidelines.
-          </p>
+          
         </div>
 
         <!-- Calculator Widget -->
@@ -159,12 +276,12 @@
               Calculate NZ GST
             </button>
           </div>
-        </div><!-- end .calculator-form -->
+        </div>
+</div>
+</div>
 
-        <!-- ===================================================
-                     INFO SECTIONS
-                =================================================== -->
-        <div class="info-section">
+<section class="fc-guide-card" aria-label="Calculator Guide">
+<div class="info-section">
 
           <!-- Introduction -->
           <section>
@@ -417,8 +534,13 @@
           </section>
 
           <!-- FAQ Section -->
-          <section class="faq-section">
-            <h2 style="justify-content: center; border: none; margin-bottom: 40px;"><i
+          
+
+        </div>
+</section>
+
+<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
+<h2><i
                 class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
 
             <div class="faq-accordion">
@@ -511,57 +633,53 @@
               </div>
 
             </div><!-- end .faq-accordion -->
-          </section>
+</section>
 
-        </div><!-- end .info-section -->
-      </div><!-- end .gst-widget-container -->
-    </div><!-- end .container -->
-  </main>
+<div id="related-calculators"></div>
+</div>
+</main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-
-        <div>
-          <span
-            style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-          <p>
-            Simple, fast, and accurate online calculators for finance, math, health, and daily life
-            problems.
-          </p>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="../../">Home</a></li>
+                        <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="../../categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="../../categories/health-calculators.html">Health Tools</a></li>
+                        <li><a href="../../about.html">About Us</a></li>
+                        <li><a href="../../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
-
-        <div>
-          <h4>Menu</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="../../about.html">About Us</a></li>
-            <li><a href="../../contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>
-            <li><a href="../../legal/cookie-policy.html">Cookie Policy</a></li>
-            <li><a href="../../legal/disclaimer.html">Disclaimer</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="copyright">
-        &copy; 2026 FairCalculator. All rights reserved.
-      </div>
-    </div>
-  </footer>
+    </footer>
 
   <!-- ============================================================
          JAVASCRIPT – NZ GST Calculator Logic
     ============================================================ -->
   <script src="../../assets/js/data.js" defer></script>
-  <script src="../../assets/js/search.js" defer></script>
+  <script>var ROOT_PATH = '../../';</script>
+    <script src="../../assets/js/search.js" defer></script>
   <script src="../../assets/js/mobile-menu.js" defer></script>
   <script src="../../assets/js/calculators/nz-gst-calculator.js" defer></script>
 
@@ -582,6 +700,7 @@
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, "clarity", "script", "udqk27trde");
   </script>
+    <script src="../../assets/js/related-calculators.js" defer></script>
 </body>
 
 </html>

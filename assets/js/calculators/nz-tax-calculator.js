@@ -94,10 +94,16 @@
         const freqEl = document.getElementById('frequency');
         const freq = parseInt(freqEl.value);
         const freqLabel = freqEl.options[freqEl.selectedIndex].text;
-        const isResident = document.querySelector('input[name="residency"]:checked').value === 'resident';
-        const includeACC = document.querySelector('input[name="accToggle"]:checked').value === 'yes';
+        const resChecked = document.querySelector('input[name="residency"]:checked');
+        const accChecked = document.querySelector('input[name="accToggle"]:checked');
+        const isResident = resChecked ? resChecked.value === 'resident' : true;
+        const includeACC = accChecked ? accChecked.value === 'yes' : true;
 
-        if (income <= 0) return;
+        if (income <= 0) {
+            const resBox = document.getElementById('result-container');
+            if (resBox) resBox.style.display = 'none';
+            return;
+        }
 
         // Grab ALL tax data for the selected year
         const yearData = TAX_YEARS[year] || TAX_YEARS[2026];
@@ -118,7 +124,7 @@
         /* 5. Net pay */
         const totalDeductions = payeTax + accLevy + ksSaving - ietc;
         const netPay = income - totalDeductions;
-        const effectiveRate = income > 0 ? payeTax / income : 0;
+        const effectiveRate = income > 0 ? Math.max(0, payeTax - ietc) / income : 0;
 
         /* ---- Divide by frequency ---- */
         const d = freq;

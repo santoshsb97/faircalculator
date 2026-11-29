@@ -262,12 +262,12 @@
 }
 
 .neo-result-item.highlight {
-    background: #eff6ff;
+    background: #e8f0fe;
     border-color: #bfdbfe;
 }
 
 .neo-result-item.highlight strong {
-    color: #2563eb;
+    color: #1a73e8;
 }
 
 /* Schedule & Tables */

@@ -147,13 +147,13 @@ select.input-field {
 }
 
 .stat-icon.blue {
-    background: #eff6ff;
+    background: #e8f0fe;
     color: var(--primary);
 }
 
 .stat-icon.orange {
-    background: #fff7ed;
-    color: #f97316;
+    background: #e8f0fe;
+    color: #1a73e8;
 }
 
 .stat-info h4 {
@@ -191,7 +191,7 @@ select.input-field {
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    background: conic-gradient(#f97316 var(--p), var(--primary) 0);
+    background: conic-gradient(#1a73e8 var(--p), var(--primary) 0);
     position: relative;
     margin-bottom: 15px;
     transition: --p 1s ease-out;
@@ -237,7 +237,7 @@ select.input-field {
 }
 
 .dot.orange {
-    background: #f97316;
+    background: #1a73e8;
 }
 
 /* --- TABLE SECTION --- */

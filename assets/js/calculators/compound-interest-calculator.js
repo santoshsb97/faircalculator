@@ -25,14 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
             // Global variable to store calculation data for CSV export
             let exportData = [];
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // Helper: Format Money
             const formatMoney = (amount) => {
@@ -52,8 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const compoundsPerYear = parseFloat(compoundInput.value);
                 const monthlyContribution = parseFloat(contributionInput.value) || 0;
 
-                if (isNaN(P) || isNaN(annualRate) || isNaN(years) || P < 0 || annualRate < 0 || years <= 0) {
-                    alert('Please enter valid positive numbers.');
+                if (isNaN(P) || isNaN(annualRate) || isNaN(years) || isNaN(compoundsPerYear) ||
+                    P < 0 || annualRate < 0 || years <= 0 || compoundsPerYear <= 0 || monthlyContribution < 0) {
+                    alert('Please enter valid non-negative numbers (years and compounding frequency must be > 0).');
                     return;
                 }
 
@@ -61,49 +54,43 @@ document.addEventListener('DOMContentLoaded', () => {
                 let currentBalance = P;
                 let totalInvested = P;
                 exportData = []; // Clear old data
-                breakdownTable.innerHTML = '';
+                const rowsHtml = [];
 
-                const totalMonths = years * 12;
+                const totalMonths = Math.max(1, Math.round(years * 12));
+                const effectiveMonthlyRate = Math.pow(1 + annualRate / compoundsPerYear, compoundsPerYear / 12) - 1;
 
                 // Loop per month
                 for (let m = 1; m <= totalMonths; m++) {
-
-                    // 1. Calculate Monthly Interest
-                    // Effective Monthly Rate = (1 + r/n)^(n/12) - 1
-                    const effectiveMonthlyRate = Math.pow(1 + annualRate / compoundsPerYear, compoundsPerYear / 12) - 1;
-
                     const interestThisMonth = currentBalance * effectiveMonthlyRate;
                     currentBalance += interestThisMonth;
 
-                    // 2. Add Contribution
+                    // Add Contribution
                     currentBalance += monthlyContribution;
                     totalInvested += monthlyContribution;
 
-                    // 3. Record Yearly Data
-                    if (m % 12 === 0) {
-                        const year = m / 12;
+                    // Record Yearly Data (and final partial year if years is fractional)
+                    if (m % 12 === 0 || m === totalMonths) {
+                        const yearLabel = (m % 12 === 0) ? (m / 12) : parseFloat((m / 12).toFixed(2));
                         const totalInterestSoFar = currentBalance - totalInvested;
 
-                        // Add to Export Array (Raw Numbers)
                         exportData.push({
-                            year: year,
+                            year: yearLabel,
                             invested: totalInvested.toFixed(2),
                             interest: totalInterestSoFar.toFixed(2),
                             balance: currentBalance.toFixed(2)
                         });
 
-                        // Add to HTML Table
-                        const row = `
+                        rowsHtml.push(`
                         <tr>
-                            <td>Year ${year}</td>
+                            <td>Year ${yearLabel}</td>
                             <td>${formatMoney(totalInvested)}</td>
                             <td>${formatMoney(totalInterestSoFar)}</td>
                             <td><strong>${formatMoney(currentBalance)}</strong></td>
                         </tr>
-                    `;
-                        breakdownTable.innerHTML += row;
+                    `);
                     }
                 }
+                breakdownTable.innerHTML = rowsHtml.join('');
 
                 // --- UPDATE HERO & STATS ---
                 const finalBalance = currentBalance;
@@ -114,12 +101,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalInterestEl.textContent = formatMoney(finalInterest);
 
                 // --- UPDATE DONUT CHART ---
-                // Percentage of Interest vs Total
-                let interestPercent = (finalInterest / finalBalance) * 100;
-                if (interestPercent > 100) interestPercent = 100; // Clamp
+                let interestPercent = finalBalance > 0 ? (finalInterest / finalBalance) * 100 : 0;
+                interestPercent = Math.max(0, Math.min(100, interestPercent));
 
                 requestAnimationFrame(() => {
-                    donutChart.style.setProperty('--p', `${interestPercent}%`); // Set CSS Variable
+                    donutChart.style.setProperty('--p', `${interestPercent}%`);
                 });
                 donutPercent.textContent = `${interestPercent.toFixed(0)}% Interest`;
 
@@ -137,24 +123,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                // CSV Header
-                let csvContent = "data:text/csv;charset=utf-8,";
-                csvContent += "Year,Total Invested,Total Interest,Total Balance\n";
-
-                // CSV Rows
+                let csvContent = "Year,Total Invested,Total Interest,Total Balance\n";
                 exportData.forEach(row => {
                     csvContent += `${row.year},${row.invested},${row.interest},${row.balance}\n`;
                 });
 
-                // Create Download Link
-                const encodedUri = encodeURI(csvContent);
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
                 const link = document.createElement("a");
-                link.setAttribute("href", encodedUri);
+                link.setAttribute("href", url);
                 link.setAttribute("download", "compound_interest_schedule.csv");
                 document.body.appendChild(link);
 
-                link.click(); // Trigger Download
-                document.body.removeChild(link); // Cleanup
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
             }
 
             // Listeners

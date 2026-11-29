@@ -47,7 +47,7 @@ select.input-field {
     outline: none;
     border-color: var(--primary);
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
 }
 
 /* Mode Selector */
@@ -63,7 +63,7 @@ select.input-field {
 .calc-action-btn {
     width: 100%;
     padding: 1.2rem;
-    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
     color: white;
     border: none;
     border-radius: 50px;
@@ -72,12 +72,12 @@ select.input-field {
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
     margin-top: 10px;
-    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
 }
 
 .calc-action-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
 }
 
 /* --- RESULT SECTION --- */
@@ -115,7 +115,7 @@ select.input-field {
 .formula-box {
     background: #fff;
     padding: 1.5rem;
-    border-left: 5px solid #4f46e5;
+    border-left: 5px solid #1a73e8;
     font-family: 'Courier New', monospace;
     margin-top: 2rem;
     text-align: left;

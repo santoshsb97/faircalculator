@@ -141,7 +141,7 @@ select.input-field {
 }
 
 .dot.med {
-    background: #3b82f6;
+    background: #1a73e8;
 }
 
 .dot.net {
@@ -160,7 +160,7 @@ select.input-field {
     position: relative;
     border-radius: 50%;
     background: conic-gradient(#ef4444 0% var(--tax),
-            #3b82f6 var(--tax) var(--med),
+            #1a73e8 var(--tax) var(--med),
             #10b981 var(--med) 100%);
     transition: --tax 1s, --med 1s;
 }

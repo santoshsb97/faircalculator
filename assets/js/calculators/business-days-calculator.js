@@ -33,14 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadFromURL();
     attachEventListeners();
 
-    // Search Hide Logic
-    const searchInput = document.getElementById('searchInput');
-    const toolContainer = document.getElementById('tool-container');
-    if (searchInput && toolContainer) {
-        searchInput.addEventListener('input', (e) => {
-            toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-        });
-    }
 
     /**
      * Populate date dropdowns with default values
@@ -273,11 +265,19 @@ document.addEventListener('DOMContentLoaded', () => {
         messageDiv.innerHTML = `<i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i> ${message}`;
 
         const form = document.getElementById('businessForm');
-        const existingMessage = form.querySelector(`.message-${type}`);
+        if (!form) return;
+        const existingMessage = form.parentElement ? form.parentElement.querySelector(`.message-${type}`) : null;
         if (existingMessage) existingMessage.remove();
 
         form.insertAdjacentElement('afterend', messageDiv);
         setTimeout(() => messageDiv.remove(), 5000);
+    }
+
+    function formatLocalYMD(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
     }
 
     /**
@@ -285,8 +285,8 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function updateURL(start, end, country) {
         const url = new URL(window.location);
-        url.searchParams.set('start', start.toISOString().split('T')[0]);
-        url.searchParams.set('end', end.toISOString().split('T')[0]);
+        url.searchParams.set('start', formatLocalYMD(start));
+        url.searchParams.set('end', formatLocalYMD(end));
         url.searchParams.set('country', country);
         window.history.replaceState({}, '', url);
     }

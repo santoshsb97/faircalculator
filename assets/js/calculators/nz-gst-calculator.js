@@ -44,7 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const mode = modeSelect.value;
 
         // Validate inputs
-        if (isNaN(amount) || isNaN(rate) || amount < 0 || rate < 0) return;
+        if (isNaN(amount) || isNaN(rate) || amount < 0 || rate < 0) {
+            netDisplay.textContent = formatMoney(0);
+            gstDisplay.textContent = formatMoney(0);
+            totalDisplay.textContent = formatMoney(0);
+            return;
+        }
 
         let netAmount, gstAmount, totalAmount;
 

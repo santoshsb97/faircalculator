@@ -2,68 +2,143 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
-    const resultsContainer = document.getElementById('searchResults');
-    const resultsContent = document.getElementById('searchResultsContent');
-    
-    // Elements to hide when searching (specific to category pages)
-    const staticGrid = document.querySelector('.grid:not(#searchResultsContent)'); 
-    const sectionHeaders = document.querySelectorAll('.section-header:not(#searchResults .section-header)');
-    
-    if (searchInput && resultsContainer && resultsContent) {
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase().trim();
+    if (!searchInput) return;
 
-            // 1. Determine Path Prefix (Handle Home vs Sub-pages)
-            // If ROOT_PATH is defined in HTML, use it; otherwise default to empty
-            const pathPrefix = (typeof ROOT_PATH !== 'undefined') ? ROOT_PATH : '';
+    function detectRootPath() {
+        if (typeof ROOT_PATH !== 'undefined') return ROOT_PATH;
+        const p = window.location.pathname;
+        if (p.includes('/calculators/') || p.includes('/legal/')) return '../../';
+        if (p.includes('/categories/')) return '../';
+        return '';
+    }
 
-            // 2. Clear Search
-            if (query.length === 0) {
-                resultsContainer.style.display = 'none';
-                if (staticGrid) staticGrid.style.display = 'grid';
-                sectionHeaders.forEach(el => el.style.display = 'block');
-                return;
-            }
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[ch]));
+    }
 
-            // 3. Active Search
-            if (staticGrid) staticGrid.style.display = 'none';
-            sectionHeaders.forEach(el => el.style.display = 'none');
-            resultsContainer.style.display = 'block';
+    // Ensure a floating search dropdown exists right inside .header-search
+    const headerSearch = searchInput.closest('.header-search') || searchInput.parentElement;
+    if (headerSearch && getComputedStyle(headerSearch).position === 'static') {
+        headerSearch.style.position = 'relative';
+    }
 
-            // 4. Filter Data
-            const filteredData = calculatorsData.filter(item => {
-                return item.name.toLowerCase().includes(query) || 
-                       item.category.toLowerCase().includes(query) ||
-                       (item.desc && item.desc.toLowerCase().includes(query));
-            });
+    let dropdown = headerSearch ? headerSearch.querySelector('#searchResults') : null;
+    let dropdownContent = dropdown ? dropdown.querySelector('#searchResultsContent') : null;
 
-            // 5. Render Results
-            resultsContent.innerHTML = ''; 
-            if (filteredData.length === 0) {
-                resultsContent.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-                        <p>No tools found matching "<strong>${searchInput.value}</strong>"</p>
-                    </div>`;
-            } else {
-                filteredData.forEach(tool => {
-                    const card = document.createElement('a');
-                    
-                    // Handle Link Pathing
-                    let linkUrl = tool.url;
-                    if (!linkUrl.startsWith('http') && !linkUrl.startsWith('../')) {
-                        linkUrl = pathPrefix + linkUrl;
-                    }
+    if (!dropdown && headerSearch) {
+        dropdown = document.createElement('div');
+        dropdown.id = 'headerSearchDropdown';
+        dropdown.className = 'search-dropdown';
+        dropdown.style.display = 'none';
+        dropdownContent = document.createElement('div');
+        dropdownContent.className = 'search-dropdown-content';
+        dropdown.appendChild(dropdownContent);
+        headerSearch.appendChild(dropdown);
+    } else if (dropdown) {
+        dropdown.classList.add('search-dropdown');
+        dropdown.removeAttribute('style');
+        dropdown.style.display = 'none';
+        if (dropdownContent) dropdownContent.removeAttribute('style');
+    }
 
-                    card.href = linkUrl;
-                    card.className = 'card'; 
-                    card.innerHTML = `
-                        <h3><i class="fas ${tool.icon || 'fa-calculator'}" style="margin-right:8px; color:var(--primary);"></i>${tool.name}</h3>
-                        <p>${tool.desc}</p>
-                        <div style="margin-top:auto; font-size:0.85rem; font-weight:600; color:var(--primary);">Open Tool &rarr;</div>
-                    `;
-                    resultsContent.appendChild(card);
-                });
-            }
+    if (!dropdown || !dropdownContent) return;
+
+    const categoryAliases = {
+        india: 'indian',
+        date: 'date time',
+        converter: 'unit converters'
+    };
+
+    function runSearch(rawValue) {
+        const query = rawValue.toLowerCase().trim();
+        const pathPrefix = detectRootPath();
+
+        if (query.length === 0) {
+            dropdown.style.display = 'none';
+            dropdownContent.innerHTML = '';
+            return;
+        }
+
+        dropdown.style.display = 'block';
+
+        if (typeof calculatorsData === 'undefined' || !Array.isArray(calculatorsData)) {
+            dropdownContent.innerHTML = '<div class="search-empty">Search index unavailable.</div>';
+            return;
+        }
+
+        const filteredData = calculatorsData.filter(item => {
+            const name = (item.name || '').toLowerCase();
+            const cat = (item.category || '').toLowerCase();
+            const type = (item.type || '').toLowerCase();
+            const alias = categoryAliases[cat] || '';
+            const desc = (item.desc || '').toLowerCase();
+            return name.includes(query) || cat.includes(query) || type.includes(query) || alias.includes(query) || desc.includes(query);
         });
+
+        dropdownContent.innerHTML = '';
+
+        if (filteredData.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'search-empty';
+            const p = document.createElement('p');
+            p.appendChild(document.createTextNode('No tools found matching "'));
+            const strong = document.createElement('strong');
+            strong.textContent = rawValue;
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode('"'));
+            empty.appendChild(p);
+            dropdownContent.appendChild(empty);
+            return;
+        }
+
+        filteredData.slice(0, 12).forEach(tool => {
+            const link = document.createElement('a');
+            let linkUrl = tool.url || '';
+            if (linkUrl && !linkUrl.startsWith('http') && !linkUrl.startsWith('../') && !linkUrl.startsWith('/')) {
+                linkUrl = pathPrefix + linkUrl;
+            }
+            link.href = linkUrl;
+            link.className = 'search-result-item';
+            link.innerHTML = `
+                <div class="search-result-icon"><i class="fas ${escapeHtml(tool.icon || 'fa-calculator')}"></i></div>
+                <div class="search-result-body">
+                    <div class="search-result-title">${escapeHtml(tool.name || '')}</div>
+                    <div class="search-result-desc">${escapeHtml(tool.desc || '')}</div>
+                </div>
+                <span class="search-result-cat">${escapeHtml(tool.type === 'india' ? 'India / Finance' : (tool.category || ''))}</span>
+            `;
+            dropdownContent.appendChild(link);
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => runSearch(e.target.value));
+    searchInput.addEventListener('focus', () => {
+        if (searchInput.value.trim().length > 0) runSearch(searchInput.value);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            dropdown.style.display = 'none';
+            searchInput.blur();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (headerSearch && !headerSearch.contains(e.target)) {
+            dropdown.style.display = 'none';
+        }
+    });
+
+    // Support ?q=... from SearchAction JSON-LD schema
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQ = urlParams.get('q');
+    if (initialQ && initialQ.trim().length > 0) {
+        searchInput.value = initialQ;
+        runSearch(initialQ);
     }
 });

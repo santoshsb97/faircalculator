@@ -3,19 +3,6 @@
 (function () {
             // Scope to widget ID to prevent conflicts
             const scope = document.getElementById('amortization-calculator-pro-v8');
-            const toolContainer = scope; // For search hiding
-            const searchInput = document.getElementById('searchInput');
-
-            // Logic to hide tool when searching
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    if (e.target.value.trim().length > 0) {
-                        toolContainer.style.display = 'none';
-                    } else {
-                        toolContainer.style.display = 'block';
-                    }
-                });
-            }
 
             // --- CALCULATOR LOGIC ---
             if (!scope) return;
@@ -54,8 +41,8 @@
                 const extraPerPeriod = parseFloat(scope.querySelector('#extraPerPayment').value) || 0;
                 const oneTimeExtra = parseFloat(scope.querySelector('#oneTimeExtra').value) || 0;
 
-                if (isNaN(loanAmount) || isNaN(annualRate) || isNaN(loanTermYears) || loanAmount <= 0 || annualRate < 0 || loanTermYears <= 0) {
-                    resultDiv.innerHTML = "<div style='color:red; margin-top:10px;'>Please enter valid positive numbers.</div>";
+                if (isNaN(loanAmount) || isNaN(annualRate) || isNaN(loanTermYears) || loanAmount <= 0 || annualRate < 0 || loanTermYears <= 0 || extraPerPeriod < 0 || oneTimeExtra < 0) {
+                    resultDiv.innerHTML = "<div style='color:#d93025; margin-top:10px;'>Please enter valid positive numbers (extra payments must be ≥ 0).</div>";
                     scheduleSection.style.display = 'none';
                     return;
                 }
@@ -124,16 +111,22 @@
 
                     if (balance + interest <= currentPayment + extra) {
                         const totalNeeded = balance + interest;
-                        principal = balance;
-                        extra = Math.max(0, totalNeeded - currentPayment - interest);
-                        if (totalNeeded < currentPayment) { currentPayment = totalNeeded; extra = 0; }
+                        if (totalNeeded <= currentPayment) {
+                            currentPayment = totalNeeded;
+                            principal = balance;
+                            extra = 0;
+                        } else {
+                            principal = Math.max(0, currentPayment - interest);
+                            extra = balance - principal;
+                        }
+                        balance = 0;
+                    } else {
+                        balance -= (principal + extra);
                     }
-
-                    balance -= (principal + extra);
 
                     schedule.push({
                         period: period,
-                        payment: currentPayment + extra,
+                        payment: principal + interest + extra,
                         principal: principal,
                         interest: interest,
                         extra: extra,
@@ -180,5 +173,6 @@
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
+                URL.revokeObjectURL(url);
             }
         })();

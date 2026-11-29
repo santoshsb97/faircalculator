@@ -8,14 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const resultElement = document.getElementById('result');
             const formulaElement = document.getElementById('formula');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // 3D Shape Definitions
             const shapes = {

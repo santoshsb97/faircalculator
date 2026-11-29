@@ -16,31 +16,31 @@
     <meta property="og:url" content="https://www.faircalculator.com/">
     <meta property="og:title" content="FairCalculator - Simple Online Tools">
     <meta property="og:description"
-        content="Free Online Calculator Tools. Access fast, accurate, and simple calculators for finance, math, health, and daily life on the premium Fair Calculator platform.">
+        content="Free Online Calculator Tools. Access fast, accurate, and simple calculators for finance, math, health, and daily life.">
     <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.faircalculator.com/">
-    <meta property="twitter:title" content="FairCalculator - Simple Online Tools">
-    <meta property="twitter:description"
-        content="Free Online Calculator Tools. Access fast, accurate, and simple calculators for finance, math, health, and daily life on the premium Fair Calculator platform.">
-    <meta property="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
+    <!-- Twitter (corrected: name= not property=) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.faircalculator.com/">
+    <meta name="twitter:title" content="FairCalculator - Simple Online Tools">
+    <meta name="twitter:description"
+        content="Free Online Calculator Tools. Fast, accurate calculators for finance, math, health, and daily life.">
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
 
-    <title>FairCalculator - Simple Online Tools</title>
+    <title>FairCalculator - Free Online Calculator Tools</title>
+    <meta name="robots" content="index, follow" />
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="assets/css/style.css" as="style">
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style">
 
-    <!-- Preconnect to CDNs -->
+    <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
 
-    <!-- Linked CSS File -->
+    <!-- Linked CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 
     <!-- Schema -->
@@ -74,175 +74,207 @@
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.faircalculator.com/"
-      }]
+      "itemListElement": [{"@type": "ListItem","position": 1,"name": "Home","item": "https://www.faircalculator.com/"}]
     }
     </script>
-
-
 </head>
 
 <body>
 
-    <!-- Header containing Logo and Search Bar -->
+    <!-- ══ HEADER ══ -->
     <header class="header">
         <div class="container header-inner">
-            <h1 class="logo">
-                <a href="/">
-                    <i class="fas fa-calculator"></i>
-                    <span>Fair<span class="logo-highlight">Calculator</span></span>
-                </a>
-            </h1>
 
-            <div class="header-search">
-                <input type="text" id="searchInput" class="search-input"
-                    placeholder="Search tools (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+            <!-- Logo (div, not h1 — fixes SEO bug) -->
+            <div class="logo">
+                <a href="./">
+                    <div class="logo-icon"><i class="fas fa-calculator"></i></div>
+                    <span class="logo-text">Fair<span class="logo-highlight">Calculator</span></span>
+                </a>
             </div>
 
+            <!-- Search -->
+            <div class="header-search">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search calculators (e.g. Mortgage, BMI)..." aria-label="Search calculators">
+                <div id="searchResults" class="search-dropdown" style="display:none;">
+                    <div id="searchResultsContent" class="search-dropdown-content"></div>
+                </div>
+            </div>
+
+            <!-- Desktop nav -->
+            <nav class="header-nav" aria-label="Site navigation">
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <!-- Mobile menu button -->
             <button class="menu-btn" id="menuToggle" aria-label="Open Menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </header>
 
-    <!-- Sticky Category Filter -->
-    <nav class="category-bar">
+    <!-- ══ STICKY CATEGORY FILTER BAR ══ -->
+    <nav class="category-bar" aria-label="Calculator categories">
         <div class="container">
             <ul id="category-list">
-                <!-- JS Populates this -->
+                <!-- JS fills this. Fallback: -->
                 <li><a href="#" class="active">All</a></li>
-                <!-- Fallback content if JS fails -->
-                <li><a href="categories/finance-calculators">Financial Tools</a></li>
-                <li><a href="categories/math-calculators">Math Calculators</a></li>
-                <li><a href="categories/health-calculators">Health & Fitness</a></li>
-                <li><a href="categories/date-time-calculators">Date & Time</a></li>
-                <li><a href="categories/unit-converters">Unit Converters</a></li>
+                <li><a href="categories/finance-calculators.html">Financial</a></li>
+                <li><a href="categories/math-calculators.html">Math</a></li>
+                <li><a href="categories/health-calculators.html">Health</a></li>
+                <li><a href="categories/date-time-calculators.html">Date & Time</a></li>
+                <li><a href="categories/unit-converters.html">Converters</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="mobile-close" id="closeMenu">&times;</button>
-        <div style="margin-top: 40px;">
+    <!-- ══ MOBILE MENU OVERLAY ══ -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <button class="mobile-close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <div style="margin-top: 56px;">
             <ul class="sidebar-list">
-                <li><a href="/">Home</a></li>
-                <li><a href="#calculators">All Calculators</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="./">🏠 Home</a></li>
+                <li><a href="#calculators">🧮 All Calculators</a></li>
+                <li><a href="categories/finance-calculators.html">💰 Financial</a></li>
+                <li><a href="categories/indian-calculators.html">🇮🇳 Indian</a></li>
+                <li><a href="categories/math-calculators.html">📐 Math</a></li>
+                <li><a href="categories/physics-calculators.html">⚡ Physics</a></li>
+                <li><a href="categories/health-calculators.html">❤️ Health</a></li>
+                <li><a href="categories/date-time-calculators.html">📅 Date & Time</a></li>
+                <li><a href="categories/unit-converters.html">🔄 Converters</a></li>
+                <li><a href="about.html">ℹ️ About Us</a></li>
+                <li><a href="contact.html">✉️ Contact</a></li>
             </ul>
         </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- ══ HERO SECTION ══ -->
+    <section class="home-hero">
+        <div class="container">
+            <div class="home-hero-eyebrow">
+                <i class="fas fa-check-circle"></i>
+                55+ Free Calculator Tools
+            </div>
+            <!-- This is the real page h1 (SEO fix) -->
+            <h1>Your <span>Ultimate</span> Online<br>Calculator Hub</h1>
+            <p class="home-hero-sub">Fast, accurate, and beautifully simple tools for finance, math, health, and everyday decisions — all free, no sign-up required.</p>
+            <div class="home-hero-stats">
+                <div class="home-hero-stat">
+                    <strong>55+</strong>
+                    <span>Calculators</span>
+                </div>
+                <div class="home-hero-stat">
+                    <strong>100%</strong>
+                    <span>Free & Private</span>
+                </div>
+                <div class="home-hero-stat">
+                    <strong>7</strong>
+                    <span>Categories</span>
+                </div>
+                <div class="home-hero-stat">
+                    <strong>0</strong>
+                    <span>Sign-up Needed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ MAIN CONTENT ══ -->
     <main class="main-content">
         <div class="container">
 
-            <!-- Search Results -->
-            <div id="searchResults" style="display:none; margin-bottom: 40px;">
-                <h2 class="section-header">Search Results</h2>
-                <div class="grid" id="searchResultsContent"></div>
-            </div>
-
-            <!-- All Calculators List -->
+            <!-- All Calculators Grid -->
             <h2 class="section-header" id="calculators">All Tools</h2>
             <div class="grid" id="calculators-grid-container">
-                <!-- JS fills this -->
-                <div style="grid-column: 1/-1; text-align: center;">Loading tools...</div>
+                <div style="grid-column:1/-1; text-align:center; color:#80868b; padding:40px 0;">
+                    <i class="fas fa-circle-notch fa-spin" style="margin-right:8px;"></i> Loading tools...
+                </div>
             </div>
 
-            <!-- SEO Content Section -->
-            <section class="info-section homepage-info">
-                <h2 style="font-size: 2.2rem; margin-bottom: 25px; color: var(--text-main); text-align: center;">Fair
-                    Calculator: Your
-                    Ultimate Resource for Online Calculators</h2>
+            <!-- SEO Info Section -->
+            <section class="info-section homepage-info" aria-label="About FairCalculator">
+                <h2 style="font-size:1.6rem; margin-bottom:20px; color:var(--text-main); font-weight:700; letter-spacing:-0.3px;">
+                    FairCalculator: Simple Tools for Complex Problems
+                </h2>
 
                 <div class="info-content-card">
-
                     <div class="info-grid">
                         <div>
-                            <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4rem;"><i
-                                    class="fas fa-chart-line" style="margin-right: 10px;"></i>Empowering Smart Decisions
+                            <h3 style="color:var(--primary); margin-bottom:12px; font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+                                <i class="fas fa-chart-line"></i> Empowering Smart Decisions
                             </h3>
-                            <p style="color: var(--text-muted);">
-                                At <strong>FairCalculator</strong>, we believe that complex problems deserve simple
-                                solutions. Whether you're navigating the complexities of <strong>mortgage
-                                    payments</strong>, calculating your <strong>ideal weight</strong>, or solving
-                                intricate <strong>math equations</strong>, our tools are designed to provide instant,
-                                accurate, and easy-to-understand results.
+                            <p style="color:var(--text-muted); font-size:0.925rem;">
+                                At <strong>FairCalculator</strong>, we believe complex problems deserve simple solutions.
+                                Whether you're navigating <strong>mortgage payments</strong>, calculating your <strong>ideal weight</strong>,
+                                or solving <strong>math equations</strong>, our tools deliver instant, accurate, easy-to-understand results.
                             </p>
                         </div>
                         <div>
-                            <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4rem;"><i
-                                    class="fas fa-shield-alt" style="margin-right: 10px;"></i>Privacy & Precision</h3>
-                            <p style="color: var(--text-muted);">
-                                Your data stays with you. All our calculations are performed locally in your browser,
-                                ensuring the highest level of <strong>privacy</strong>. We combine clean code with
-                                rigorous mathematical formulas to deliver a premium user experience without the clutter
-                                or cost associated with professional financial software.
+                            <h3 style="color:var(--primary); margin-bottom:12px; font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+                                <i class="fas fa-shield-alt"></i> Privacy & Precision
+                            </h3>
+                            <p style="color:var(--text-muted); font-size:0.925rem;">
+                                Your data stays with you. All calculations are performed <strong>locally in your browser</strong>
+                                — nothing is sent to any server. We combine clean code with rigorous mathematical formulas for a
+                                premium experience without clutter or cost.
                             </p>
                         </div>
                     </div>
 
-                    <h3
-                        style="color: var(--text-main); margin-bottom: 20px; font-size: 1.6rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
-                        Explore Our Specialized Toolkits</h3>
+                    <h3 style="color:var(--text-main); margin-bottom:16px; font-size:1.1rem; font-weight:700; border-bottom:1px solid var(--border); padding-bottom:12px;">
+                        Explore Our Specialized Toolkits
+                    </h3>
 
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-                        <div style="background: #f8fafc; padding: 20px; border-radius: 12px;">
-                            <h4 style="margin-bottom: 10px; color: #1d4ed8;"><i class="fas fa-coins"
-                                    style="margin-right: 10px;"></i> Finance</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">Master your personal economy with
-                                tools for <strong>Compound Interest</strong>, <strong>Loan Amortization</strong>, and
-                                <strong>Income Tax</strong> estimates.
+                    <div class="toolkits-grid">
+                        <div class="feature-box">
+                            <h4 style="margin-bottom:8px; color:#1a73e8; font-size:0.95rem; display:flex; align-items:center; gap:7px;">
+                                <i class="fas fa-coins"></i> Finance
+                            </h4>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">
+                                Compound Interest, Loan, EMI, Income Tax, and 20+ more tools.
                             </p>
                         </div>
-                        <div style="background: #f8fafc; padding: 20px; border-radius: 12px;">
-                            <h4 style="margin-bottom: 10px; color: #047857;"><i class="fas fa-square-root-variable"
-                                    style="margin-right: 10px;"></i> Mathematics</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">From <strong>Square Roots</strong>
-                                to
-                                <strong>System of Equations</strong>, we make high-level math accessible to students and
-                                professionals alike.
+                        <div class="feature-box">
+                            <h4 style="margin-bottom:8px; color:#0f9d58; font-size:0.95rem; display:flex; align-items:center; gap:7px;">
+                                <i class="fas fa-square-root-variable"></i> Mathematics
+                            </h4>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">
+                                Square Roots, Fractions, System of Equations, LCM, HCF and more.
                             </p>
                         </div>
-                        <div style="background: #f8fafc; padding: 20px; border-radius: 12px;">
-                            <h4 style="margin-bottom: 10px; color: #b91c1c;"><i class="fas fa-heart-pulse"
-                                    style="margin-right: 10px;"></i> Health & Fitness</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">Track your wellness journey using
-                                our <strong>BMI</strong>, <strong>Calorie</strong>, and <strong>Age</strong> calculators
-                                based on global health standards.</p>
+                        <div class="feature-box">
+                            <h4 style="margin-bottom:8px; color:#d93025; font-size:0.95rem; display:flex; align-items:center; gap:7px;">
+                                <i class="fas fa-heart-pulse"></i> Health
+                            </h4>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">
+                                BMI, Calorie, Age — all based on global health standards.
+                            </p>
                         </div>
-                        <div style="background: #f8fafc; padding: 20px; border-radius: 12px;">
-                            <h4 style="margin-bottom: 10px; color: #92400e;"><i class="fas fa-history"
-                                    style="margin-right: 10px;"></i> Efficiency</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">Save time with our <strong>Date
-                                    Differencing</strong> tools, <strong>Time Conversion</strong> modules, and
-                                <strong>Business Day</strong> trackers.
+                        <div class="feature-box">
+                            <h4 style="margin-bottom:8px; color:#f29900; font-size:0.95rem; display:flex; align-items:center; gap:7px;">
+                                <i class="fas fa-clock"></i> Date & Time
+                            </h4>
+                            <p style="font-size:0.85rem; color:var(--text-muted);">
+                                Date Difference, Business Days, Week Calculator and more.
                             </p>
                         </div>
                     </div>
 
-                    <div
-                        style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%); border-radius: 12px; border-left: 5px solid #3b82f6;">
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-weight: 700;">Why "Fair"
-                            Calculator?</h4>
-                        <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem;">
-                            The Internet is full of cluttered, advertisement-heavy tools that harvest user data. We
-                            aimed to build something <strong>Fair</strong>: ad-free, data-minimalist, and beautifully
-                            fast. Every calculator on this platform is rigorously tested and optimized for speed and
-                            accessibility across all devices.
+                    <div class="callout-box">
+                        <h4 style="margin-bottom:8px; color:var(--text-main); font-weight:700; display:flex; align-items:center; gap:8px; font-size:1rem;">
+                            <i class="fas fa-balance-scale" style="color:var(--primary);"></i> Why "Fair" Calculator?
+                        </h4>
+                        <p style="margin:0; color:#374151; font-size:0.9rem;">
+                            The internet is full of cluttered, ad-heavy tools that harvest user data. We built something
+                            <strong>Fair</strong>: data-minimalist, beautifully fast, and rigorously tested on every device.
                         </p>
                     </div>
-
                 </div>
             </section>
 
-            <!-- Static crawlable links for search engines (noscript fallback) -->
+            <!-- SEO static links (noscript) -->
             <noscript>
                 <nav aria-label="All Calculators">
                     <h2>All Calculators</h2>
@@ -262,75 +294,74 @@
                         <li><a href="calculators/discount-calculator">Discount Calculator</a></li>
                         <li><a href="calculators/salary-calculator">Salary Calculator</a></li>
                         <li><a href="calculators/retirement-calculator">Retirement Calculator</a></li>
-                        <li><a href="calculators/uk-stamp-duty-calculator">UK Stamp Duty Calculator</a></li>
+                        <li><a href="calculators/bmi-calculator">BMI Calculator</a></li>
+                        <li><a href="calculators/calorie-calculator">Calorie Calculator</a></li>
+                        <li><a href="calculators/age-calculator">Age Calculator</a></li>
+                        <li><a href="calculators/percentage-calculator">Percentage Calculator</a></li>
+                        <li><a href="calculators/area-calculator">Area Calculator</a></li>
+                        <li><a href="calculators/volume-calculator">Volume Calculator</a></li>
+                        <li><a href="calculators/temperature-converter">Temperature Converter</a></li>
+                        <li><a href="calculators/subnet-calculator">Subnet Calculator</a></li>
+                        <li><a href="calculators/bandwidth-calculator">Bandwidth Calculator</a></li>
+                        <li><a href="calculators/sip-calculator">SIP Calculator</a></li>
                         <li><a href="calculators/gold-loan-calculator">Gold Loan Calculator</a></li>
-                        <li><a href="calculators/rmd-calculator">RMD Calculator</a></li>
-                        <li><a href="calculators/uk-salary-sacrifice-calculator">UK Salary Sacrifice Calculator</a></li>
-                        <li><a href="calculators/tip-calculator">Tip Calculator</a></li>
-                        <li><a href="calculators/australian-income-tax-calculator">Australian Income Tax Calculator</a></li>
-                        <li><a href="calculators/australian-gst-calculator">Australian GST Calculator</a></li>
-                        <li><a href="calculators/sales-tax-calculator">Sales Tax Calculator</a></li>
+                        <li><a href="calculators/uk-stamp-duty-calculator">UK Stamp Duty Calculator</a></li>
                         <li><a href="calculators/us-stamp-duty-calculator">US Stamp Duty Calculator</a></li>
-                        <li><a href="calculators/margin-calculator">Margin Calculator</a></li>
                         <li><a href="calculators/nz-tax-calculator">NZ Income Tax Calculator</a></li>
                         <li><a href="calculators/nz-gst-calculator">NZ GST Calculator</a></li>
-                        <li><a href="calculators/sip-calculator">SIP Calculator</a></li>
-                        <li><a href="calculators/percentage-calculator">Percentage Calculator</a></li>
+                        <li><a href="calculators/australian-income-tax-calculator">Australian Income Tax Calculator</a></li>
+                        <li><a href="calculators/australian-gst-calculator">Australian GST Calculator</a></li>
+                        <li><a href="calculators/uk-salary-sacrifice-calculator">UK Salary Sacrifice Calculator</a></li>
+                        <li><a href="calculators/margin-calculator">Margin Calculator</a></li>
+                        <li><a href="calculators/tip-calculator">Tip Calculator</a></li>
                         <li><a href="calculators/fraction-calculator">Fraction Calculator</a></li>
                         <li><a href="calculators/square-root-calculator">Square Root Calculator</a></li>
                         <li><a href="calculators/exponent-calculator">Exponent Calculator</a></li>
                         <li><a href="calculators/logarithm-calculator">Logarithm Calculator</a></li>
                         <li><a href="calculators/absolute-value-equation-solver">Absolute Value Equation Solver</a></li>
                         <li><a href="calculators/system-of-equations-solver">System of Equations Solver</a></li>
-                        <li><a href="calculators/area-calculator">Area Calculator</a></li>
-                        <li><a href="calculators/volume-calculator">Volume Calculator</a></li>
                         <li><a href="calculators/standard-deviation-calculator">Standard Deviation Calculator</a></li>
                         <li><a href="calculators/lcm-calculator">LCM Calculator</a></li>
                         <li><a href="calculators/hcf-calculator">HCF Calculator</a></li>
-                        <li><a href="calculators/bmi-calculator">BMI Calculator</a></li>
-                        <li><a href="calculators/calorie-calculator">Calorie Calculator</a></li>
-                        <li><a href="calculators/age-calculator">Age Calculator</a></li>
                         <li><a href="calculators/date-difference-calculator">Date Difference Calculator</a></li>
                         <li><a href="calculators/time-calculator">Time Calculator</a></li>
                         <li><a href="calculators/business-days-calculator">Business Days Calculator</a></li>
                         <li><a href="calculators/leap-year-calculator">Leap Year Calculator</a></li>
                         <li><a href="calculators/week-calculator">Week Calculator</a></li>
-                        <li><a href="calculators/temperature-converter">Temperature Converter</a></li>
                         <li><a href="calculators/number-to-words-converter">Number to Words Converter</a></li>
-                        <li><a href="calculators/subnet-calculator">Subnet Calculator</a></li>
-                        <li><a href="calculators/bandwidth-calculator">Bandwidth Calculator</a></li>
                         <li><a href="calculators/frequency-calculator">Frequency Calculator</a></li>
                         <li><a href="calculators/spring-constant-calculator">Spring Constant Calculator</a></li>
                         <li><a href="calculators/wavelength-calculator">Wavelength Calculator</a></li>
+                        <li><a href="calculators/rmd-calculator">RMD Calculator</a></li>
+                        <li><a href="calculators/retirement-calculator">Retirement Calculator</a></li>
                     </ul>
                 </nav>
             </noscript>
         </div>
     </main>
 
-    <!-- Footer -->
+    <!-- ══ FOOTER ══ -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-
-                <div>
-                    <span
-                        style="font-weight: 800; font-size: 1.2rem; display:block; margin-bottom:10px; color:var(--text-main);">FairCalculator</span>
-                    <p>
-                        Simple, fast, and accurate online calculators for finance, math, health, and daily life
-                        problems.
-                    </p>
+                <div class="footer-brand">
+                    <strong>
+                        <i class="fas fa-calculator" style="color:var(--primary); margin-right:6px;"></i>
+                        FairCalculator
+                    </strong>
+                    <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
-
                 <div>
-                    <h4>Menu</h4>
+                    <h4>Explore</h4>
                     <ul>
                         <li><a href="/">Home</a></li>
+                        <li><a href="categories/finance-calculators.html">Finance Tools</a></li>
+                        <li><a href="categories/math-calculators.html">Math Tools</a></li>
+                        <li><a href="categories/health-calculators.html">Health Tools</a></li>
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
-
                 <div>
                     <h4>Legal</h4>
                     <ul>
@@ -341,63 +372,54 @@
                     </ul>
                 </div>
             </div>
-
-            <div class="copyright">
-                &copy; 2026 FairCalculator. All rights reserved.
-            </div>
+            <div class="copyright">&copy; <span id="currentYear">2026</span> FairCalculator. All rights reserved.</div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <!-- Define Root path as empty for the homepage -->
+    <!-- ══ JAVASCRIPT ══ -->
     <script>var ROOT_PATH = '';</script>
-
-    <!-- Load Data and Logic Modules -->
     <script src="assets/js/data.js" defer></script>
     <script src="assets/js/search.js" defer></script>
     <script src="assets/js/mobile-menu.js" defer></script>
 
-    <!-- Homepage Specific Rendering -->
+    <!-- Homepage: render category tabs + calculator grid -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
-            // 1. Render Categories (To match style of sub-pages)
+            // 1. Category bar
             const categoriesData = [
-                { name: 'Financial Tools', url: 'categories/finance-calculators' },
-                { name: 'Indian Calculators', url: 'categories/indian-calculators' },
-                { name: 'Math Calculators', url: 'categories/math-calculators' },
-                { name: 'Physics Calculators', url: 'categories/physics-calculators' },
-                { name: 'Health & Fitness', url: 'categories/health-calculators' },
-                { name: 'Date & Time', url: 'categories/date-time-calculators' },
-                { name: 'Unit Converters', url: 'categories/unit-converters' }
+                { name: '💰 Financial', url: 'categories/finance-calculators.html' },
+                { name: '🇮🇳 Indian', url: 'categories/indian-calculators.html' },
+                { name: '📐 Math', url: 'categories/math-calculators.html' },
+                { name: '⚡ Physics', url: 'categories/physics-calculators.html' },
+                { name: '❤️ Health', url: 'categories/health-calculators.html' },
+                { name: '📅 Date & Time', url: 'categories/date-time-calculators.html' },
+                { name: '🔄 Converters', url: 'categories/unit-converters.html' },
             ];
 
             const categoryList = document.getElementById('category-list');
             if (categoryList) {
-                categoryList.innerHTML = '';
-                // "All" Button (Active)
-                categoryList.innerHTML += `<li><a href="index.html" style="background: var(--primary); color: white; border-color: var(--primary);">All</a></li>`;
-
+                categoryList.innerHTML = `<li><a href="./" style="background:var(--primary);color:#fff;border-color:var(--primary);">All</a></li>`;
                 categoriesData.forEach(cat => {
                     categoryList.innerHTML += `<li><a href="${cat.url}">${cat.name}</a></li>`;
                 });
             }
 
-            // 2. Render All Calculators Grid
+            // 2. Calculator cards grid
             const gridContainer = document.getElementById('calculators-grid-container');
             if (gridContainer && typeof calculatorsData !== 'undefined') {
                 gridContainer.innerHTML = '';
-
                 calculatorsData.forEach(tool => {
                     const card = document.createElement('a');
                     card.href = tool.url;
                     card.className = 'card';
+                    card.setAttribute('aria-label', tool.name);
                     card.innerHTML = `
                         <h3>
-                            <i class="fas ${tool.icon || 'fa-calculator'}" style="margin-right:8px; color:var(--primary);"></i>
+                            <i class="fas ${tool.icon || 'fa-calculator'}"></i>
                             ${tool.name}
                         </h3>
-                        <p>${tool.desc}</p>
+                        <p>${tool.desc || ''}</p>
                     `;
                     gridContainer.appendChild(card);
                 });
@@ -405,31 +427,21 @@
         });
     </script>
 
-    <!-- Performance Optimized: Analytics scripts at end of body -->
-    <!-- Google tag (gtag.js) -->
+    <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BVENYYJ869"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
+        function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-
         gtag('config', 'G-BVENYYJ869');
     </script>
-    <script>
-        window.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll("script[src*='widgets']").forEach(function (script) {
-                script.setAttribute("defer", "defer");
-            });
-        });
-    </script>
     <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "udqk27trde");
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window,document,"clarity","script","udqk27trde");
     </script>
 
 </body>
-
 </html>

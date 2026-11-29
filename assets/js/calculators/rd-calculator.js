@@ -34,51 +34,55 @@ document.addEventListener('DOMContentLoaded', () => {
             calculateRD();
         });
         monthlyInput.addEventListener('input', (e) => {
-            monthlySlider.value = e.target.value;
+            const min = parseFloat(monthlySlider.min) || 0;
+            const max = parseFloat(monthlySlider.max) || 100000;
+            const v = parseFloat(e.target.value) || min;
+            monthlySlider.value = Math.min(max, Math.max(min, v));
             syncSliderTrack(monthlySlider);
             calculateRD();
         });
     }
 
     function syncSliderTrack(slider) {
-        const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+        const min = parseFloat(slider.min) || 0;
+        const max = parseFloat(slider.max) || 100;
+        const pct = Math.min(100, Math.max(0, ((slider.value - min) / (max - min)) * 100));
         slider.style.setProperty('--pct', pct + '%');
     }
 
-    [rateInput, tenureInput, tenureType].forEach(el => {
+    [rateInput, tenureInput].forEach(el => {
         if (el) el.addEventListener('input', calculateRD);
     });
+    if (tenureType) tenureType.addEventListener('change', calculateRD);
 
     function calculateRD() {
-        const monthly = parseFloat(monthlyInput.value) || 0;
-        const annualRate = parseFloat(rateInput.value) || 0;
-        let tenure = parseFloat(tenureInput.value) || 0;
+        const monthly = parseFloat(monthlyInput ? monthlyInput.value : 0);
+        const annualRate = parseFloat(rateInput ? rateInput.value : 0);
+        let tenure = parseFloat(tenureInput ? tenureInput.value : 0);
 
-        if (tenureType.value === 'years') tenure *= 12; // Convert to months
+        if (isNaN(monthly) || isNaN(annualRate) || isNaN(tenure) || monthly <= 0 || annualRate < 0 || tenure <= 0) {
+            if (maturityValueDisplay) maturityValueDisplay.textContent = '₹0';
+            if (investedAmountDisplay) investedAmountDisplay.textContent = '₹0';
+            if (interestEarnedDisplay) interestEarnedDisplay.textContent = '₹0';
+            updateDonut(0, 0, 0);
+            return;
+        }
 
-        // Standard Indian Bank RD formula (Quarterly Compounding)
-        // M = P * ((1+r)^n - 1) / (1 - (1+r)^(-1/3))
-        // where r = quarterly rate = i/400
+        if (tenureType && tenureType.value === 'years') tenure *= 12;
 
         const i = annualRate / 100;
         const totalInvested = monthly * tenure;
         let maturityValue = 0;
 
         if (i > 0) {
-            // Formula: M = R[(1+i)^n - 1] / (1-(1+i)^(-1/3))
-            // n is total number of quarters, but usually it's calculated month by month compounding quarterly
-            // Simplified approximation/Standard Bank formula:
             const r = i / 4; // quarterly rate
             const quarters = tenure / 3;
-
-            // Traditional formula for monthly installments with quarterly compounding:
-            // S = R * [ ( (1 + i)^n - 1 ) / ( 1 - (1+i)^(-1/3) ) ]  where i is quarterly rate
             maturityValue = monthly * ((Math.pow(1 + r, quarters) - 1) / (1 - Math.pow(1 + r, -1 / 3)));
         } else {
             maturityValue = totalInvested;
         }
 
-        const totalInterest = maturityValue - totalInvested;
+        const totalInterest = Math.max(0, maturityValue - totalInvested);
 
         if (maturityValueDisplay) maturityValueDisplay.textContent = toShort(maturityValue);
         if (investedAmountDisplay) investedAmountDisplay.textContent = toShort(totalInvested);
@@ -88,8 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateDonut(inv, ret, total) {
-        if (!chartInvested || !chartInterest || total <= 0) return;
         const CIRC = 2 * Math.PI * 54;
+        if (!chartInvested || !chartInterest || total <= 0) {
+            if (chartInvested) chartInvested.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+            if (chartInterest) chartInterest.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+            if (chartInvPct) chartInvPct.textContent = '0%';
+            if (chartIntPct) chartIntPct.textContent = '0%';
+            return;
+        }
         const invPct = inv / total;
         const retPct = ret / total;
 

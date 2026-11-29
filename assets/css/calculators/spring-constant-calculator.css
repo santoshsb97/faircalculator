@@ -109,7 +109,7 @@
 }
 
 .result-card.constant {
-    border-top: 5px solid #3b82f6;
+    border-top: 5px solid #1a73e8;
 }
 
 .result-card.displacement {
@@ -144,7 +144,7 @@
 
 /* Formula Box */
 .formula-box {
-    background: #eff6ff;
+    background: #e8f0fe;
     border: 1px solid #bfdbfe;
     border-radius: 12px;
     padding: 20px;

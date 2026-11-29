@@ -56,7 +56,7 @@ const US_STATE_RATES = {
   'RI': { name: 'Rhode Island', rate: 0.46, notes: '$4.60 per $1,000 of value' },
   'SC': { name: 'South Carolina', rate: 0.37, notes: '$3.70 per $1,000 (deed recording fee)' },
   'SD': { name: 'South Dakota', rate: 0, noTax: true, notes: 'No state transfer tax' },
-  'TN': { name: 'Tennessee', rate: 0.037, notes: '$0.37 per $100; Nashville area has local additions' },
+  'TN': { name: 'Tennessee', rate: 0.37, notes: '$0.37 per $100; Nashville area has local additions' },
   'TX': { name: 'Texas', rate: 0, noTax: true, notes: 'No state transfer tax' },
   'UT': { name: 'Utah', rate: 0, noTax: true, notes: 'No state transfer tax' },
   'VT': { name: 'Vermont', rate: 1.25, notes: '1.25% under $100k; 1.45% above $100k; Land Gains Tax may apply' },
@@ -115,12 +115,15 @@ function calcConnecticutTax(price) {
 
 // ─── New Jersey Graduated ──────────────────────────────────────────────────
 function calcNJTax(price, buyerType) {
-  // Standard (seller pays 1%/1.5% depending on amount)
-  // Buyer's mansion surtax applies for properties > $1M
+  // Standard progressive bands: 1% up to $350k, 1.5% $350k–$1M,
+  // and 2% above $1M (1.5% seller transfer + 1% buyer mansion fee above $1M)
   let tax;
   if (price <= 350000) tax = price * 0.01;
   else if (price <= 1000000) tax = 350000 * 0.01 + (price - 350000) * 0.015;
-  else tax = 350000 * 0.01 + 650000 * 0.015 + (price - 1000000) * 0.01;
+  else {
+    const over1MRate = buyerType === 'seller' ? 0.015 : 0.02;
+    tax = 350000 * 0.01 + 650000 * 0.015 + (price - 1000000) * over1MRate;
+  }
   return tax;
 }
 
@@ -148,19 +151,12 @@ function calcHawaiiTax(price) {
 // ─── NY Mansion Tax ────────────────────────────────────────────────────────
 function calcNYMansionTax(price) {
   if (price < 1000000) return 0;
-  const thresholds = [
-    { min: 1000000, max: 1999999, rate: 0.01 },
-    { min: 2000000, max: 2999999, rate: 0.0125 },
-    { min: 3000000, max: 4999999, rate: 0.015 },
-    { min: 5000000, max: 9999999, rate: 0.0225 },
-    { min: 10000000, max: 14999999, rate: 0.0325 },
-    { min: 15000000, max: 19999999, rate: 0.035 },
-    { min: 20000000, max: 24999999, rate: 0.039 },
-    { min: 25000000, max: Infinity, rate: 0.039 },
-  ];
-  for (const t of thresholds) {
-    if (price >= t.min && price <= t.max) return price * t.rate;
-  }
+  if (price < 2000000) return price * 0.01;
+  if (price < 3000000) return price * 0.0125;
+  if (price < 5000000) return price * 0.015;
+  if (price < 10000000) return price * 0.0225;
+  if (price < 15000000) return price * 0.0325;
+  if (price < 20000000) return price * 0.035;
   return price * 0.039;
 }
 
@@ -200,7 +196,7 @@ function calculateTransferTax(price, stateCode, buyerType) {
     rows.push({ band: 'Graduated Bands', rate: '0.75%–2.25%', taxable: fmtCurrency(price), tax: fmtCurrency(stateTax) });
   } else if (stateCode === 'NJ') {
     stateTax = calcNJTax(price, buyerType);
-    rows.push({ band: 'State Transfer Tax', rate: '1.0%–1.5%', taxable: fmtCurrency(price), tax: fmtCurrency(stateTax) });
+    rows.push({ band: 'State Transfer Tax', rate: '1.0%–2.0%', taxable: fmtCurrency(price), tax: fmtCurrency(stateTax) });
   } else if (stateCode === 'HI') {
     stateTax = calcHawaiiTax(price);
     rows.push({ band: 'Graduated Bands', rate: '0.1%–1.6%', taxable: fmtCurrency(price), tax: fmtCurrency(stateTax) });

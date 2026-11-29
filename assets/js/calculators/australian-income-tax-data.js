@@ -145,20 +145,7 @@ const australianTaxData = {
     },
     // 2016-2017 (Budget Repair Levy applied >180k = +2%)
     "2016-2017": {
-        resident: [
-            { limit: 18200, rate: 0 },
-            { limit: 37000, rate: 0.19 },
-            { limit: 87000, rate: 0.325 },
-            { limit: 180000, rate: 0.37 },
-            { limit: Infinity, rate: 0.49 } // 45 + 2 + 2(medicare) = 49 -- No, Medicare is separate. Tax is 47% (45+2).
-        ],
-        // Correction: Budget Repair Levy (2%) is separate from Medicare.
-        // Tax rates:
-        // 0-18200: 0
-        // 18201-37000: 19%
-        // 37001-87000: 32.5%
-        // 87001-180000: 37%
-        // >180000: 45% + 2% levy = 47%
+        // Tax rates: 0-18200: 0, 18201-37000: 19%, 37001-87000: 32.5%, 87001-180000: 37%, >180000: 45% + 2% levy = 47%
         resident: [
             { limit: 18200, rate: 0 },
             { limit: 37000, rate: 0.19 },

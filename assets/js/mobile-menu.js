@@ -6,23 +6,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeMenu = document.getElementById('closeMenu');
 
     if (menuToggle && mobileMenu && closeMenu) {
-        // Open
+        const openDrawer = () => {
+            mobileMenu.classList.add('active');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            menuToggle.setAttribute('aria-expanded', 'true');
+        };
+
+        const closeDrawer = () => {
+            mobileMenu.classList.remove('active');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        };
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+
         menuToggle.addEventListener('click', (e) => {
             e.stopPropagation();
-            mobileMenu.classList.add('active');
+            if (mobileMenu.classList.contains('active')) closeDrawer();
+            else openDrawer();
         });
 
-        // Close Button
-        closeMenu.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
+        closeMenu.addEventListener('click', closeDrawer);
+
+        // Close on any link click inside drawer (important for same-page #anchors)
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeDrawer);
         });
 
         // Close on Outside Click
         document.addEventListener('click', (e) => {
-            if (mobileMenu.classList.contains('active') && 
-                !mobileMenu.contains(e.target) && 
+            if (mobileMenu.classList.contains('active') &&
+                !mobileMenu.contains(e.target) &&
                 !menuToggle.contains(e.target)) {
-                mobileMenu.classList.remove('active');
+                closeDrawer();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeDrawer();
             }
         });
     }

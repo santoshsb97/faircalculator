@@ -17,14 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const yearsLastWillEl = document.getElementById('yearsLastWill');
             const statusMessage = document.getElementById('statusMessage');
 
-            // Search Hiding Logic
-            const searchInput = document.getElementById('searchInput');
-            const toolContainer = document.getElementById('tool-container');
-            if (searchInput && toolContainer) {
-                searchInput.addEventListener('input', (e) => {
-                    toolContainer.style.display = e.target.value.trim().length > 0 ? 'none' : 'block';
-                });
-            }
 
             // Format Helper
             const formatMoney = (amount) => {
@@ -40,8 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const rate = parseFloat(returnRate.value) / 100;
                     const income = parseFloat(annualIncome.value);
 
-                    if (isNaN(currAge) || isNaN(retAge) || isNaN(rate) || isNaN(income)) {
-                        alert('Please enter valid numbers for all required fields.');
+                    if (isNaN(currAge) || isNaN(retAge) || isNaN(rate) || isNaN(income) ||
+                        currAge < 0 || savings < 0 || monthly < 0 || rate < 0 || income <= 0) {
+                        alert('Please enter valid non-negative values (and positive desired annual income).');
                         return;
                     }
 
@@ -88,13 +81,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Status message logic
                     statusMessage.className = 'status-box'; // Reset classes
                     if (yearsLast >= 25) {
-                        statusMessage.textContent = 'âœ“ Great! Your savings should last throughout retirement.';
+                        statusMessage.textContent = '✓ Great! Your savings should last throughout retirement.';
                         statusMessage.classList.add('status-success');
                     } else if (yearsLast >= 15) {
-                        statusMessage.textContent = 'âš  Your savings might last, but consider increasing contributions.';
+                        statusMessage.textContent = '⚠ Your savings might last, but consider increasing contributions.';
                         statusMessage.classList.add('status-warning');
                     } else {
-                        statusMessage.textContent = 'âœ— Warning: You may need to save more to meet your income goals.';
+                        statusMessage.textContent = '✗ Warning: You may need to save more to meet your income goals.';
                         statusMessage.classList.add('status-danger');
                     }
 

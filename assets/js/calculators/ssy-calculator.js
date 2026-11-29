@@ -42,7 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
             calculateSSY();
         });
         investInput.addEventListener('input', (e) => {
-            let val = parseInt(e.target.value) || 0;
+            let val = parseInt(e.target.value, 10) || 0;
+            if (val < 0) val = 0;
             if (val > 150000) val = 150000;
             investSlider.value = val;
             syncSliderTrack(investSlider);
@@ -51,7 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function syncSliderTrack(slider) {
-        const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+        const min = parseFloat(slider.min) || 0;
+        const max = parseFloat(slider.max) || 150000;
+        const pct = Math.min(100, Math.max(0, ((slider.value - min) / (max - min)) * 100));
         slider.style.setProperty('--pct', pct + '%');
     }
 
@@ -61,10 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ── MAIN CALCULATION ─────────────────────────────────────── */
     function calculateSSY() {
-        const yearlyInvest = parseFloat(investInput.value) || 0;
-        const annualRate = parseFloat(rateInput.value) || 8.2;
-        const childAge = parseInt(ageInput.value) || 0;
-        const startYear = parseInt(startYearInput.value) || new Date().getFullYear();
+        const rawInvest = parseFloat(investInput ? investInput.value : 0);
+        const yearlyInvest = isNaN(rawInvest) ? 0 : Math.min(150000, Math.max(0, rawInvest));
+        const rawRate = rateInput && rateInput.value.trim() !== '' ? parseFloat(rateInput.value) : 8.2;
+        const annualRate = isNaN(rawRate) ? 8.2 : Math.max(0, rawRate);
+        const rawAge = parseInt(ageInput ? ageInput.value : '0', 10);
+        const childAge = isNaN(rawAge) ? 0 : Math.min(10, Math.max(0, rawAge));
+        const rawYear = parseInt(startYearInput ? startYearInput.value : '', 10);
+        const startYear = (!isNaN(rawYear) && rawYear > 0) ? rawYear : new Date().getFullYear();
 
         // SSY Rules: 
         // 1. Deposits for 15 years.
@@ -112,8 +119,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateDonut(inv, ret, total) {
-        if (!chartInvested || !chartInterest || total <= 0) return;
         const CIRC = 2 * Math.PI * 54;
+        if (!chartInvested || !chartInterest || total <= 0) {
+            if (chartInvested) chartInvested.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+            if (chartInterest) chartInterest.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+            if (chartInvPct) chartInvPct.textContent = '0%';
+            if (chartIntPct) chartIntPct.textContent = '0%';
+            return;
+        }
         const invPct = inv / total;
         const retPct = ret / total;
 

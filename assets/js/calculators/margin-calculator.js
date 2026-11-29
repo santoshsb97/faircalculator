@@ -112,7 +112,7 @@ function calculate() {
 
         revenue = cost * (1 + mkup / 100);
         grossProfit = revenue - cost;
-        grossMargin = (grossProfit / revenue) * 100;
+        grossMargin = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
         markup = mkup;
     }
 
@@ -123,15 +123,15 @@ function calculate() {
 
         if (isNaN(targetMargin) || isNaN(revenue))
             return errEl.textContent = 'Please enter a valid margin % and revenue.';
-        if (targetMargin <= MIN_MARGIN || targetMargin >= MAX_MARGIN)
-            return errEl.textContent = 'Margin must be between 0 and 100%.';
+        if (targetMargin < MIN_MARGIN || targetMargin >= MAX_MARGIN)
+            return errEl.textContent = 'Margin must be between 0% and less than 100%.';
         if (revenue <= 0)
             return errEl.textContent = 'Revenue must be a positive number.';
 
         cost = revenue * (1 - targetMargin / 100);
         grossProfit = revenue - cost;
         grossMargin = targetMargin;
-        markup = (grossProfit / cost) * 100;
+        markup = cost > 0 ? (grossProfit / cost) * 100 : 0;
     }
 
     /* ── Update equation row ── */

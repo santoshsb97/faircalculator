@@ -72,8 +72,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (tenureInput) {
     tenureInput.addEventListener('input', e => {
+      if (e.target.value === '') return;
       const max = tenureTypeSelect && tenureTypeSelect.value === 'months' ? 360 : 30;
-      let val = parseInt(e.target.value);
+      let val = parseInt(e.target.value, 10);
+      if (isNaN(val)) return;
+      if (val > max) { val = max; e.target.value = max; }
+      if (val >= 1 && tenureSlider) {
+        tenureSlider.value = val;
+        tenureSlider.setAttribute('aria-valuenow', val);
+        updateSliderTrack(tenureSlider);
+      }
+      calculateEMI();
+    });
+    tenureInput.addEventListener('blur', e => {
+      const max = tenureTypeSelect && tenureTypeSelect.value === 'months' ? 360 : 30;
+      let val = parseInt(e.target.value, 10);
       if (isNaN(val) || val < 1) val = 1;
       if (val > max) val = max;
       e.target.value = val;
@@ -194,10 +207,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Last payment adjustment
-      if (principalThisMonth + extraPayment >= balance) {
+      if (principalThisMonth >= balance) {
         principalThisMonth = balance;
         extraPayment       = 0;
         actualEMI          = principalThisMonth + interestThisMonth;
+      } else if (principalThisMonth + extraPayment > balance) {
+        extraPayment       = balance - principalThisMonth;
       }
 
       balance    -= (principalThisMonth + extraPayment);
@@ -295,8 +310,23 @@ document.addEventListener('DOMContentLoaded', () => {
     [emiValueDisplay, totalInterestDisplay, totalPaymentDisplay].forEach(el => {
       if (el) el.textContent = '—';
     });
-    if (chartPrincipalAmount) chartPrincipalAmount.textContent = '—';
-    if (chartInterestAmount)  chartInterestAmount.textContent  = '—';
+    if (displayTenure) displayTenure.textContent = '—';
+    const savingEl = document.getElementById('tenure-saving');
+    if (savingEl) savingEl.style.display = 'none';
+    if (chartPrincipalPercent) chartPrincipalPercent.textContent = '0%';
+    if (chartInterestPercent)  chartInterestPercent.textContent  = '0%';
+    if (chartPrincipalAmount)  chartPrincipalAmount.textContent  = '—';
+    if (chartInterestAmount)   chartInterestAmount.textContent   = '—';
+    const donut = document.getElementById('donut-chart');
+    if (donut) {
+      const CIRC = 2 * Math.PI * 54;
+      const ps = donut.querySelector('.donut-principal');
+      const is = donut.querySelector('.donut-interest');
+      const lm = donut.querySelector('.donut-label-main');
+      if (ps) ps.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+      if (is) is.setAttribute('stroke-dasharray', `0 ${CIRC}`);
+      if (lm) lm.textContent = '₹0';
+    }
     if (scheduleTbody) scheduleTbody.innerHTML = '';
     if (scheduleThead) scheduleThead.innerHTML = '';
     window._emiSchedule = [];

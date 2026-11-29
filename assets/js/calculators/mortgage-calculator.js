@@ -84,39 +84,42 @@ document.addEventListener('DOMContentLoaded', () => {
         const price = parseFloat(inputs.price.value);
         const down = parseFloat(inputs.down.value) || 0;
         const rate = parseFloat(inputs.rate.value);
-        const term = parseInt(inputs.term.value);
+        const term = parseFloat(inputs.term.value);
         const taxYear = parseFloat(inputs.tax.value) || 0;
         const insYear = parseFloat(inputs.ins.value) || 0;
-        let pmiMonth = parseFloat(inputs.pmi.value) || 0;
+        const pmiRaw = inputs.pmi.value.trim();
+        let pmiMonth = parseFloat(pmiRaw) || 0;
         const hoaMonth = parseFloat(inputs.hoa.value) || 0;
 
-        // 2. Validation
-        if (!price || !rate || !term) {
-            showError("Please fill in Home Price, Interest Rate, and Loan Term.");
+        // 2. Validation (allows 0% rate, blocks negative numbers)
+        if (isNaN(price) || price <= 0 || isNaN(rate) || rate < 0 || isNaN(term) || term <= 0) {
+            showError("Please enter valid Home Price (> 0), Interest Rate (≥ 0%), and Loan Term (> 0).");
+            return;
+        }
+        if (down < 0 || taxYear < 0 || insYear < 0 || pmiMonth < 0 || hoaMonth < 0) {
+            showError("Down payment, taxes, insurance, PMI, and HOA cannot be negative.");
             return;
         }
         if (down >= price) {
-            showError("Down Payment cannot be greater than Home Price.");
+            showError("Down Payment must be less than Home Price.");
             return;
         }
 
-        // 3. Auto-Calculate PMI if 0 and < 20% down
-        // Default PMI rate ~0.5% of loan amount annually
+        // 3. Auto-Estimate PMI only when field is left blank/empty and down < 20%
         const loanAmount = price - down;
         const downPercent = (down / price) * 100;
 
-        if (pmiMonth === 0 && downPercent < 20) {
-            // Estimate PMI: 0.5% yearly of loan amount
+        if (pmiRaw === '' && downPercent < 20) {
             pmiMonth = (loanAmount * 0.005) / 12;
-            document.getElementById('pmi').value = pmiMonth.toFixed(2); // Update input
-        } else if (downPercent >= 20) {
-            pmiMonth = 0; // No PMI needed usually
-            document.getElementById('pmi').value = 0;
+            inputs.pmi.value = pmiMonth.toFixed(2);
+        } else if (downPercent >= 20 && pmiRaw === '') {
+            pmiMonth = 0;
+            inputs.pmi.value = 0;
         }
 
         // 4. Mortgage Formula
         const monthlyRate = (rate / 100) / 12;
-        const numPayments = term * 12;
+        const numPayments = Math.max(1, Math.round(term * 12));
 
         let monthlyPI = 0;
         if (monthlyRate === 0) {
@@ -131,38 +134,41 @@ document.addEventListener('DOMContentLoaded', () => {
         // Cumulative Totals
         let totalInterest = 0;
         let totalPrincipal = 0;
-        let pmiStopMonth = 0;
+        let pmiMonths = 0;
 
         const equityTarget = price * 0.20; // 20% equity target to stop PMI
 
-        currentSchedule.forEach((row, idx) => {
+        currentSchedule.forEach((row) => {
             totalInterest += row.interest;
-            totalPrincipal += row.principal;
-            // PMI stops when down payment + principal paid >= 20% of home price
             if ((down + totalPrincipal) < equityTarget) {
-                pmiStopMonth = idx + 1;
+                pmiMonths++;
             }
+            totalPrincipal += row.principal;
         });
 
         // 6. Lifecycle Components
         const totalTax = taxYear * term;
         const totalIns = insYear * term;
         const totalHOA = hoaMonth * numPayments;
-        const totalPMI = pmiMonth * pmiStopMonth;
+        const totalPMI = pmiMonth * pmiMonths;
         const totalLifecycleCost = loanAmount + totalInterest + totalTax + totalIns + totalHOA + totalPMI;
 
         // Monthly Components (for the header)
         const taxMonth = taxYear / 12;
         const insMonth = insYear / 12;
-        const totalMonthly = monthlyPI + taxMonth + insMonth + pmiMonth + hoaMonth;
+        const effectiveMonthlyPMI = pmiMonths > 0 ? pmiMonth : 0;
+        const totalMonthly = monthlyPI + taxMonth + insMonth + effectiveMonthlyPMI + hoaMonth;
 
         // 7. Show Result Container first
         resultContainer.style.display = 'block';
 
+        const now = new Date();
+        const payoffDate = new Date(now.getFullYear(), now.getMonth() + numPayments, 1);
+
         // 8. Update UI with Total Tenure Data
         updateResults({
             monthly: totalMonthly,
-            principal: loanAmount, // Total Principal is the original loan amount
+            principal: loanAmount,
             interest: totalInterest,
             tax: totalTax,
             ins: totalIns,
@@ -171,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
             totalInterest: totalInterest,
             loanAmount: loanAmount,
             totalCost: totalLifecycleCost,
-            payoffDate: new Date(new Date().setMonth(new Date().getMonth() + numPayments))
+            payoffDate: payoffDate
         });
 
         // 9. Generate and Render Schedule table
@@ -348,6 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
     }
 
     function formatCurrency(num) {

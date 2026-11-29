@@ -69,35 +69,45 @@ function createTable(headers, rows) {
     return html;
 }
 
+function safeLcmPair(a, b) {
+    const g = gcd(a, b);
+    const res = (a / g) * b;
+    return res;
+}
+
 // --- Methods ---
 function cakeMethod(numbers) {
     let working = [...numbers];
     const primes = [];
     const steps = [];
-    let p = 2;
-    const MAX_ITERATIONS = 2000;
-    let iterations = 0;
 
-    while (working.some(n => n > 1) && iterations < MAX_ITERATIONS) {
-        iterations++;
-        const divisible = working.filter(n => n > 1 && n % p === 0).length;
-        if (divisible >= 2) {
-            const before = [...working];
-            working = working.map(n => (n % p === 0) ? n / p : n);
-            if (steps.length < 50) { // UI Performance cap for steps
-                steps.push({ p, before, after: [...working] });
+    // Collect all primes dividing at least 2 working numbers efficiently
+    while (true) {
+        const counts = {};
+        for (const n of working) {
+            if (n <= 1) continue;
+            const uniquePrimes = new Set(getPrimeFactors(n));
+            for (const p of uniquePrimes) {
+                counts[p] = (counts[p] || 0) + 1;
             }
-            primes.push(p);
-        } else {
-            p = getNextPrime(p);
         }
+        const sharedPrimes = Object.keys(counts)
+            .map(Number)
+            .filter(p => counts[p] >= 2)
+            .sort((a, b) => a - b);
+
+        if (sharedPrimes.length === 0) break;
+
+        const p = sharedPrimes[0];
+        const before = [...working];
+        working = working.map(n => (n % p === 0) ? n / p : n);
+        if (steps.length < 50) {
+            steps.push({ p, before, after: [...working] });
+        }
+        primes.push(p);
     }
 
-    if (iterations >= MAX_ITERATIONS) {
-        throw new Error('Calculation too complex for visual Cake Method. Please use Prime Factorization.');
-    }
-
-    let lcm = primes.reduce((a, b) => a * b, 1) * working.reduce((a, b) => a * b, 1);
+    const lcm = primes.reduce((a, b) => a * b, 1) * working.reduce((a, b) => a * b, 1);
     return { lcm, steps, final: working, primes, isStepCapped: (steps.length >= 50 && working.some(n => n > 1)) };
 }
 
@@ -111,7 +121,7 @@ function primeFactorization(numbers) {
         return { n, f };
     });
     let lcm = 1;
-    for (let p in map) lcm *= Math.pow(parseInt(p), map[p]);
+    for (let p in map) lcm *= Math.pow(parseInt(p, 10), map[p]);
     return { lcm, factorsList, map };
 }
 
@@ -119,7 +129,7 @@ function gcfMethod(numbers) {
     if (numbers.length === 2) {
         const [a, b] = numbers;
         const g = gcd(a, b);
-        return { lcm: (a * b) / g, a, b, g };
+        return { lcm: safeLcmPair(a, b), a, b, g };
     }
     let res = numbers[0];
     const steps = [];
@@ -127,14 +137,14 @@ function gcfMethod(numbers) {
         const a = res;
         const b = numbers[i];
         const g = gcd(a, b);
-        res = (a * b) / g;
+        res = safeLcmPair(a, b);
         steps.push({ a, b, g, lcm: res });
     }
     return { lcm: res, steps };
 }
 
 function multiplesMethod(numbers) {
-    const actualLcm = numbers.reduce((a, b) => (a * b) / gcd(a, b));
+    const actualLcm = numbers.reduce((a, b) => safeLcmPair(a, b));
     const MAX_STEPS = 50; // Max multiples to list for demonstration
 
     const grid = numbers.map(n => {
@@ -199,20 +209,22 @@ function calculateLCM() {
                     if (res.isStepCapped) {
                         html += `<p style="font-style: italic; color: #64748b; font-size: 0.85rem;">... showing first 50 steps for performance ...</p>`;
                     }
-                    html += `<p><strong>LCM = ${res.primes.join(' Ã— ')} Ã— ${res.final.join(' Ã— ')} = ${res.lcm}</strong></p>`;
+                    const nonOneFinal = res.final.filter(x => x > 1);
+                    const allMultParts = [...res.primes, ...nonOneFinal];
+                    html += `<p><strong>LCM = ${allMultParts.join(' × ')} = ${res.lcm}</strong></p>`;
                 } else {
-                    html += `<p>No common primes found. Multiply all: ${numbers.join(' Ã— ')} = ${res.lcm}</p>`;
+                    html += `<p>No common primes found. Multiply all: ${numbers.join(' × ')} = ${res.lcm}</p>`;
                 }
                 html += `</div>`;
                 break;
             case 'prime':
                 res = primeFactorization(numbers);
                 html = `<div class="lcm-step"><h3><i class="fas fa-atom"></i> Prime Factorization</h3>`;
-                html += createTable(['Number', 'Factors'], res.factorsList.map(item => [item.n, item.f.join(' Ã— ')]));
+                html += createTable(['Number', 'Factors'], res.factorsList.map(item => [item.n, item.f.join(' × ')]));
                 html += `<p><strong>Highest powers:</strong> `;
                 const parts = [];
                 for (let p in res.map) parts.push(res.map[p] > 1 ? `${p}<sup>${res.map[p]}</sup>` : p);
-                html += `${parts.join(' Ã— ')} = ${res.lcm}</p></div>`;
+                html += `${parts.join(' × ')} = ${res.lcm}</p></div>`;
                 break;
             case 'gcf':
             case 'formula':
@@ -221,7 +233,7 @@ function calculateLCM() {
                 if (res.steps) {
                     html += createTable(['Pair', 'GCD', 'LCM Result'], res.steps.map(s => [`LCM(${s.a}, ${s.b})`, s.g, s.lcm]));
                 } else {
-                    html += `<p>LCM(${res.a}, ${res.b}) = (${res.a} Ã— ${res.b}) / ${res.g} = ${res.lcm}</p>`;
+                    html += `<p>LCM(${res.a}, ${res.b}) = (${res.a} × ${res.b}) / ${res.g} = ${res.lcm}</p>`;
                 }
                 html += `</div>`;
                 break;
@@ -239,7 +251,7 @@ function calculateLCM() {
                 break;
             default:
                 // Fallback simple LCM
-                const simpleLcm = numbers.reduce((a, b) => (a * b) / gcd(a, b));
+                const simpleLcm = numbers.reduce((a, b) => safeLcmPair(a, b));
                 res = { lcm: simpleLcm };
                 html = `<p>Calculation complete using standard formula.</p>`;
         }
