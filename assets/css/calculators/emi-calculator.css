@@ -111,7 +111,7 @@
 /* ── LAYOUT GRID ──────────────────────────────────────────── */
 .calculator-section {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 28px;
   margin-bottom: 32px;
   align-items: start;
@@ -119,7 +119,7 @@
 
 @media (max-width: 900px) {
   .calculator-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 }
@@ -130,6 +130,9 @@
   padding: 28px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .input-panel h2 {
@@ -276,6 +279,8 @@ input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   flex-grow: 1;
+  min-width: 0;
+  width: 100%;
   height: 6px;
   background: linear-gradient(90deg, var(--primary) var(--pct, 33%), #e5e7eb var(--pct, 33%));
   border-radius: 10px;
@@ -352,6 +357,8 @@ input.inline-number-input {
 .results-panel-wrapper {
   position: sticky;
   top: 90px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (max-width: 900px) {
@@ -366,6 +373,9 @@ input.inline-number-input {
   padding: 26px;
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .results-panel h2 {
@@ -419,9 +429,15 @@ input.inline-number-input {
 
 .result-row-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   margin-bottom: 14px;
+}
+
+@media (max-width: 480px) {
+  .result-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .result-card {
@@ -430,6 +446,7 @@ input.inline-number-input {
   padding: 13px 15px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.15);
+  min-width: 0;
 }
 
 .result-label {
@@ -752,12 +769,31 @@ input.inline-number-input {
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .input-panel {
-    padding: 20px;
+  .calculator-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
-  .results-panel {
-    padding: 20px;
+  .input-panel,
+  .results-panel,
+  .info-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+  }
+
+  .results-panel-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0;
+  }
+
+  .result-row-2 {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .emi-primary-card .result-value {
@@ -772,10 +808,6 @@ input.inline-number-input {
   .schedule-header {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .info-section {
-    padding: 20px;
   }
 
   .preset-row {

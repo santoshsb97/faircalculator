@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Free Discount Calculator. Use our fast, accurate tool for shopping calculations. Get precise results and expert guidance on Fair Calculator.">
+    <meta name="description" content="Calculate sale price, total savings, sales tax, and multi-item discounts instantly. Supports percentage off, fixed discounts, coupon codes, and shipping.">
     <link rel="canonical" href="https://www.faircalculator.com/calculators/discount-calculator" />
 
     <!-- Preload Critical Assets -->
@@ -13,7 +12,7 @@
     <link rel="preload" href="../../assets/css/calculators/discount-calculator.css" as="style">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         as="style">
-    <title>Discount Calculator - Percentage & Fixed Amount Off</title>
+    <title>Discount Calculator – Percent Off, Sale Price &amp; Savings | FairCalculator</title>
     <meta name="robots" content="index, follow" />
 
     <!-- 1. GLOBAL ASSETS (Go up 2 folders) -->
@@ -31,14 +30,19 @@
     <!-- Schema -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Discount Calculator",
-      "url": "https://www.faircalculator.com/calculators/discount-calculator",
-      "description": "Free Discount Calculator that supports percentage discounts, fixed amount discounts, tax, and shipping.",
-      "applicationCategory": "CalculatorApplication",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Discount Calculator",
+  "url": "https://www.faircalculator.com/calculators/discount-calculator",
+  "description": "Free online discount calculator for percent off, fixed discounts, quantity, sales tax, shipping, and coupon codes.",
+  "applicationCategory": "FinanceApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "All"
+}
     </script>
 
     <!-- 2. WIDGET SPECIFIC CSS -->
@@ -74,14 +78,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FairCalculator" />
     <meta property="og:url" content="https://www.faircalculator.com/calculators/discount-calculator" />
-    <meta property="og:title" content="Discount Calculator - Percentage &amp; Fixed Amount Off" />
-    <meta property="og:description" content="Free Discount Calculator. Use our fast, accurate tool for shopping calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta property="og:title" content="Discount Calculator – Percent Off, Sale Price &amp; Savings | FairCalculator" />
+    <meta property="og:description" content="Calculate sale price, total savings, sales tax, and multi-item discounts instantly. Supports percentage off, fixed discounts, coupon codes, and shipping." />
     <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.faircalculator.com/calculators/discount-calculator" />
-    <meta name="twitter:title" content="Discount Calculator - Percentage &amp; Fixed Amount Off" />
-    <meta name="twitter:description" content="Free Discount Calculator. Use our fast, accurate tool for shopping calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta name="twitter:title" content="Discount Calculator – Percent Off, Sale Price &amp; Savings | FairCalculator" />
+    <meta name="twitter:description" content="Calculate sale price, total savings, sales tax, and multi-item discounts instantly. Supports percentage off, fixed discounts, coupon codes, and shipping." />
     <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
     <script type="application/ld+json">
 {
@@ -90,26 +94,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I calculate a discount percentage?",
+      "name": "How do you calculate a percentage discount?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Divide the discount amount by the original price, then multiply by 100. For example, $15 off a $60 game is (15 / 60) * 100 = 25% off."
+        "text": "Multiply the original price by the discount percentage divided by 100 to find your savings, then subtract the savings from the original price. For example, 20% off $80 is $80 × 0.20 = $16 saved, leaving a sale price of $64."
       }
     },
     {
       "@type": "Question",
-      "name": "Is tax calculated before or after the discount?",
+      "name": "Is sales tax calculated before or after a discount?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Almost always after . You only pay sales tax on the amount you actually pay the store. This saves you even more money!"
+        "text": "In most US states and retail jurisdictions, sales tax is calculated on the discounted sale price after store markdowns and promo codes are applied, though rules can vary for manufacturer coupons."
       }
     },
     {
       "@type": "Question",
-      "name": "What about \"Buy One Get One\" (BOGO)?",
+      "name": "What does \"20% off plus an extra 15% off\" equal?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "BOGO Free is basically a 50% discount if you buy two items. BOGO 50% off is equivalent to a 25% discount on two items."
+        "text": "Stacked discounts apply sequentially rather than adding together. A 20% discount leaves 80% of the price, and an extra 15% off that leaves 80% × 0.85 = 68% of the original price, which equals a 32% combined discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the original price before a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the sale price by (1 - discount rate). For instance, if a jacket costs $60 after a 25% discount, divide $60 by 0.75 to get the original price of $80."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate discount percentage from two prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the sale price from the original price, divide by the original price, and multiply by 100. If a $50 item is marked down to $35, ($50 - $35) / $50 × 100 = 30% off."
       }
     }
   ]
@@ -205,7 +225,7 @@
 </nav>
 <header class="fc-tool-header">
     <h1><i class="fas fa-tags"></i> Discount Calculator</h1>
-    <p class="fc-tool-subtitle">Free Discount Calculator. Use our fast, accurate tool for shopping calculations. Get precise results and expert guidance on Fair Calculator.</p>
+    <p class="fc-tool-subtitle">Instantly calculate final sale price, total savings, sales tax, and multi-item totals with percentage or fixed-amount discounts.</p>
 </header>
 
 <!-- TOOL CONTAINER -->
@@ -359,58 +379,84 @@
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
 <article>
-                        <h3>Never Overpay Again</h3>
-                        <p>We've all been there: standing in a store aisle or staring at an online cart, trying to do
-                            mental gymnastics to figure out the <em>real</em> price. Is "30% off plus an extra 10%"
-                            better than a flat $50 discount?</p>
-                        <p>This calculator ends the guessing game. It handles the math for you—including the sneaky
-                            additions like tax and shipping that often blow the budget.</p>
+                        <h2>How the Discount Calculator Works</h2>
+                        <p>Whether you are comparing seasonal retail markdowns, applying a promo code at checkout, or pricing bulk inventory, this calculator shows your exact <strong>savings</strong> and <strong>final out-the-door price</strong> in seconds.</p>
+                        <p>Enter the original item price, choose a percentage or fixed dollar discount, and optionally add quantity, sales tax rate, shipping cost, or an extra coupon code to see the complete breakdown.</p>
 
-                        <h3>Percentage vs. Fixed Amount: Which is Better?</h3>
-                        <p>It depends on the price of the item:</p>
+                        <h2>Discount Formula &amp; Step-by-Step Math</h2>
+                        <p>To calculate a percentage discount manually, multiply the original price by the discount rate and subtract that amount from the original price:</p>
+                        <div class="formula-box">
+                            <strong>Discount Amount:</strong> Original Price &times; (Discount % &divide; 100)<br>
+                            <strong>Sale Price:</strong> Original Price &minus; Discount Amount<br>
+                            <strong>Final Total (with Tax):</strong> Sale Price &times; (1 + Tax Rate % &divide; 100) + Shipping
+                        </div>
+
+                        <h3>Worked Example</h3>
                         <ul>
-                            <li><strong>For expensive items:</strong> Percentage discounts are usually king. 20% off a
-                                $1,000 laptop saves you $200.</li>
-                            <li><strong>For cheap items:</strong> Fixed amounts often win. $10 off a $20 shirt is
-                                effectively a 50% discount!</li>
+                            <li><strong>Item Price:</strong> $120.00 with <strong>25% off</strong> and <strong>8% sales tax</strong>:</li>
+                            <li>Discount Amount = <code>$120 &times; 0.25 = $30.00</code></li>
+                            <li>Sale Price Before Tax = <code>$120 &minus; $30 = $90.00</code></li>
+                            <li>Sales Tax (8% on $90) = <code>$90 &times; 0.08 = $7.20</code></li>
+                            <li><strong>Final Price = $97.20</strong> (Total saved: $30.00)</li>
                         </ul>
 
-                        <h3>Pro Tip: Double Discounts</h3>
-                        <p>Many stores offer "stacked" discounts (e.g., "Take an extra 15% off clearance"). To calculate
-                            this manually: calculate the first discount, get the new price, and <em>then</em> apply the
-                            second discount to that lower price. Or, just let our calculator do it in two quick steps!
-                        </p>
+                        <h2>Quick Percent-Off Reference Chart</h2>
+                        <p>Use this cheat sheet for common store markdowns on a $100 item:</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>Discount %</th>
+                                        <th>You Save (on $100)</th>
+                                        <th>Sale Price</th>
+                                        <th>Multiplier</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>10% off</td><td>$10.00</td><td>$90.00</td><td>&times; 0.90</td></tr>
+                                    <tr><td>15% off</td><td>$15.00</td><td>$85.00</td><td>&times; 0.85</td></tr>
+                                    <tr><td>20% off</td><td>$20.00</td><td>$80.00</td><td>&times; 0.80</td></tr>
+                                    <tr><td>25% off</td><td>$25.00</td><td>$75.00</td><td>&times; 0.75</td></tr>
+                                    <tr><td>30% off</td><td>$30.00</td><td>$70.00</td><td>&times; 0.70</td></tr>
+                                    <tr><td>40% off</td><td>$40.00</td><td>$60.00</td><td>&times; 0.60</td></tr>
+                                    <tr><td>50% off</td><td>$50.00</td><td>$50.00</td><td>&times; 0.50</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
 
-                        </article>
+                        <h2>Stacking Discounts: Why 20% + 10% Is Not 30% Off</h2>
+                        <p>When a store offers an extra 10% off an already 20%-discounted item, the second discount applies to the reduced price, not the original tag. On a $100 item, 20% off brings it to $80, and an extra 10% off $80 saves $8—giving a final price of <strong>$72 (28% total discount)</strong> rather than $70.</p>
+                        <p>Want to check state or local tax rates separately? Try our <a href="../sales-tax-calculator">Sales Tax Calculator</a> or <a href="../percentage-calculator">Percentage Calculator</a>.</p>
+                    </article>
 </section>
 
 <section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-    <h2>Frequently Asked Questions</h2>
-<div class="faq-item">
-                            <div class="faq-question" onclick="toggleFAQ(this)">How do I calculate a discount
-                                percentage? <span class="faq-toggle">+</span></div>
-                            <div class="faq-answer">
-                                <p>Divide the discount amount by the original price, then multiply by 100. For example,
-                                    $15 off a $60 game is (15 / 60) * 100 = 25% off.</p>
-                            </div>
-                        </div>
-<div class="faq-item">
-                            <div class="faq-question" onclick="toggleFAQ(this)">Is tax calculated before or after the
-                                discount? <span class="faq-toggle">+</span></div>
-                            <div class="faq-answer">
-                                <p>Almost always <strong>after</strong>. You only pay sales tax on the amount you
-                                    actually pay the store. This saves you even more money!</p>
-                            </div>
-                        </div>
-<div class="faq-item">
-                            <div class="faq-question" onclick="toggleFAQ(this)">What about "Buy One Get One" (BOGO)?
-                                <span class="faq-toggle">+</span>
-                            </div>
-                            <div class="faq-answer">
-                                <p>BOGO Free is basically a 50% discount if you buy two items. BOGO 50% off is
-                                    equivalent to a 25% discount on two items.</p>
-                            </div>
-                        </div>
+<h2>Frequently Asked Questions</h2>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How do you calculate a percentage discount?</h3>
+                        <p>Multiply the original price by the discount percentage divided by 100 to find your savings, then subtract the savings from the original price. For example, 20% off $80 is $80 × 0.20 = $16 saved, leaving a sale price of $64.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Is sales tax calculated before or after a discount?</h3>
+                        <p>In most US states and retail jurisdictions, sales tax is calculated on the discounted sale price after store markdowns and promo codes are applied, though rules can vary for manufacturer coupons.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What does &quot;20% off plus an extra 15% off&quot; equal?</h3>
+                        <p>Stacked discounts apply sequentially rather than adding together. A 20% discount leaves 80% of the price, and an extra 15% off that leaves 80% × 0.85 = 68% of the original price, which equals a 32% combined discount.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How do I find the original price before a discount?</h3>
+                        <p>Divide the sale price by (1 - discount rate). For instance, if a jacket costs $60 after a 25% discount, divide $60 by 0.75 to get the original price of $80.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How do I calculate discount percentage from two prices?</h3>
+                        <p>Subtract the sale price from the original price, divide by the original price, and multiply by 100. If a $50 item is marked down to $35, ($50 - $35) / $50 × 100 = 30% off.</p>
+                    </div>
 </section>
 
 <div id="related-calculators"></div>

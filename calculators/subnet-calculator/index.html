@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subnet Calculator - IPv4 & IPv6 Subnetting Tool | FairCalculator</title>
+    <title>Subnet Calculator: IPv4 &amp; IPv6 CIDR | FairCalculator</title>
     <meta name="robots" content="index, follow" />
-    <meta name="description"
-        content="Professional Subnet Calculator for both IPv4 and IPv6. Calculate network address, broadcast, CIDR, usable host ranges, and 128-bit IPv6 prefixes instantly with nibble-level detail.">
+    <meta name="description" content="Calculate IPv4 and IPv6 subnets, CIDR masks, wildcard bits, broadcast addresses, and usable host ranges instantly with our free online subnet calculator.">
 
     <!-- 1. GLOBAL ASSETS -->
     <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
@@ -24,74 +23,88 @@
     <link rel="canonical" href="https://www.faircalculator.com/calculators/subnet-calculator" />
 
     <!-- Social Media Meta Tags -->
-    <meta property="og:title" content="Subnet Calculator - IPv4 & IPv6 Subnetting Tool">
+    <meta property="og:title" content="Subnet Calculator: IPv4 &amp; IPv6 CIDR | FairCalculator">
     <meta property="og:description"
-        content="Professional Subnet Calculator for both IPv4 and IPv6. Calculate network address, broadcast, CIDR, usable host ranges, and 128-bit IPv6 prefixes instantly.">
+        content="Calculate IPv4 and IPv6 subnets, CIDR masks, wildcard bits, broadcast addresses, and usable host ranges instantly with our free online subnet calculator.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.faircalculator.com/calculators/subnet-calculator" />
     <meta property="og:image"
-        content="https://www.faircalculator.com/assets/images/calculators/subnet-calculator-og.png">
+        content="https://www.faircalculator.com/assets/images/social-share.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Subnet Calculator 2026 - Free IP Subnet Mask Calculator">
+    <meta name="twitter:title" content="Subnet Calculator: IPv4 &amp; IPv6 CIDR | FairCalculator">
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
     <meta name="twitter:description"
-        content="Calculate IP subnets instantly with our free subnet calculator. Get network address, broadcast address, usable hosts, and subnet mask. Fast, accurate, and mobile-friendly.">
+        content="Calculate IPv4 and IPv6 subnets, CIDR masks, wildcard bits, broadcast addresses, and usable host ranges instantly with our free online subnet calculator.">
 
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <!-- FAQ Schema (JSON-LD) for SEO -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is a subnet calculator?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A subnet calculator is a tool that helps network administrators calculate IP address ranges, subnet masks, and network details for efficient IP address management."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I calculate a subnet mask?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Enter an IP address and CIDR notation (e.g., 192.168.1.0/24) and the calculator will automatically determine the subnet mask, network address, broadcast address, and usable host range."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is CIDR notation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "CIDR (Classless Inter-Domain Routing) notation is a compact representation of an IP address and its routing prefix. For example, /24 means the first 24 bits are the network portion."
-          }
-        }
-      ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a subnet calculator actually compute?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Given an IP address and a CIDR prefix length, it identifies the network address, broadcast address, subnet mask, wildcard mask, total addresses, usable host count, and first-to-last assignable host range. In IPv6 mode it computes 128-bit network prefixes, compressed and expanded hex notation, and reverse DNS nibble paths."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are usable hosts two less than total hosts in most IPv4 subnets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In standard IPv4 subnets up to /30, the first address identifies the network itself and the last address is reserved as the subnet broadcast address, so usable hosts equal 2^(32 - CIDR) minus 2. Exceptions exist for /31 point-to-point links (2 usable hosts) and /32 single-host routes (1 usable host)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does CIDR notation like /24 or /26 mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CIDR stands for Classless Inter-Domain Routing, where the number after the slash counts how many leading bits belong to the network prefix. A /24 mask locks 24 bits (255.255.255.0) and leaves 8 bits for 254 hosts, whereas /26 locks 26 bits (255.255.255.192) and leaves 62 usable hosts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a wildcard mask used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A wildcard mask is the bitwise inverse of the subnet mask, subtracting each octet from 255. Routers and firewalls rely on wildcard masks inside access control lists and OSPF network statements; for example, a 255.255.255.0 mask has a 0.0.0.255 wildcard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this subnet calculator handle IPv6 addresses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, switch the toggle at the top of the form from IPv4 to IPv6 to inspect 128-bit prefixes up to /128. It expands shorthand :: compression, detects link-local or global unicast types, and formats ip6.arpa reverse DNS strings."
+      }
     }
+  ]
+}
     </script>
 
     <!-- Calculator Schema for Rich Results -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Subnet Calculator",
-      "url": "https://subnetcalculator.example.com",
-      "description": "Free online subnet calculator for computing IP address ranges, subnet masks, and network information",
-      "applicationCategory": "UtilityApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Subnet Calculator",
+  "url": "https://www.faircalculator.com/calculators/subnet-calculator",
+  "description": "Calculate IPv4 and IPv6 network addresses, CIDR masks, broadcast addresses, wildcard masks, and usable IP ranges.",
+  "applicationCategory": "UtilityApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "All"
+}
     </script>
     <script type="application/ld+json">
     {
@@ -191,9 +204,8 @@
     <span class="fc-crumb-current">Subnet Calculator</span>
 </nav>
 <header class="fc-tool-header">
-    <h1><i class="fas fa-network-wired"></i> Subnet Calculator
-                    2026</h1>
-    <p class="fc-tool-subtitle">Professional Subnet Calculator for both IPv4 and IPv6. Calculate network address, broadcast, CIDR, usable host ranges, and 128-bit IPv6 prefixes instantly with nibble-level detail.</p>
+    <h1><i class="fas fa-network-wired"></i> Subnet Calculator</h1>
+    <p class="fc-tool-subtitle">Enter an IP address and CIDR prefix into this subnet calculator to inspect network boundaries, broadcast addresses, wildcard masks, and usable host IP ranges. Switch between IPv4 and IPv6 modes in one tap to examine binary masks, private vs. public classification, and full 128-bit prefixes.</p>
 </header>
 
 <div id="tool-container">
@@ -214,8 +226,8 @@
                                 inputmode="text" aria-describedby="ip-help" autocomplete="off"
                                 pattern="^(\d{1,3}\.){3}\d{1,3}$" style="flex: 1;">
                             <small id="ip-help" class="sr-only">Enter IPv4 address in format: xxx.xxx.xxx.xxx</small>
+                            <p class="fc-input-hint">Enter a dotted IPv4 address (like 192.168.10.45) or hex IPv6 address (like 2001:db8::) depending on active mode.</p>
                         </div>
-
 
                         <!-- Network Class Selection -->
                         <div class="class-selection-container" id="ipv4-class-selection">
@@ -234,6 +246,7 @@
                                     <span class="class-name">Class C</span>
                                 </div>
                             </div>
+                            <p class="fc-input-hint">Optional shortcut to set standard /8, /16, or /24 prefix lengths in IPv4 mode.</p>
                         </div>
 
                         <div class="input-wrapper" id="cidr-input-wrapper">
@@ -241,6 +254,7 @@
                             <input type="number" id="cidr" name="cidr" placeholder="e.g. 24" min="1" max="32" step="1"
                                 inputmode="numeric" aria-describedby="cidr-help" autocomplete="off">
                             <small id="cidr-help" class="sr-only">Enter CIDR prefix length (1-32)</small>
+                            <p class="fc-input-hint">Network bit length from 0 to 32 for IPv4, or 0 to 128 for IPv6 (quick Class A/B/C buttons set /8, /16, or /24).</p>
                         </div>
 
                         <button type="button" id="calculate-btn" class="calc-action-btn">Calculate Subnet</button>
@@ -335,236 +349,114 @@
             </div>
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
-<article class="content">
-                <!-- Example Block (SEO Multiplier) -->
-                <div class="example-box">
-                    <h3>Example Calculation</h3>
-                    <p>For IP address <strong>192.168.1.0/24</strong>:</p>
-                    <ul>
-                        <li>Network Address: <strong>192.168.1.0</strong></li>
-                        <li>Broadcast Address: <strong>192.168.1.255</strong></li>
-                        <li>Subnet Mask: <strong>255.255.255.0</strong></li>
-                        <li>Usable Hosts: <strong>254</strong> (192.168.1.1 - 192.168.1.254)</li>
-                    </ul>
-                </div>
+<article>
+                        <h2>How to use this subnet calculator</h2>
+                        <p>Results update automatically as you type, or whenever you submit the form.</p>
+                        <ol>
+                            <li>Pick <strong>IPv4</strong> or <strong>IPv6</strong> using the top protocol toggle (it starts in IPv4 mode at <code>192.168.1.0/24</code>).</li>
+                            <li>Type your target IP address in the first box, such as <code>192.168.10.45</code> for IPv4 or <code>2001:db8::</code> for IPv6.</li>
+                            <li>Enter the <strong>CIDR Prefix Length</strong> (like <code>24</code> or <code>26</code> for IPv4, or <code>64</code> for IPv6), or tap Class A, B, or C for quick /8, /16, or /24 defaults.</li>
+                            <li>Click <strong>Calculate Subnet</strong> to review the network address, broadcast address, subnet mask, wildcard mask, host range, binary ID, and reverse DNS pointer.</li>
+                        </ol>
 
-                <section>
-                    <h2>What is a Subnet Calculator?</h2>
-                    <p>A subnet calculator is an essential networking tool that helps you determine network parameters
-                        for both <strong>IPv4</strong> and <strong>IPv6</strong> addresses. It identifies the network
-                        and
-                        broadcast addresses, calculates subnet masks or prefixes, and determines the exact range of
-                        usable IP addresses. Whether you're a network administrator, IT student, or security
-                        professional,
-                        this tool simplifies complex IP address allocation and management.</p>
-                </section>
-
-                <section>
-                    <h2>IPv4 Subnetting & CIDR</h2>
-                    <p><strong>Subnetting</strong> is the process of dividing a larger network into smaller, more
-                        manageable
-                        sub-networks. In IPv4, <strong>CIDR (Classless Inter-Domain Routing)</strong> notation is used
-                        to
-                        specify how many bits of an address are reserved for the network portion (e.g., /24).</p>
-
-                    <h3>Common IPv4 CIDR Blocks:</h3>
-                    <ul class="cidr-list">
-                        <li><strong>/8</strong> - 16,777,214 usable hosts (Standard Class A)</li>
-                        <li><strong>/16</strong> - 65,534 usable hosts (Standard Class B)</li>
-                        <li><strong>/24</strong> - 254 usable hosts (Standard Class C)</li>
-                        <li><strong>/30</strong> - 2 usable hosts (Perfect for point-to-point links)</li>
-                    </ul>
-                </section>
-
-                <section id="ipv6-content">
-                    <h2>Understanding IPv6 Subnetting</h2>
-                    <p>IPv6 uses a 128-bit addressing scheme, significantly larger than IPv4's 32-bit system. Subnetting
-                        in
-                        IPv6 is primarily based on <strong>Prefix Lengths</strong> rather than complex masks. A standard
-                        IPv6 subnet is typically a <strong>/64</strong>, which provides 18,446,744,073,709,551,616
-                        addresses.</p>
-
-                    <h3>IPv6 Formatting Rules:</h3>
-                    <ul class="subnet-components">
-                        <li><strong>Zero Compression:</strong> Consecutive sections of zeros can be replaced with
-                            <code>::</code> (e.g., 2001:db8:0:0::1 becomes 2001:db8::1).
-                        </li>
-                        <li><strong>Leading Zeros:</strong> Zeros at the beginning of a hex block can be omitted.</li>
-                        <li><strong>Hexadecimal:</strong> Addresses are written in 8 blocks of 4 hex digits separated by
-                            colons.</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2>How to Use This Calculator</h2>
-                    <ol class="steps-list">
-                        <li>Toggle between <strong>IPv4</strong> and <strong>IPv6</strong> modes at the top.</li>
-                        <li>Enter your target IP address (Decimal for v4, Hexadecimal for v6).</li>
-                        <li>Specify the <strong>Prefix Length (CIDR)</strong>. For IPv4, use the
-                            <strong>Quick-Select</strong>
-                            buttons (A, B, C) for standard sizes.
-                        </li>
-                        <li>Click <strong>"Calculate Subnet"</strong> to instantly view network ranges, masks, and
-                            comprehensive technical IDs.</li>
-                    </ol>
-                </section>
-
-                <section>
-                    <h2>Subnet Mask Reference Table</h2>
-                    <div class="table-wrapper">
-                        <table class="subnet-table">
-                            <thead>
-                                <tr>
-                                    <th>CIDR</th>
-                                    <th>Subnet Mask</th>
-                                    <th>Usable Hosts</th>
-                                    <th>Networks</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>/24</td>
-                                    <td>255.255.255.0</td>
-                                    <td>254</td>
-                                    <td>256</td>
-                                </tr>
-                                <tr>
-                                    <td>/25</td>
-                                    <td>255.255.255.128</td>
-                                    <td>126</td>
-                                    <td>512</td>
-                                </tr>
-                                <tr>
-                                    <td>/26</td>
-                                    <td>255.255.255.192</td>
-                                    <td>62</td>
-                                    <td>1,024</td>
-                                </tr>
-                                <tr>
-                                    <td>/27</td>
-                                    <td>255.255.255.224</td>
-                                    <td>30</td>
-                                    <td>2,048</td>
-                                </tr>
-                                <tr>
-                                    <td>/28</td>
-                                    <td>255.255.255.240</td>
-                                    <td>14</td>
-                                    <td>4,096</td>
-                                </tr>
-                                <tr>
-                                    <td>/30</td>
-                                    <td>255.255.255.252</td>
-                                    <td>2</td>
-                                    <td>16,384</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                
-
-                <section>
-                    <h2>Common Use Cases</h2>
-                    <div class="use-cases">
-                        <div class="use-case">
-                            <h4>🏢 Office Networks</h4>
-                            <p>Divide a large office network into smaller subnets for different departments (Sales, IT,
-                                HR)
-                                to improve security and manage traffic.</p>
+                        <h2>How the result is calculated</h2>
+                        <p>Subnet math applies bitwise binary AND and OR logic following <a href="https://www.rfc-editor.org/info/rfc4632/" target="_blank" rel="noopener noreferrer">RFC 4632 (CIDR)</a>, dividing a 32-bit IPv4 address into network prefix bits and host bits. First, the CIDR prefix creates the subnet mask by setting the leftmost prefix bits to 1 and the remaining host bits to 0, while the wildcard mask flips each octet using <code>255 - octet</code>. Next, running a bitwise AND between your IP and the subnet mask yields the network address, while bitwise OR with the wildcard mask finds the broadcast address. Total addresses equal <code>2^(32 - CIDR)</code>, and usable host count subtracts two reserved addresses (<code>2^(32 - CIDR) - 2</code>) for all prefixes /30 and wider. Private address detection follows <a href="https://www.iana.org/assignments/iana-ipv4-special-registry" target="_blank" rel="noopener noreferrer">IANA IPv4 special-purpose allocations</a> including 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.</p>
+                        <div class="formula-box">
+                            <strong>Network Address:</strong> IP Address AND Subnet Mask (bitwise)<br>
+                            <strong>Broadcast Address:</strong> Network Address OR Wildcard Mask (<code>255 - Mask</code>)<br>
+                            <strong>Usable Hosts (IPv4):</strong> 2<sup>(32 &minus; CIDR)</sup> &minus; 2 (special rules: /31 = 2 hosts, /32 = 1 host)
                         </div>
-                        <div class="use-case">
-                            <h4>🌐 ISP Management</h4>
-                            <p>Internet Service Providers use subnetting to allocate IP addresses to customers
-                                efficiently
-                                and manage large address spaces.</p>
-                        </div>
-                        <div class="use-case">
-                            <h4>🔒 Security Segmentation</h4>
-                            <p>Isolate critical systems (servers, databases) into separate subnets to limit access and
-                                improve network security.</p>
-                        </div>
-                        <div class="use-case">
-                            <h4>☁️ Cloud Infrastructure</h4>
-                            <p>Configure Virtual Private Clouds (VPCs) in AWS, Azure, or Google Cloud with proper subnet
-                                planning for different application tiers.</p>
-                        </div>
-                    </div>
-                </section>
 
-                
-            </article>
+                        <h2>Worked example</h2>
+                        <p>Suppose network technician Sam has a host IP of <strong>192.168.10.45</strong> with a CIDR prefix of <strong>/26</strong> in a branch office VLAN.</p>
+                        <ol>
+                            <li>Turn 26 network bits into dotted decimal: the first three octets are <code>255.255.255</code> (24 bits) and the last octet keeps 2 high bits (<code>11000000</code> in binary = <code>192</code>), giving a Subnet Mask of <strong>255.255.255.192</strong> and Wildcard Mask <strong>0.0.0.63</strong>.</li>
+                            <li>Bitwise-AND the fourth octet (<code>45 &amp; 192 = 0</code>) to get Network Address <strong>192.168.10.0</strong>, and bitwise-OR with the wildcard (<code>0 | 63 = 63</code>) to get Broadcast Address <strong>192.168.10.63</strong>.</li>
+                            <li>Count remaining host bits: <code>32 &minus; 26 = 6 bits</code>, which provides <code>2^6 = 64</code> <strong>Total Hosts</strong> and <code>64 &minus; 2 = 62</code> <strong>Usable Hosts</strong>.</li>
+                            <li>Read the final range and tags: <strong>Usable Host IP Range</strong> runs from <strong>192.168.10.1 to 192.168.10.62</strong>, IP Class shows <strong>Class C</strong>, and IP Type shows <strong>Private</strong>.</li>
+                        </ol>
+
+                        <h2>When should you use it?</h2>
+                        <p>Checking exact subnet boundaries prevents overlapping IP pools and painful routing conflicts:</p>
+                        <ul>
+                            <li>Planning AWS VPC, Azure VNet, or home-lab VLAN CIDRs without allocating overly large /16 blocks.</li>
+                            <li>Verifying whether a router interface IP falls inside the right subnet or sits right on a network/broadcast address.</li>
+                            <li>Writing firewall ACL wildcard masks or reverse DNS zones (<code>in-addr.arpa</code> and <code>ip6.arpa</code>).</li>
+                            <li>Expanding shorthand IPv6 addresses to confirm leading zeros and interface IDs during troubleshooting.</li>
+                        </ul>
+
+                        <h2>Tips and common mistakes</h2>
+                        <p>Most people forget this part: entering a host IP in the middle of a subnet (such as 192.168.10.45/26) does not start the subnet at .45; the network still starts on its binary block boundary at .0.</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>CIDR Prefix</th>
+                                        <th>Subnet Mask</th>
+                                        <th>Wildcard Mask</th>
+                                        <th>Usable Hosts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>/24</td><td>255.255.255.0</td><td>0.0.0.255</td><td>254</td></tr>
+                                    <tr><td>/25</td><td>255.255.255.128</td><td>0.0.0.127</td><td>126</td></tr>
+                                    <tr><td>/26</td><td>255.255.255.192</td><td>0.0.0.63</td><td>62</td></tr>
+                                    <tr><td>/27</td><td>255.255.255.224</td><td>0.0.0.31</td><td>30</td></tr>
+                                    <tr><td>/28</td><td>255.255.255.240</td><td>0.0.0.15</td><td>14</td></tr>
+                                    <tr><td>/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul>
+                            <li><strong>Using the network or broadcast IP for a workstation:</strong> Always assign devices between the first usable IP and the last usable IP; assigning .0 or .255 on a /24 breaks reachability on standard LANs.</li>
+                            <li><strong>Confusing /31 and /30 point-to-point links:</strong> Traditional /30 links give 2 usable host IPs out of 4, while modern router-to-router /31 links repurpose both addresses without broadcast.</li>
+                            <li><strong>Leaving out the CIDR prefix:</strong> Remember CIDR must stay between 0 and 32 for IPv4 or 0 and 128 for IPv6, otherwise results display placeholder dashes.</li>
+                        </ul>
+                    </article>
 </section>
 
-<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-    <h2>Frequently Asked Questions</h2>
-<div class="faq-item">
-                        <h3 class="faq-question">1. What is a subnet calculator used for?</h3>
-                        <p>A subnet calculator helps network administrators plan IP address allocation, determine
-                            network
-                            boundaries, and configure routers and switches. It's essential for network design,
-                            troubleshooting, and optimization.</p>
+
+
+<section class="faq-section fc-faq-section" aria-label="Frequently asked questions">
+<h2>Frequently asked questions</h2>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What does a subnet calculator actually compute?</h3>
+                        <p>Given an IP address and a CIDR prefix length, it identifies the network address, broadcast address, subnet mask, wildcard mask, total addresses, usable host count, and first-to-last assignable host range. In IPv6 mode it computes 128-bit network prefixes, compressed and expanded hex notation, and reverse DNS nibble paths.</p>
                     </div>
-<div class="faq-item">
-                        <h3 class="faq-question">2. What's the difference between network address and broadcast address?
-                        </h3>
-                        <p>The network address is the first IP in a subnet and identifies the network itself. The
-                            broadcast
-                            address is the last IP and is used to send messages to all devices in the subnet. Neither
-                            can be
-                            assigned to individual hosts.</p>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Why are usable hosts two less than total hosts in most IPv4 subnets?</h3>
+                        <p>In standard IPv4 subnets up to /30, the first address identifies the network itself and the last address is reserved as the subnet broadcast address, so usable hosts equal 2^(32 - CIDR) minus 2. Exceptions exist for /31 point-to-point links (2 usable hosts) and /32 single-host routes (1 usable host).</p>
                     </div>
-<div class="faq-item">
-                        <h3 class="faq-question">3. Why are there fewer usable hosts than total hosts?</h3>
-                        <p>Each subnet reserves two addresses: the network address (first) and broadcast address (last).
-                            These cannot be assigned to devices, so usable hosts = total hosts - 2.</p>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What does CIDR notation like /24 or /26 mean?</h3>
+                        <p>CIDR stands for Classless Inter-Domain Routing, where the number after the slash counts how many leading bits belong to the network prefix. A /24 mask locks 24 bits (255.255.255.0) and leaves 8 bits for 254 hosts, whereas /26 locks 26 bits (255.255.255.192) and leaves 62 usable hosts.</p>
                     </div>
-<div class="faq-item">
-                        <h3 class="faq-question">4. What is a wildcard mask?</h3>
-                        <p>A wildcard mask is the inverse of a subnet mask. It's used in access control lists (ACLs) and
-                            routing protocols. For a subnet mask of 255.255.255.0, the wildcard mask would be 0.0.0.255.
-                        </p>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What is a wildcard mask used for?</h3>
+                        <p>A wildcard mask is the bitwise inverse of the subnet mask, subtracting each octet from 255. Routers and firewalls rely on wildcard masks inside access control lists and OSPF network statements; for example, a 255.255.255.0 mask has a 0.0.0.255 wildcard.</p>
                     </div>
-<div class="faq-item">
-                        <h3 class="faq-question">5. What does /24 mean in networking?</h3>
-                        <p>/24 is CIDR notation indicating that the first 24 bits of the IP address represent the
-                            network
-                            portion. This corresponds to a subnet mask of 255.255.255.0 and provides 254 usable IP
-                            addresses.</p>
-                    </div>
-<div class="faq-item">
-                        <h3 class="faq-question">6. Does this tool support IPv6?</h3>
-                        <p>Yes, this calculator fully supports IPv6. You can calculate 128-bit network prefixes, binary
-                            representations, and even generate <strong>ip6.arpa</strong> reverse DNS pointers.</p>
-                    </div>
-<div class="faq-item">
-                        <h3 class="faq-question">7. What is a "Nibble" in IPv6?</h3>
-                        <p>A nibble consists of 4 bits, or exactly one hexadecimal digit in an IPv6 address. Subnetting
-                            precisely at nibble boundaries (like /64 or /60) is considered a best practice for reverse
-                            DNS
-                            management.</p>
-                    </div>
-<div class="faq-item">
-                        <h3 class="faq-question">8. What are Class A, B, and C networks?</h3>
-                        <p>These are traditional legacy classifications for IPv4: Class A (/8), Class B (/16), and Class
-                            C
-                            (/24). Our IPv4 calculator includes a quick-select feature to toggle these standard classes
-                            instantly with one click.</p>
-                    </div>
-<div class="faq-item">
-                        <h3 class="faq-question">8. How many subnets can I create?</h3>
-                        <p>The number of subnets depends on the CIDR prefix. For example, a /24 network can be divided
-                            into
-                            2 /25 subnets, 4 /26 subnets, 8 /27 subnets, and so on. Each increase in CIDR number doubles
-                            the
-                            number of subnets.</p>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Does this subnet calculator handle IPv6 addresses?</h3>
+                        <p>Yes, switch the toggle at the top of the form from IPv4 to IPv6 to inspect 128-bit prefixes up to /128. It expands shorthand :: compression, detects link-local or global unicast types, and formats ip6.arpa reverse DNS strings.</p>
                     </div>
 </section>
 
 
 
-<div id="related-calculators"></div>
+<section id="related-calculators" data-curated="true" class="fc-guide-card fc-related-card" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul class="fc-related-list">
+        <li><a href="../bandwidth-calculator"><strong>Bandwidth Calculator</strong></a>: estimate download durations and throughput capacity once your network topology is mapped out.</li>
+        <li><a href="../exponent-calculator"><strong>Exponent Calculator</strong></a>: compute powers of two quickly when checking host capacity across custom subnet prefixes.</li>
+        <li><a href="../logarithm-calculator"><strong>Logarithm Calculator</strong></a>: find how many host bits you need (log base 2) to cover a required number of devices.</li>
+    </ul>
+</section>
+<p class="fc-disclaimer">Disclaimer: Cloud platforms such as AWS and Azure reserve additional IPs inside each VPC subnet beyond standard RFC network and broadcast addresses; verify provider rules before deploying.</p>
 </div>
 </main>
 

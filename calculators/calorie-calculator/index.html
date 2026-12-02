@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator.">
+    <meta name="description" content="Use our free calorie calculator to estimate your daily TDEE and resting BMR. Compare targets for maintenance, gradual weight loss, or steady weight gain.">
     <link rel="canonical" href="https://www.faircalculator.com/calculators/calorie-calculator" />
 
     <!-- Preload Critical Assets -->
@@ -13,7 +12,7 @@
     <link rel="preload" href="../../assets/css/calculators/calorie-calculator.css" as="style">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         as="style">
-    <title>Calorie Calculator - Weight Loss & Gain</title>
+    <title>Calorie Calculator: Daily TDEE &amp; BMR | FairCalculator</title>
     <meta name="robots" content="index, follow" />
 
     <!-- 1. GLOBAL ASSETS (Go up 2 folders) -->
@@ -31,13 +30,19 @@
     <!-- Schema -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Calorie Calculator",
-      "description": "Calculate daily calorie needs based on BMR and activity level.",
-      "applicationCategory": "HealthCalculator",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calorie Calculator",
+  "description": "Free daily calorie and TDEE calculator based on the Mifflin-St Jeor equation for weight maintenance, fat loss, or weight gain.",
+  "applicationCategory": "HealthApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://www.faircalculator.com/calculators/calorie-calculator",
+  "operatingSystem": "All"
+}
     </script>
 
     <!-- 2. WIDGET SPECIFIC CSS -->
@@ -73,14 +78,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FairCalculator" />
     <meta property="og:url" content="https://www.faircalculator.com/calculators/calorie-calculator" />
-    <meta property="og:title" content="Calorie Calculator - Weight Loss &amp; Gain" />
-    <meta property="og:description" content="Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta property="og:title" content="Calorie Calculator: Daily TDEE &amp; BMR | FairCalculator" />
+    <meta property="og:description" content="Use our free calorie calculator to estimate your daily TDEE and resting BMR. Compare targets for maintenance, gradual weight loss, or steady weight gain." />
     <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.faircalculator.com/calculators/calorie-calculator" />
-    <meta name="twitter:title" content="Calorie Calculator - Weight Loss &amp; Gain" />
-    <meta name="twitter:description" content="Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta name="twitter:title" content="Calorie Calculator: Daily TDEE &amp; BMR | FairCalculator" />
+    <meta name="twitter:description" content="Use our free calorie calculator to estimate your daily TDEE and resting BMR. Compare targets for maintenance, gradual weight loss, or steady weight gain." />
     <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
     <script type="application/ld+json">
 {
@@ -89,26 +94,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What formula does this Calorie Calculator use?",
+      "name": "How many calories should you cut per day to lose weight safely?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It uses the Mifflin-St Jeor equation to estimate your Basal Metabolic Rate (BMR) from weight, height, age, and sex, then multiplies by your activity factor to find Total Daily Energy Expenditure (TDEE)."
+        "text": "A daily deficit of 250 to 500 calories below your maintenance TDEE is a steady starting point for most adults. That pace roughly aligns with losing 0.25 to 0.5 kilograms (about half a pound to one pound) per week while keeping hunger manageable. Extreme cuts often backfire by draining energy and reducing lean muscle."
       }
     },
     {
       "@type": "Question",
-      "name": "How many calories should I eat to lose weight safely?",
+      "name": "What is the difference between BMR and TDEE?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A daily deficit of 250 calories supports mild weight loss (~0.25 kg/week), while a 500-calorie deficit targets about 0.5 kg (1 lb) of fat loss per week."
+        "text": "BMR stands for Basal Metabolic Rate, which is the energy your body needs just to breathe, circulate blood, and keep organs working at complete rest. TDEE stands for Total Daily Energy Expenditure, which multiplies BMR by your daily movement and workouts. Your TDEE is the total number of calories that keeps your weight steady."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this calculator support both metric and imperial units?",
+      "name": "Which formula does this calorie calculator use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can switch between centimeters (cm) or feet and inches (ft/in) for height, and kilograms (kg) or pounds (lb) for weight."
+        "text": "This tool uses the Mifflin-St Jeor equation, a widely trusted resting metabolic formula used by dietitians and health clinics. It weighs your height, weight, age, and sex, then multiplies that resting baseline by an activity factor from 1.2 to 1.9. While every metabolism varies slightly, it gives most adults a dependable starting target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should you recalculate your calories after losing weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A smaller body needs less energy to move through the day, so your maintenance calories naturally drop as weight comes off. Recalculating every 5 kilograms or 10 pounds of weight change keeps your target realistic. Adjust your activity level too if your step count or workout schedule shifts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it okay to eat fewer than 1,200 calories a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most adults, dropping below 1,200 calories per day for women or 1,500 calories per day for men makes it hard to get enough protein, vitamins, and minerals. Very low intake can leave you fatigued and cause muscle loss instead of steady fat loss. Always check with a doctor or registered dietitian before starting a steep deficit."
       }
     }
   ]
@@ -203,8 +224,8 @@
     <span class="fc-crumb-current">Calorie Calculator</span>
 </nav>
 <header class="fc-tool-header">
-    <h1><i class="fas fa-fire-alt"></i> Calorie Calculator</h1>
-    <p class="fc-tool-subtitle">Free Calorie Calculator. Use our fast, accurate tool to simplify health and fitness calculations. Get precise results and expert guidance on Fair Calculator.</p>
+    <h1><i class="fas fa-utensils"></i> Calorie Calculator</h1>
+    <p class="fc-tool-subtitle">This calorie calculator estimates how many calories your body burns each day based on your age, biological sex, height, weight, and typical weekly activity. In one click, you get daily targets to hold your current weight, trim body fat gradually, or support slow weight gain. Treat these targets as an informed starting point you can fine-tune over time.</p>
 </header>
 
 <!-- TOOL CONTAINER -->
@@ -215,12 +236,13 @@
                 <div class="featured-calculator">
                     <div class="calculator-form">
 
-                        <!-- Age & Gender -->
+                                                                                                <!-- Age & Gender -->
                         <div class="dual-input-container" style="margin-bottom: 1.5rem;">
                             <div>
                                 <label
                                     style="display:block; margin-bottom: 0.5rem; font-weight: 600; color:var(--text-main);">Age</label>
                                 <input type="number" id="age" class="input-field" placeholder="e.g. 30">
+                                <p class="fc-input-hint">Your age in years (adults 18+).</p>
                             </div>
                             <div>
                                 <label
@@ -229,6 +251,7 @@
                                     <option value="male">Male</option>
                                     <option value="female">Female</option>
                                 </select>
+                                <p class="fc-input-hint">Adjusts the resting metabolism constant.</p>
                             </div>
                         </div>
 
@@ -242,6 +265,7 @@
                                 </select>
                             </div>
                             <div id="heightInputContainer"></div>
+                            <p class="fc-input-hint">Switch between centimeters and feet/inches above.</p>
                         </div>
 
                         <!-- Weight Section -->
@@ -254,6 +278,7 @@
                                 </select>
                             </div>
                             <div id="weightInputContainer"></div>
+                            <p class="fc-input-hint">Choose kilograms or pounds, then enter your current weight.</p>
                         </div>
 
                         <!-- Activity Level -->
@@ -268,6 +293,7 @@
                                 <option value="1.725">Very Active (exercise 6-7 days/week)</option>
                                 <option value="1.9">Extra Active (physical job, hard exercise)</option>
                             </select>
+                            <p class="fc-input-hint">Pick the activity level that reflects an ordinary week, not just your busiest workout days.</p>
                         </div>
 
                         <button id="calculateBtn" class="calc-action-btn">Calculate Calories</button>
@@ -275,36 +301,36 @@
 
                     <!-- Result Cards -->
                     <div id="resultContainer" class="result-container">
-                        <h3 style="margin-bottom: 20px; color: var(--text-main);">Daily Calorie Estimates</h3>
+                        <div class="cal-results-heading">Daily Calorie Estimates</div>
 
                         <div class="result-grid">
                             <!-- Maintenance -->
                             <div class="result-card maintenance">
-                                <h4>Maintain Weight</h4>
+                                <div class="cal-card-title">Maintain Weight</div>
                                 <div class="result-value" id="resMaintain">--</div>
                                 <div class="result-unit">Calories/day</div>
                             </div>
 
                             <!-- Mild Weight Loss -->
                             <div class="result-card loss">
-                                <h4>Mild Weight Loss <br><span style="font-size:0.7em; color:#10b981;">(-0.25
-                                        kg/week)</span></h4>
+                                <div class="cal-card-title">Mild Weight Loss <br><span style="font-size:0.7em; color:#10b981;">(-0.25
+                                        kg/week)</span></div>
                                 <div class="result-value" id="resLossMild">--</div>
                                 <div class="result-unit">Calories/day</div>
                             </div>
 
                             <!-- Weight Loss -->
                             <div class="result-card extreme">
-                                <h4>Weight Loss <br><span style="font-size:0.7em; color:#f59e0b;">(-0.5 kg/week)</span>
-                                </h4>
+                                <div class="cal-card-title">Weight Loss <br><span style="font-size:0.7em; color:#f59e0b;">(-0.5 kg/week)</span>
+                                </div>
                                 <div class="result-value" id="resLoss">--</div>
                                 <div class="result-unit">Calories/day</div>
                             </div>
 
                             <!-- Weight Gain -->
                             <div class="result-card gain">
-                                <h4>Weight Gain <br><span style="font-size:0.7em; color:#ef4444;">(+0.25 kg/week)</span>
-                                </h4>
+                                <div class="cal-card-title">Weight Gain <br><span style="font-size:0.7em; color:#ef4444;">(+0.25 kg/week)</span>
+                                </div>
                                 <div class="result-value" id="resGain">--</div>
                                 <div class="result-unit">Calories/day</div>
                             </div>
@@ -314,52 +340,108 @@
 </div>
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
-<!-- Engaging SEO Guide -->
-                <div class="info-section">
-                    <h2>Eat Smart, Not Less</h2>
-                    <article>
-                        <h3>The Math of Weight Loss</h3>
-                        <p>Weight loss ultimately comes down to <strong>Calories In vs. Calories Out</strong>. But not
-                            all calories are created equal, and starving yourself is rarely the answer. This calculator
-                            finds your "maintenance" number—the amount you can eat to stay exactly the same weight.</p>
+<article>
+                        <h2>How to use this calorie calculator</h2>
+                        <p>Finding your daily calorie budget only takes four quick inputs.</p>
+                        <ol>
+                            <li>Enter your <strong>Age</strong> in years and select <strong>Male</strong> or <strong>Female</strong>.</li>
+                            <li>Pick your preferred units for <strong>Height</strong> (cm or ft/in) and <strong>Weight</strong> (kg or lb), then type your measurements.</li>
+                            <li>Select the <strong>Activity Level</strong> that best describes your usual week of work, walking, and exercise.</li>
+                            <li>Click <strong>Calculate Calories</strong> to view four daily goals: maintenance, mild weight loss, standard weight loss, and mild weight gain.</li>
+                        </ol>
 
-                        <h3>What is TDEE?</h3>
-                        <p>Your <strong>Total Daily Energy Expenditure (TDEE)</strong> is the total number of calories
-                            you burn in a day. It combines:</p>
+                        <h2>How the result is calculated</h2>
+                        <p>Behind the scenes, this tool works in two steps using the <strong>Mifflin-St Jeor equation</strong>. First, it estimates your Basal Metabolic Rate (BMR), which is the energy your body uses just to breathe and run organs at complete rest. Next, it multiplies your BMR by an activity factor between <code>1.2</code> and <code>1.9</code> to estimate your Total Daily Energy Expenditure (TDEE), then subtracts 250 or 500 calories for weight loss goals or adds 250 calories for steady weight gain.</p>
+                        <div class="formula-box">
+                            <strong>BMR (Male):</strong> (10 &times; weight in kg) + (6.25 &times; height in cm) &minus; (5 &times; age) + 5<br>
+                            <strong>BMR (Female):</strong> (10 &times; weight in kg) + (6.25 &times; height in cm) &minus; (5 &times; age) &minus; 161<br>
+                            <strong>Maintenance Calories (TDEE):</strong> BMR &times; Activity Multiplier
+                        </div>
+
+                        <h2>Worked example</h2>
+                        <p>Suppose <strong>Daniel</strong> is a <strong>32-year-old man</strong> who stands <strong>178 cm</strong> tall, weighs <strong>78 kg</strong>, and lifts weights or jogs three to five days a week (<strong>Moderately Active</strong>, multiplier <code>1.55</code>).</p>
+                        <ol>
+                            <li>Compute each term of his BMR: <code>10 &times; 78 = 780</code>, <code>6.25 &times; 178 = 1,112.5</code>, and <code>5 &times; 32 = 160</code>.</li>
+                            <li>Combine them with the male constant (<code>+5</code>): <code>780 + 1,112.5 &minus; 160 + 5 = 1,737.5 kcal/day</code>.</li>
+                            <li>Multiply by his activity factor (<code>1.55</code>): <code>1,737.5 &times; 1.55 = 2,693.125</code>, which rounds to <strong>2,693 calories/day</strong> to maintain his weight.</li>
+                            <li>Review his goal cards: <strong>2,443 calories/day</strong> for mild weight loss (-250 kcal), <strong>2,193 calories/day</strong> for weight loss (-500 kcal), and <strong>2,943 calories/day</strong> for weight gain (+250 kcal).</li>
+                        </ol>
+
+                        <h2>When should you use it?</h2>
+                        <p>Knowing your TDEE removes guesswork whenever you adjust your eating habits:</p>
                         <ul>
-                            <li><strong>Basal Metabolic Rate (BMR):</strong> Coma calories (what you'd burn just laying
-                                in bed).</li>
-                            <li><strong>Activity:</strong> Exercise, walking, and even fidgeting.</li>
-                            <li><strong>Thermic Effect of Food:</strong> Energy used to digest what you eat.</li>
+                            <li>Planning a fat-loss phase without resorting to crash diets that leave you tired all afternoon.</li>
+                            <li>Setting a clean maintenance target after finishing a diet so you do not rebound quickly.</li>
+                            <li>Adding a modest 250-calorie surplus while strength training to build muscle with minimal extra fat.</li>
+                            <li>Checking how a desk-job transition or new running schedule changes your daily food needs.</li>
                         </ul>
 
-                        <h3>Safe Weight Loss Tips</h3>
-                        <p>Experts recommend a deficit of 500 calories per day for a sustainable loss of 1 lb (0.45 kg)
-                            per week. Drastic cuts often lead to muscle loss and a slowed metabolism, making it harder
-                            to keep the weight off long-term.</p>
-                    
-            
-        </article>
-                </div>
+                        <h2>Tips and common mistakes</h2>
+                        <p>This is only an estimate, because two people with the same height and weight can have slightly different resting metabolisms depending on lean muscle mass and daily fidgeting. For deeper long-term weight modeling, see the <a href="https://www.niddk.nih.gov/bwp" target="_blank" rel="noopener noreferrer">NIH Body Weight Planner</a> or the federal <a href="https://www.dietaryguidelines.gov/" target="_blank" rel="noopener noreferrer">Dietary Guidelines for Americans</a>.</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>Calculator Card</th>
+                                        <th>Daily Adjustment</th>
+                                        <th>Displayed Target Pace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Maintain Weight</td><td>TDEE (0 kcal change)</td><td>0 kg / week</td></tr>
+                                    <tr><td>Mild Weight Loss</td><td>TDEE &minus; 250 kcal</td><td>-0.25 kg / week</td></tr>
+                                    <tr><td>Weight Loss</td><td>TDEE &minus; 500 kcal</td><td>-0.5 kg / week</td></tr>
+                                    <tr><td>Weight Gain</td><td>TDEE + 250 kcal</td><td>+0.25 kg / week</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul>
+                            <li><strong>Overestimating your activity level:</strong> Most desk workers who lift weights 3 times a week fit best in <em>Lightly Active</em> or <em>Moderately Active</em>, rather than <em>Very Active</em>.</li>
+                            <li><strong>Treating day-one estimates as rigid law:</strong> Track your average weight for two to three weeks. If your weight barely moves when targeting -500 kcal, trim another 100 to 150 calories or add a daily walk.</li>
+                            <li><strong>Ignoring liquid calories and cooking oils:</strong> A couple of tablespoons of olive oil and sweetened coffee drinks can quietly erase a 250-calorie deficit.</li>
+                            <li><strong>Forgetting to update after progress:</strong> As your body weight drops, your energy expenditure drops too, so re-run the numbers after every 5 kg or 10 lb change.</li>
+                        </ul>
+                    </article>
 </section>
 
-<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-<h2>Frequently Asked Questions</h2>
-                <div class="faq-item">
-                    <div class="faq-question">What formula does this Calorie Calculator use?</div>
-                    <p class="faq-answer">It uses the Mifflin-St Jeor equation to estimate your Basal Metabolic Rate (BMR) from weight, height, age, and sex, then multiplies by your activity factor to find Total Daily Energy Expenditure (TDEE).</p>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">How many calories should I eat to lose weight safely?</div>
-                    <p class="faq-answer">A daily deficit of 250 calories supports mild weight loss (~0.25 kg/week), while a 500-calorie deficit targets about 0.5 kg (1 lb) of fat loss per week.</p>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Does this calculator support both metric and imperial units?</div>
-                    <p class="faq-answer">Yes. You can switch between centimeters (cm) or feet and inches (ft/in) for height, and kilograms (kg) or pounds (lb) for weight.</p>
-                </div>
+<section class="faq-section fc-faq-section" aria-label="Frequently asked questions">
+<h2>Frequently asked questions</h2>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How many calories should you cut per day to lose weight safely?</h3>
+                        <p>A daily deficit of 250 to 500 calories below your maintenance TDEE is a steady starting point for most adults. That pace roughly aligns with losing 0.25 to 0.5 kilograms (about half a pound to one pound) per week while keeping hunger manageable. Extreme cuts often backfire by draining energy and reducing lean muscle.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What is the difference between BMR and TDEE?</h3>
+                        <p>BMR stands for Basal Metabolic Rate, which is the energy your body needs just to breathe, circulate blood, and keep organs working at complete rest. TDEE stands for Total Daily Energy Expenditure, which multiplies BMR by your daily movement and workouts. Your TDEE is the total number of calories that keeps your weight steady.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Which formula does this calorie calculator use?</h3>
+                        <p>This tool uses the Mifflin-St Jeor equation, a widely trusted resting metabolic formula used by dietitians and health clinics. It weighs your height, weight, age, and sex, then multiplies that resting baseline by an activity factor from 1.2 to 1.9. While every metabolism varies slightly, it gives most adults a dependable starting target.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Why should you recalculate your calories after losing weight?</h3>
+                        <p>A smaller body needs less energy to move through the day, so your maintenance calories naturally drop as weight comes off. Recalculating every 5 kilograms or 10 pounds of weight change keeps your target realistic. Adjust your activity level too if your step count or workout schedule shifts.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Is it okay to eat fewer than 1,200 calories a day?</h3>
+                        <p>For most adults, dropping below 1,200 calories per day for women or 1,500 calories per day for men makes it hard to get enough protein, vitamins, and minerals. Very low intake can leave you fatigued and cause muscle loss instead of steady fat loss. Always check with a doctor or registered dietitian before starting a steep deficit.</p>
+                    </div>
 </section>
 
-<div id="related-calculators"></div>
+<section id="related-calculators" data-curated="true" class="fc-guide-card fc-related-card" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul class="fc-related-list">
+        <li><a href="../bmi-calculator"><strong>BMI Calculator</strong></a>: check how your current weight compares with your height before choosing a deficit or surplus target.</li>
+        <li><a href="../age-calculator"><strong>Age Calculator</strong></a>: verify your exact age in years before running age-sensitive metabolism estimates.</li>
+        <li><a href="../percentage-calculator"><strong>Percentage Calculator</strong></a>: calculate percentage weight change or split macronutrients as percentages of your daily calories.</li>
+    </ul>
+</section>
+<p class="fc-disclaimer">Disclaimer: This calorie calculator provides estimates for educational use only; consult a physician or registered dietitian for personalized nutrition advice.</p>
 </div>
 </main>
 
@@ -375,7 +457,7 @@
                     <p>Simple, fast, and accurate online calculators for finance, math, health, and everyday decisions.</p>
                 </div>
                 <div>
-                    <h4>Explore</h4>
+                    <div class="cal-card-title">Explore</div>
                     <ul>
                         <li><a href="../../">Home</a></li>
                         <li><a href="../../categories/finance-calculators.html">Finance Tools</a></li>
@@ -386,7 +468,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4>Legal</h4>
+                    <div class="cal-card-title">Legal</div>
                     <ul>
                         <li><a href="../../legal/privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="../../legal/terms-of-service.html">Terms of Service</a></li>

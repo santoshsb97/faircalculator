@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     const relatedContainer = document.getElementById('related-calculators');
-    if (!relatedContainer) return;
+    if (!relatedContainer || relatedContainer.dataset.curated === 'true') return;
 
     if (typeof calculatorsData === 'undefined' || !Array.isArray(calculatorsData)) {
         return;

@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Free Time Calculator. Use our fast, accurate tool to simplify date & time calculations. Get precise results and expert guidance on Fair Calculator.">
+    <meta name="description" content="Add or subtract hours, minutes, and seconds from any start date and time with our free time calculator. Handles midnight crossovers, shifts, and timecards fast.">
     <link rel="canonical" href="https://www.faircalculator.com/calculators/time-calculator" />
 
     <!-- Preload Critical Assets -->
@@ -17,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <title>Time Calculator - Add or Subtract Time</title>
+    <title>Time Calculator: Add or Subtract Time | FairCalculator</title>
     <meta name="robots" content="index, follow" />
 
     <!-- GLOBAL ASSETS -->
@@ -38,13 +37,19 @@
     <!-- Schema -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Time Calculator",
-      "description": "Add or subtract duration from a time.",
-      "applicationCategory": "mDateCalculator",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    }
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Time Calculator",
+  "description": "Add or subtract hours, minutes, and seconds from any date and clock time with automatic multi-day rollover.",
+  "applicationCategory": "UtilityApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://www.faircalculator.com/calculators/time-calculator",
+  "operatingSystem": "All"
+}
     </script>
 
     <!-- WIDGET SPECIFIC CSS -->
@@ -81,42 +86,58 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FairCalculator" />
     <meta property="og:url" content="https://www.faircalculator.com/calculators/time-calculator" />
-    <meta property="og:title" content="Time Calculator - Add or Subtract Time" />
-    <meta property="og:description" content="Free Time Calculator. Use our fast, accurate tool to simplify date &amp; time calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta property="og:title" content="Time Calculator: Add or Subtract Time | FairCalculator" />
+    <meta property="og:description" content="Add or subtract hours, minutes, and seconds from any start date and time with our free time calculator. Handles midnight crossovers, shifts, and timecards fast." />
     <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.faircalculator.com/calculators/time-calculator" />
-    <meta name="twitter:title" content="Time Calculator - Add or Subtract Time" />
-    <meta name="twitter:description" content="Free Time Calculator. Use our fast, accurate tool to simplify date &amp; time calculations. Get precise results and expert guidance on Fair Calculator." />
+    <meta name="twitter:title" content="Time Calculator: Add or Subtract Time | FairCalculator" />
+    <meta name="twitter:description" content="Add or subtract hours, minutes, and seconds from any start date and time with our free time calculator. Handles midnight crossovers, shifts, and timecards fast." />
     <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg" />
     <script type="application/ld+json">
-{
+    {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I add or subtract hours, minutes, and seconds from a date?",
+      "name": "Does adding hours and minutes carry across midnight automatically?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Select your starting date and time, choose Add or Subtract, enter the hours, minutes, and seconds duration, and click Calculate to view the exact resulting time and date."
+        "text": "Yes, if adding your duration passes 11:59 PM (23:59), or subtracting goes backward past 12:00 AM, the tool rolls across midnight and updates both the final clock time and the weekday date beneath it."
       }
     },
     {
       "@type": "Question",
-      "name": "Does the Time Calculator handle multi-day rollovers?",
+      "name": "Can I add large durations like 48 hours or 150 minutes directly?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. If adding or subtracting a duration crosses midnight, month-ends, or year boundaries, the calculator automatically updates the output date and weekday."
+        "text": "Yes, you do not have to convert 150 minutes into hours beforehand. Typing 150 into the Minutes box adds 9,000 seconds directly to your starting timestamp and carries across hours or days cleanly."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my time calculation data stored anywhere?",
+      "name": "How does the calculator format AM/PM vs. 24-hour time in the result?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All calculations run locally in your browser with complete privacy and zero server tracking."
+        "text": "Your starting time picker uses your browser's input control, while the output uses toLocaleTimeString and toLocaleDateString to display hours, minutes, and seconds in your device's regional clock style."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I leave Hours or Seconds blank when entering a duration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, any blank duration field counts as zero automatically. Negative numbers are blocked with a prompt because direction is handled by switching the Operation menu between Add (+) and Subtract (-)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Daylight Saving Time clock shifts included across dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the calculator relies on standard JavaScript local calendar Date objects across your browser timezone, calculations crossing a regional spring-forward or fall-back hour follow local browser rules. Double-check airline or shift schedules right around clock-change weekends."
       }
     }
   ]
@@ -211,7 +232,7 @@
 </nav>
 <header class="fc-tool-header">
     <h1><i class="fas fa-clock" aria-hidden="true"></i> Time Calculator</h1>
-    <p class="fc-tool-subtitle">Add or subtract hours, minutes, and seconds perfectly.</p>
+    <p class="fc-tool-subtitle">Add or subtract hours, minutes, and seconds from any starting date and clock time using this time calculator. Whenever a shift, flight, or timer crosses midnight or rolls into a new month, both the new clock time and updated weekday appear automatically.</p>
 </header>
 
 <div class="container">
@@ -232,11 +253,13 @@
                                     <select id="startDay" aria-label="Start Day"></select>
                                     <select id="startYear" aria-label="Start Year"></select>
                                 </div>
+                                <p class="fc-input-hint">Pick your starting month, day, and year (prefilled with today).</p>
                             </div>
 
                             <div class="input-group">
                                 <label for="startTime">Start Time</label>
                                 <input type="time" id="startTime" class="input-field">
+                                <p class="fc-input-hint">Starting clock time in hours and minutes (prefilled with your current time).</p>
                             </div>
 
                             <div class="input-group">
@@ -245,6 +268,7 @@
                                     <option value="add">Add (+)</option>
                                     <option value="sub">Subtract (-)</option>
                                 </select>
+                                <p class="fc-input-hint">Choose Add (+) to count forward or Subtract (-) to work backward from a deadline.</p>
                             </div>
 
                             <div class="input-group">
@@ -256,6 +280,7 @@
                                     <input type="number" id="durSeconds" class="input-field" placeholder="Seconds"
                                         min="0">
                                 </div>
+                                <p class="fc-input-hint">Enter non-negative hours, minutes, and seconds (blank boxes count as 0).</p>
                             </div>
                         </div>
 
@@ -276,99 +301,110 @@
 </div>
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
-<!-- SEO Content -->
-                <div class="info-section">
-                    <h2><i class="fas fa-book-open" style="color: #f97316; margin-right: 15px;"></i>The Ultimate Guide
-                        to
-                        Time Calculation</h2>
-                    <p>Time is one of the most fundamental dimensions we measure daily, yet adding and subtracting
-                        durations can be surprisingly tricky due to our base-60 (sexagesimal) system for minutes and
-                        seconds. Our <strong>Time Calculator</strong> simplifies these calculations, allowing you to
-                        accurately bridge time gaps for projects, travel, or personal planning.</p>
+<article>
+                        <h2>How to use this time calculator</h2>
+                        <p>Adding or subtracting a duration across clocks and midnight takes just four inputs.</p>
+                        <ol>
+                            <li>Set <strong>Start Date</strong> and <strong>Start Time</strong> to your baseline moment (both start prefilled with your current local time).</li>
+                            <li>Pick <strong>Add (+)</strong> to count forward from now, or <strong>Subtract (-)</strong> to find when a timer or journey needs to begin.</li>
+                            <li>Enter your <strong>Hours</strong>, <strong>Minutes</strong>, and <strong>Seconds</strong> in the duration row, leaving any unused box blank.</li>
+                            <li>Click <strong>Calculate New Time</strong> to view both the exact resulting clock timestamp and the resulting weekday date.</li>
+                        </ol>
 
-                    <div
-                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin: 30px 0;">
-                        <div
-                            style="background: #fff8f1; padding: 25px; border-radius: 12px; border: 1px solid #fed7aa;">
-                            <h3 style="color: #ea580c; margin-bottom: 15px; font-size: 1.2rem;">How to Use This Tool
-                            </h3>
-                            <ul style="padding-left: 20px; color: #475569; font-size: 0.95rem; line-height: 1.8;">
-                                <li><strong>Set Start:</strong> Pick your base date and time.</li>
-                                <li><strong>Pick Operation:</strong> Choose to add or subtract duration.</li>
-                                <li><strong>Enter Duration:</strong> Input hours, minutes, and seconds.</li>
-                                <li><strong>Instant Result:</strong> Get the precise new timestamp automatically.</li>
-                            </ul>
+                        <h2>How the result is calculated</h2>
+                        <p>Clocks follow base-60 arithmetic (60 seconds per minute and 60 minutes per hour) inside a 24-hour day, which makes base-10 mental math error-prone whenever minutes pass 59. The calculator first validates that all duration values are non-negative numbers, converts your hours, minutes, and seconds into exact total milliseconds using <code>(hours &times; 3,600 + minutes &times; 60 + seconds) &times; 1,000</code>, and either adds or subtracts that offset from your starting local Date object. Crossing 24 hours automatically advances the calendar date, month, or year.</p>
+                        <div class="formula-box">
+                            <strong>Duration in Milliseconds:</strong> [(Hours &times; 3,600) + (Minutes &times; 60) + Seconds] &times; 1,000<br>
+                            <strong>Target Timestamp:</strong> Start Timestamp &plusmn; Duration Milliseconds
                         </div>
-                        <div
-                            style="background: #f0fdf4; padding: 25px; border-radius: 12px; border: 1px solid #bbf7d0;">
-                            <h3 style="color: #166534; margin-bottom: 15px; font-size: 1.2rem;">Common Use Cases</h3>
-                            <ul style="padding-left: 20px; color: #1e3a1d; font-size: 0.95rem; line-height: 1.8;">
-                                <li><strong>Project Deadlines:</strong> Calculate exactly when a 48-hour sprint ends.
-                                </li>
-                                <li><strong>Shift Planning:</strong> Determine end times for non-traditional working
-                                    hours.</li>
-                                <li><strong>Cooking/Baking:</strong> Add multi-hour resting periods to current time.
-                                </li>
-                                <li><strong>Travel Arrivals:</strong> Add flight or drive durations to departure times.
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
 
-                    <h3 style="color: var(--text-main); margin-bottom: 15px;">Understanding the Math of Time</h3>
-                    <p>Calculations involving time aren't as straightforward as traditional decimal math. For example,
-                        adding 45 minutes to 1:30 doesn't result in 1:75, but rather 2:15. This is because every 60
-                        units of a smaller denomination (seconds/minutes) "carries over" to the next larger unit.</p>
-                    <p>Our tool handles these carry-overs automatically, ensuring that leap years, varying month
-                        lengths, and midnight crossovers are handled with mathematical precision.</p>
+                        <h2>Worked example</h2>
+                        <p>Suppose systems engineer <strong>Liam</strong> begins an overnight database maintenance window on <strong>March 10, 2026</strong> at <strong>21:45</strong> (<code>9:45 PM</code>) and wants to know when a task lasting <strong>4 hours, 30 minutes, and 15 seconds</strong> will finish.</p>
+                        <ol>
+                            <li>Convert the duration into total seconds: <code>(4 &times; 3,600) + (30 &times; 60) + 15 = 14,400 + 1,800 + 15 = 16,215 seconds</code>.</li>
+                            <li>Add minutes first: 45 minutes plus 30 minutes equals 75 minutes, carrying <code>1 hour</code> and leaving <code>15 minutes</code> (plus the <code>15 seconds</code>).</li>
+                            <li>Add hours: <code>21 + 4 + 1 = 26 hours</code>, which crosses midnight (`26 &minus; 24 = 2`) into the early morning of the next day.</li>
+                            <li>Read the final display: <strong>02:15:15 AM</strong> (or <code>02:15:15</code> on 24-hour clocks) on <strong>Wednesday, March 11, 2026</strong>.</li>
+                        </ol>
 
-                    <h2 style="margin-top: 40px; border-top: 2px solid #f1f5f9; padding-top: 30px;"><i
-                            class="fas fa-question-circle" style="color: #3b82f6; margin-right: 15px;"></i>Frequently
-                        Asked Questions</h2>
+                        <h2>When should you use it?</h2>
+                        <p>Date-aware time math saves mistakes whenever timelines span late nights or long projects:</p>
+                        <ul>
+                            <li>Working backward from an exam, flight boarding gate, or oven timer to decide exactly when to start prepping.</li>
+                            <li>Calculating exact shift end times when someone works 8 hours and 45 minutes starting mid-afternoon.</li>
+                            <li>Timing video renders, server backups, or large downloads calculated in our Bandwidth Calculator.</li>
+                            <li>Adding overlapping cooking steps for sourdough proofing, smoking meat, or multi-stage marinades.</li>
+                        </ul>
 
-                    <div style="margin-top: 20px;">
-                        <div style="margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
-                            <h4 style="color: var(--text-main); margin-bottom: 8px;">Does this handle AM/PM and 24-hour
-                                formats?</h4>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Yes! The input uses your browser's
-                                native time picker, and the result is displayed in a clear, localized format that adapts
-                                to your system's preferences.</p>
+                        <h2>Tips and common mistakes</h2>
+                        <p>A small formatting detail saves confusion later: typing decimal hours like <code>1.5</code> works for hours and minutes, though keeping whole numbers in hours, minutes, and seconds is clearer and avoids unexpected second fractions.</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>Duration Entered</th>
+                                        <th>Equivalent Seconds</th>
+                                        <th>Calendar Shift from Noon</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>0h 45m 0s</td><td>2,700 s</td><td>12:45:00 PM same day</td></tr>
+                                    <tr><td>4h 30m 15s</td><td>16,215 s</td><td>4:30:15 PM same day</td></tr>
+                                    <tr><td>14h 0m 0s</td><td>50,400 s</td><td>2:00:00 AM next day</td></tr>
+                                    <tr><td>48h 0m 0s</td><td>172,800 s</td><td>12:00:00 PM two days later</td></tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div style="margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;">
-                            <h4 style="color: var(--text-main); margin-bottom: 8px;">Can I subtract time from the past?
-                            </h4>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Absolutely. By selecting the
-                                "Subtract" operation, you can calculate historic timestamps by removing a specific
-                                duration from any given starting point.</p>
-                        </div>
-                        <div style="margin-bottom: 25px;">
-                            <h4 style="color: var(--text-main); margin-bottom: 8px;">Is Daylight Savings Time (DST)
-                                taken into account?</h4>
-                            <p style="color: var(--text-muted); font-size: 0.95rem;">Our calculator uses standard UTC
-                                offsets to perform addition and subtraction. For mission-critical scheduling across DST
-                                transitions, always double-check local local laws as these change by region.</p>
-                        </div>
-                    </div>
-                </div>
+                        <ul>
+                            <li><strong>Entering negative durations to go backward:</strong> Negative numbers trigger a validation prompt; always type positive durations and switch Operation to <strong>Subtract (-)</strong>.</li>
+                            <li><strong>Forgetting AM vs. PM in the Start Time box:</strong> Verify whether Start Time shows <code>AM</code> or <code>PM</code> (or 24-hour digits like <code>21:45</code>) before clicking Calculate New Time.</li>
+                            <li><strong>Assuming cross-timezone flights adjust clocks automatically:</strong> Results keep your browser's local timezone, so adjust separately if your destination sits in a different time zone.</li>
+                        </ul>
+                    </article>
 </section>
 
-<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-<h2>Frequently Asked Questions</h2>
-                <div class="faq-item">
-                    <div class="faq-question">How do I add or subtract hours, minutes, and seconds from a date?</div>
-                    <p class="faq-answer">Select your starting date and time, choose Add or Subtract, enter the hours, minutes, and seconds duration, and click Calculate to view the exact resulting time and date.</p>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Does the Time Calculator handle multi-day rollovers?</div>
-                    <p class="faq-answer">Yes. If adding or subtracting a duration crosses midnight, month-ends, or year boundaries, the calculator automatically updates the output date and weekday.</p>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Is my time calculation data stored anywhere?</div>
-                    <p class="faq-answer">No. All calculations run locally in your browser with complete privacy and zero server tracking.</p>
-                </div>
+
+
+
+
+<section class="faq-section fc-faq-section" aria-label="Frequently asked questions">
+<h2>Frequently asked questions</h2>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Does adding hours and minutes carry across midnight automatically?</h3>
+                        <p>Yes, if adding your duration passes 11:59 PM (23:59), or subtracting goes backward past 12:00 AM, the tool rolls across midnight and updates both the final clock time and the weekday date beneath it.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Can I add large durations like 48 hours or 150 minutes directly?</h3>
+                        <p>Yes, you do not have to convert 150 minutes into hours beforehand. Typing 150 into the Minutes box adds 9,000 seconds directly to your starting timestamp and carries across hours or days cleanly.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How does the calculator format AM/PM vs. 24-hour time in the result?</h3>
+                        <p>Your starting time picker uses your browser&#x27;s input control, while the output uses toLocaleTimeString and toLocaleDateString to display hours, minutes, and seconds in your device&#x27;s regional clock style.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Can I leave Hours or Seconds blank when entering a duration?</h3>
+                        <p>Yes, any blank duration field counts as zero automatically. Negative numbers are blocked with a prompt because direction is handled by switching the Operation menu between Add (+) and Subtract (-).</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Are Daylight Saving Time clock shifts included across dates?</h3>
+                        <p>Because the calculator relies on standard JavaScript local calendar Date objects across your browser timezone, calculations crossing a regional spring-forward or fall-back hour follow local browser rules. Double-check airline or shift schedules right around clock-change weekends.</p>
+                    </div>
 </section>
 
-<div id="related-calculators"></div>
+<section id="related-calculators" data-curated="true" class="fc-guide-card fc-related-card" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul class="fc-related-list">
+        <li><a href="../date-difference-calculator"><strong>Date Difference Calculator</strong></a>: count full calendar days, weeks, and months separating any two calendar dates.</li>
+        <li><a href="../business-days-calculator"><strong>Business Days Calculator</strong></a>: count weekday working days excluding weekends and national holidays.</li>
+        <li><a href="../salary-calculator"><strong>Salary Calculator</strong></a>: convert worked weekly hours into daily, biweekly, monthly, and annual gross pay.</li>
+    </ul>
+</section>
+<p class="fc-disclaimer">Disclaimer: Calculations run in your browser's local timezone; double-check travel or scheduling deadlines that cross time zones or Daylight Saving transitions.</p>
 </div>
 </main>
 

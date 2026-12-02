@@ -530,6 +530,17 @@
 }
 
 /* Unified Responsive Tables inside Guide Card */
+.fc-guide-card .bmi-table-container,
+.fc-guide-card .table-responsive {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fc-guide-card .bmi-table-container > table {
+    margin: 0 !important;
+}
+
 .fc-guide-card table {
     width: 100%;
     border-collapse: collapse;
@@ -655,4 +666,51 @@
     .fc-tool-header {
         margin-bottom: 18px;
     }
+}
+
+/* ── 8. Input Helper Text, Static Related Links & Disclaimer ── */
+.fc-input-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted, #5f6368);
+    margin: 6px 0 0;
+    line-height: 1.45;
+}
+
+.fc-related-list {
+    list-style: disc !important;
+    margin: 12px 0 0 22px !important;
+    padding: 0 !important;
+}
+
+.fc-related-list li {
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #3c4043;
+}
+
+.fc-disclaimer {
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 0 4px;
+    font-size: 0.84rem;
+    color: var(--text-muted, #5f6368);
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.cal-results-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: var(--text-main);
+}
+
+.cal-card-title {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    letter-spacing: 0.5px;
 }

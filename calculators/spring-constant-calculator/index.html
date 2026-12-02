@@ -4,26 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spring Constant Calculator | Hooke's Law & Stiffness</title>
+    <title>Spring Constant Calculator: Hooke&#x27;s Law | FairCalculator</title>
     <meta name="robots" content="index, follow" />
-    <meta name="description"
-        content="Free Hooke's Law calculator. Calculate spring constant (k), spring force (F), or displacement (x) instantly. Understand spring stiffness and elasticity.">
+    <meta name="description" content="Use our free spring constant calculator to solve Hooke&#x27;s Law for stiffness k, force F, or displacement x across compression, extension, and torsion springs.">
     <meta name="theme-color" content="#8b5cf6">
     <link rel="canonical" href="https://www.faircalculator.com/calculators/spring-constant-calculator" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.faircalculator.com/calculators/spring-constant-calculator" />
-    <meta property="og:title" content="Spring Constant Calculator | Hooke's Law & Stiffness">
+    <meta property="og:title" content="Spring Constant Calculator: Hooke&#x27;s Law | FairCalculator">
     <meta property="og:description"
-        content="Free Hooke's Law calculator. Calculate spring constant (k), spring force (F), or displacement (x) instantly. Understand spring stiffness and elasticity.">
+        content="Use our free spring constant calculator to solve Hooke&#x27;s Law for stiffness k, force F, or displacement x across compression, extension, and torsion springs.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.faircalculator.com/calculators/spring-constant-calculator" />
-    <meta name="twitter:title" content="Spring Constant Calculator | Hooke's Law & Stiffness">
+    <meta name="twitter:title" content="Spring Constant Calculator: Hooke&#x27;s Law | FairCalculator">
     <meta name="twitter:description"
-        content="Free Hooke's Law calculator. Calculate spring constant (k), spring force (F), or displacement (x) instantly. Understand spring stiffness and elasticity.">
+        content="Use our free spring constant calculator to solve Hooke&#x27;s Law for stiffness k, force F, or displacement x across compression, extension, and torsion springs.">
 
     <!-- Preload Critical Assets -->
     <link rel="preload" href="../../assets/css/style.css" as="style">
@@ -155,9 +154,8 @@
     <span class="fc-crumb-current">Spring Constant Calculator</span>
 </nav>
 <header class="fc-tool-header">
-    <h1><i class="fas fa-compress-alt"></i> Spring Constant
-                    Calculator</h1>
-    <p class="fc-tool-subtitle">Calculate spring constant (stiffness), restoring force, or displacement using Hooke&#x27;s Law (F = -kx). Essential for mechanical engineering and physics students.</p>
+    <h1><i class="fas fa-compress-alt"></i> Spring Constant Calculator</h1>
+    <p class="fc-tool-subtitle">Solve Hooke's Law in seconds with this spring constant calculator, built for compression, extension, and torsion springs. Enter any two known values such as force, stiffness, or stretch distance, and the tool converts your units and computes the missing measurement.</p>
 </header>
 
 <div class="calculator-widget-container" id="tool-container">
@@ -165,7 +163,7 @@
                 
 
                 <!-- Calculator Form -->
-                <div class="calculator-form">
+                                <div class="calculator-form">
 
                     <!-- Spring Type Selector -->
                     <div class="input-group">
@@ -175,6 +173,7 @@
                             <option value="extension">Extension Spring (Linear)</option>
                             <option value="torsion">Torsion Spring (Angular)</option>
                         </select>
+                        <p class="fc-input-hint">Pick linear Compression or Extension for push/pull coils, or Torsion for twisting springs.</p>
                         <div id="extensionNote"
                             style="display:none; font-size: 0.85rem; color: #d97706; background: #fffbeb; padding: 8px; border-radius: 6px; margin-top: 8px; border: 1px solid #fcd34d;">
                             <i class="fas fa-info-circle"></i> <strong>Note:</strong> Standard extension springs often
@@ -195,11 +194,12 @@
                                 <option value="dyne">dyne</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Load pushing or pulling on the spring; leave empty to solve for force.</p>
                     </div>
 
                     <!-- Torque Input (Angular/Torsion) -->
                     <div class="input-group torsion-field" style="display:none;">
-                        <label for="torque">Torque (t)</label>
+                        <label for="torque">Torque (τ)</label>
                         <div class="input-with-unit">
                             <input type="number" id="torque" class="input-field" placeholder="Enter torque" step="any">
                             <select id="torqueUnit" class="unit-select">
@@ -208,6 +208,7 @@
                                 <option value="Nmm">N·mm</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Twisting moment applied to the torsion spring; leave blank to solve for torque.</p>
                     </div>
 
                     <!-- Spring Constant Input (Shared Label changed dynamically) -->
@@ -231,6 +232,7 @@
                                 <option value="lbf-in/deg">lbf·in/deg</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Must be greater than zero if entered; leave empty to calculate spring stiffness.</p>
                         <small id="kappaNote" class="torsion-field"
                             style="display:none; color:#64748b; margin-top:4px;">
                             * κ (Kappa) represents rotational stiffness, analogous to k for linear springs.
@@ -251,6 +253,7 @@
                                 <option value="ft">ft</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Distance the spring moves from its resting length; leave blank to calculate travel.</p>
                     </div>
 
                     <!-- Angular Displacement (Torsion) -->
@@ -264,6 +267,7 @@
                                 <option value="rev">rev</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">How far the torsion legs twist in radians, degrees, or full revolutions.</p>
                     </div>
 
                     <button id="calculateBtn" class="calc-action-btn">Calculate</button>
@@ -273,19 +277,19 @@
 
                 <!-- Results -->
                 <div id="resultContainer" class="result-container" aria-live="polite">
-                    <h3 style="margin-bottom: 20px; color: #111827; text-align: center;">Calculation Results</h3>
+                    <div class="cal-results-heading" style="text-align: center;">Calculation Results</div>
 
                     <div class="result-grid">
                         <div class="result-card force">
-                            <h4 id="resLabelForce">Force (F)</h4>
+                            <div class="cal-card-title" id="resLabelForce">Force (F)</div>
                             <div class="result-value" id="resultForce">--</div>
                         </div>
                         <div class="result-card constant">
-                            <h4 id="resLabelConstant">Spring Constant (k)</h4>
+                            <div class="cal-card-title" id="resLabelConstant">Spring Constant (k)</div>
                             <div class="result-value" id="resultConstant">--</div>
                         </div>
                         <div class="result-card displacement">
-                            <h4 id="resLabelDisplacement">Displacement (x)</h4>
+                            <div class="cal-card-title" id="resLabelDisplacement">Displacement (x)</div>
                             <div class="result-value" id="resultDisplacement">--</div>
                         </div>
                     </div>
@@ -293,133 +297,105 @@
 </div>
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
-<!-- Educational Content -->
-                <article>
-                    <h2>About Hooke's Law & Torsion</h2>
+<article>
+                        <h2>How to use this spring constant calculator</h2>
+                        <p>Solving for spring stiffness, load force, or compression travel takes three quick steps.</p>
+                        <ol>
+                            <li>Choose your <strong>Spring Type</strong> at the top: <em>Compression</em> or <em>Extension</em> for straight push/pull springs, or <em>Torsion</em> for twisting coils.</li>
+                            <li>Enter any <strong>two</strong> known values and leave the unknown third box blank, selecting the right unit beside each number.</li>
+                            <li>Click <strong>Calculate</strong> to read all three values in your selected units, then tap <strong>Clear</strong> if you want to start fresh.</li>
+                        </ol>
 
-                    <h3>What is Spring Constant?</h3>
-                    <p>
-                        The <strong>Spring Constant (k)</strong>, also known as stiffness, measures how difficult it is
-                        to stretch or compress a spring.
-                        It represents the force required per unit of displacement. A higher <em>k</em> value means a
-                        stiffer spring that requires more force to deform,
-                        while a lower <em>k</em> value means a looser, more flexible spring.
-                    </p>
+                        <h2>How the result is calculated</h2>
+                        <p>Every calculation uses Hooke's Law as detailed in <a href="https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces" target="_blank" rel="noopener noreferrer">OpenStax University Physics</a>. Before computing anything, the tool converts your magnitudes into SI base units (Newtons, meters, and radians), solves the missing side of the three-part triangle, and converts the answer back into your selected output units. In linear mode it solves force magnitudes using <code>F = k &times; x</code>, while in torsion mode it solves rotational torque with <code>&tau; = &kappa; &times; &theta;</code>.</p>
+                        <div class="formula-box">
+                            <strong>Linear Springs (Compression &amp; Extension):</strong> F = k &times; x, k = F &divide; x, x = F &divide; k<br>
+                            <strong>Torsion Springs (Angular):</strong> &tau; = &kappa; &times; &theta;, &kappa; = &tau; &divide; &theta;, &theta; = &tau; &divide; &kappa;
+                        </div>
 
-                    <h3>Types of Springs</h3>
+                        <h2>Worked example</h2>
+                        <p>Suppose Alex tests a small shock-absorber coil using the <strong>Compression Spring (Linear)</strong> setting. He applies a downward force of <strong>400 N</strong> and measures that the spring compresses by <strong>2 cm</strong>.</p>
+                        <ol>
+                            <li>Convert the 2 cm displacement into base meters: <code>2 cm &times; 0.01 = 0.02 m</code>.</li>
+                            <li>Leave the Spring Constant box empty and divide force by displacement: <code>k = 400 N &divide; 0.02 m = 20,000 N/m</code>.</li>
+                            <li>Check the result cards with base units selected: Force reads <strong>400 N</strong>, Spring Constant reads <strong>20,000 N/m</strong> (or <strong>20 kN/m</strong> if you pick kN/m), and Displacement reads <strong>2 cm</strong>.</li>
+                        </ol>
+                        <p>If Alex switches to a torsion spring applying <code>4 N&middot;m</code> of torque over <code>0.5 radians</code> of twist, dividing <code>4 &divide; 0.5</code> yields a torsion constant of <strong>8 N&middot;m/rad</strong>.</p>
 
+                        <h2>When should you use it?</h2>
+                        <p>Checking spring rate before cutting metal or ordering hardware saves trial-and-error guesswork:</p>
+                        <ul>
+                            <li>Tuning automotive coilovers or bike forks to support extra cargo without bottoming out.</li>
+                            <li>Lab experiments measuring spring stiffness from hanging calibration weights and a ruler.</li>
+                            <li>Designing mechanical latches, push-button switches, and battery contacts with exact force limits.</li>
+                            <li>Estimating hinge or clothespin twist resistance with torsion torque and deflection angles.</li>
+                        </ul>
 
-                    <ul style="margin-bottom: 20px;">
-                        <li><strong>Compression Springs:</strong> Resist being compressed and force is proportional to
-                            linear displacement (F = kx).</li>
-                        <li><strong>Extension Springs:</strong> Resist being stretched and force is proportional to
-                            elongation (F = kx).</li>
-                        <li><strong>Torsion Springs:</strong> Work by twisting. They resist rotation and torque is
-                            proportional to angular displacement (τ = κθ).</li>
-                    </ul>
-
-                    <div class="formula-box">
-                        <h4>Linear Spring Equation</h4>
-                        <div class="formula">F = kx</div>
-                        <p style="margin-top: 10px; color: #475569;">
-                            Ideal for Compression & Extension springs.<br>
-                            F: Force (N), k: Constant (N/m), x: Displacement (m).
-                        </p>
-                    </div>
-
-                    <div class="formula-box" style="border-color: #f59e0b; background: #fffbeb;">
-                        <h4 style="color: #d97706;">Torsion Spring Equation</h4>
-
-
-                        <div class="formula" style="color: #d97706; border-color: #fcd34d;">τ = κθ</div>
-                        <p style="margin-top: 10px; color: #475569;">
-                            Ideal for Torsion springs (like mousetraps or clothespins).<br>
-                            τ: Torque (N&middot;m), κ: Torsion Constant (N&middot;m/rad), θ: Angle (rad).
-                        </p>
-                    </div>
-
-                    <h3>Real-World Examples</h3>
-                    <p>Hooke's Law is used in many practical scenarios. Here are a few examples where this formula is
-                        essential:</p>
-                    <ul style="margin-bottom: 20px;">
-                        <li><strong>Vehicle Suspension:</strong> Calculating the stiffness required for car springs to
-                            absorb shocks without bottoming out (Compression).</li>
-                        <li><strong>Weighing Scales:</strong> Determining weight based on how much a spring inside the
-                            scale compresses under a load.</li>
-                        <li><strong>Garage Doors:</strong> Tuning the torsion springs to counterbalance the heavy weight
-                            of the door for easy lifting (Torsion).</li>
-                        <li><strong>Archery:</strong> Estimating the force required to draw a bowstring
-                            (Extension/Bending).</li>
-                    </ul>
-
-                    <h3>How This Calculator Works</h3>
-                    <p>This tool simplifies physics problems by automatically solving for the missing variable:</p>
-                    <ol style="margin-bottom: 20px; line-height: 1.6;">
-                        <li><strong>Select Spring Type:</strong> Choose between "Compression/Extension" (Linear) or
-                            "Torsion" (Angular).</li>
-                        <li><strong>Enter Two Known Values:</strong> Input any two variables (e.g., Force and
-                            Displacement). Use the unit selectors to match your data.</li>
-                        <li><strong>Get Instant Results:</strong> The calculator applies the correct formula (F=kx or
-                            τ=κθ) to find the unknown value.</li>
-                        <li><strong>Check Units:</strong> Results are shown in standard base units, but the calculator
-                            handles all conversions internally.</li>
-                    </ol>
-
-                    <h3>Unit Guidelines</h3>
-                    <p>Physics calculations require consistent units. This calculator automatically converts your inputs
-                        (like inches or degrees) into standard SI units (Meters and Radians) for calculation, then
-                        converts them back for the result.</p>
-                </article>
-
-                <!-- FAQ Section -->
+                        <h2>Tips and common mistakes</h2>
+                        <p>Most people forget this part: Hooke's Law is an ideal elastic estimate that holds only before a spring is overstretched or coils touch solid.</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>Spring Mode</th>
+                                        <th>Base Formula</th>
+                                        <th>Key Physical Detail</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Compression (Linear)</td><td>F = k &times; x</td><td>Gets shorter under compressive force; stops at solid height</td></tr>
+                                    <tr><td>Extension (Linear)</td><td>F = k &times; x</td><td>Stiff coils may hold initial preload tension before opening</td></tr>
+                                    <tr><td>Torsion (Angular)</td><td>&tau; = &kappa; &times; &theta;</td><td>Torque twists legs around an axis; angles convert via radians</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul>
+                            <li><strong>Entering negative spring constant values:</strong> Force and displacement can be entered cleanly as magnitudes, but stiffness <code>k</code> must always stay above zero.</li>
+                            <li><strong>Using zero displacement when solving for k:</strong> Dividing force by zero distance is undefined, so measure a real deflection first.</li>
+                            <li><strong>Mixing cm and mm by habit:</strong> Even a small unit mismatch shifts spring constant by a factor of 10 or 100, so double-check the unit menu next to Displacement.</li>
+                            <li><strong>Ignoring extension spring preload:</strong> Closely wound extension springs often resist the first few Newtons before moving, so linear F = kx works best once coils begin separating.</li>
+                        </ul>
+                    </article>
 </section>
 
-<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-<h2>Frequently Asked Questions</h2>
+<section class="faq-section fc-faq-section" aria-label="Frequently asked questions">
+<h2>Frequently asked questions</h2>
 
                     <div class="faq-item">
-                        <div class="faq-question">1. What is Hooke's Law?</div>
-                        <div class="faq-answer">Hooke's Law states that the force needed to extend or compress a spring
-                            by some distance scales linearly with respect to that distance. It applies as long as the
-                            spring is not stretched beyond its elastic limit.</div>
+                        <h3><i class="fas fa-question-circle"></i> What is Hooke&#x27;s Law in simple terms?</h3>
+                        <p>Hooke&#x27;s Law says the push or pull force a spring produces grows in direct proportion to how far you compress or stretch it. Doubling the stretch distance doubles the restoring force, provided you do not bend the metal coils permanently. In formula form, force equals spring constant times displacement (F = k times x).</p>
                     </div>
 
                     <div class="faq-item">
-                        <div class="faq-question">2. Does Hooke's Law apply to torsion springs?</div>
-                        <div class="faq-answer">Yes, but in angular form: τ = κθ. Instead of Force and Linear Distance,
-                            it relates Torque (τ) to Angular Displacement (θ) in radians.
-                        </div>
+                        <h3><i class="fas fa-question-circle"></i> Does Hooke&#x27;s Law work for torsion springs too?</h3>
+                        <p>Yes, torsion springs follow the rotational twin of Hooke&#x27;s Law: torque equals the torsion constant times the twist angle (tau = kappa times theta). Switch the Spring Type selector at the top of the tool to Torsion Spring (Angular) to solve with torque in N·m or lbf·in and angles in radians, degrees, or revolutions.</p>
                     </div>
 
                     <div class="faq-item">
-                        <div class="faq-question">3. What is the difference between compression and extension springs?
-                        </div>
-                        <div class="faq-answer">Compression springs are designed to operate with a compressive load
-                            (they get shorter), while extension springs operate with a tensile load (they get longer).
-                            Mathematically, both follow F=kx.</div>
+                        <h3><i class="fas fa-question-circle"></i> What units are used for spring constant?</h3>
+                        <p>In metric physics and engineering, spring constant is expressed in Newtons per meter (N/m), or Newtons per millimeter (N/mm) for stiffer parts. In US imperial engineering, stiffness is commonly written in pounds-force per inch (lbf/in). Rotational torsion springs use N·m per radian or N·m per degree.</p>
                     </div>
 
                     <div class="faq-item">
-                        <div class="faq-question">4. What are the standard units for Spring Constant?</div>
-                        <div class="faq-answer">The SI unit is Newtons per meter (N/m). Common imperial units include
-                            pounds-force per inch (lbf/in). Torsion springs use N·m/rad or lbf·in/deg.</div>
+                        <h3><i class="fas fa-question-circle"></i> How does the calculator handle compression vs. extension springs?</h3>
+                        <p>Both compression springs (which get shorter under load) and extension springs (which stretch longer under load) obey the same linear formula F = kx. Extension mode also displays a helpful reminder about initial preload tension, which tightly wound extension coils sometimes have before stretching starts.</p>
                     </div>
 
                     <div class="faq-item">
-                        <div class="faq-question">5. How do I find the spring constant from a graph?</div>
-                        <div class="faq-answer">Plot Force (y-axis) vs. Displacement (x-axis). The slope of the linear
-                            portion of the line represents the spring constant (k). Steeper slope = stiffer spring.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">6. Does temperature affect the spring constant?</div>
-                        <div class="faq-answer">Yes. Extreme temperatures can change the material's properties (Young's
-                            Modulus), usually making the spring less stiff as it gets hotter.</div>
+                        <h3><i class="fas fa-question-circle"></i> What happens if I enter all three spring values at once?</h3>
+                        <p>Entering two values lets the calculator solve the third unknown cleanly. If you fill in all three fields, the tool checks whether your force, constant, and displacement agree within 5 percent of F = kx and alerts you if they conflict.</p>
                     </div>
 </section>
 
-<div id="related-calculators"></div>
+<section id="related-calculators" data-curated="true" class="fc-guide-card fc-related-card" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul class="fc-related-list">
+        <li><a href="../frequency-calculator"><strong>Frequency Calculator</strong></a>: find oscillation frequency and period for vibrating waves and harmonic systems.</li>
+        <li><a href="../wavelength-calculator"><strong>Wavelength Calculator</strong></a>: calculate wave spacing, wavenumber, and angular frequency from wave speed and frequency.</li>
+        <li><a href="../percentage-calculator"><strong>Percentage Calculator</strong></a>: check percentage tolerance or force variation when comparing measured spring values.</li>
+    </ul>
+</section>
+<p class="fc-disclaimer">Disclaimer: Real springs lose linearity past their elastic yield limit or coil bind; verify physical springs under lab load testing before safety-critical use.</p>
 </div>
 </main>
 
@@ -462,56 +438,68 @@
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Spring Constant Calculator",
-      "applicationCategory": "UtilityApplication",
-      "applicationSubCategory": "Physics Calculator",
-      "operatingSystem": "Any",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Spring Constant Calculator",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Physics Calculator",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://www.faircalculator.com/calculators/spring-constant-calculator",
+  "description": "Calculate linear spring constant (k = F / x) and angular torsion stiffness using Hooke's Law."
+}
     </script>
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is Hooke's Law?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hooke's Law states that the force needed to extend or compress a spring scales linearly with respect to that distance (F=kx)." }
-        },
-        {
-            "@type": "Question",
-            "name": "Does Hooke's Law apply to torsion springs?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes, but in angular form: τ = κθ. Instead of Force and Linear Distance, it relates Torque to Angular Displacement." }
-        },
-        {
-            "@type": "Question",
-            "name": "What is the difference between compression and extension springs?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Compression springs are designed to operate with a compressive load (they get shorter), while extension springs operate with a tensile load (they get longer). Mathematically, both follow F=kx." }
-        },
-        {
-            "@type": "Question",
-            "name": "What are the standard units for Spring Constant?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The SI unit is Newtons per meter (N/m). Common imperial units include pounds-force per inch (lbf/in). Torsion springs use N·m/rad or lbf·in/deg." }
-        },
-        {
-            "@type": "Question",
-            "name": "How do I find the spring constant from a graph?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Plot Force (y-axis) vs. Displacement (x-axis). The slope of the linear portion of the line represents the spring constant (k). Steeper slope = stiffer spring." }
-        },
-        {
-            "@type": "Question",
-            "name": "Does temperature affect the spring constant?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Extreme temperatures can change the material's properties (Young's Modulus), usually making the spring less stiff as it gets hotter." }
-        }
-      ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Hooke's Law in simple terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hooke's Law says the push or pull force a spring produces grows in direct proportion to how far you compress or stretch it. Doubling the stretch distance doubles the restoring force, provided you do not bend the metal coils permanently. In formula form, force equals spring constant times displacement (F = k times x)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Hooke's Law work for torsion springs too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, torsion springs follow the rotational twin of Hooke's Law: torque equals the torsion constant times the twist angle (tau = kappa times theta). Switch the Spring Type selector at the top of the tool to Torsion Spring (Angular) to solve with torque in N·m or lbf·in and angles in radians, degrees, or revolutions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What units are used for spring constant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In metric physics and engineering, spring constant is expressed in Newtons per meter (N/m), or Newtons per millimeter (N/mm) for stiffer parts. In US imperial engineering, stiffness is commonly written in pounds-force per inch (lbf/in). Rotational torsion springs use N·m per radian or N·m per degree."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator handle compression vs. extension springs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both compression springs (which get shorter under load) and extension springs (which stretch longer under load) obey the same linear formula F = kx. Extension mode also displays a helpful reminder about initial preload tension, which tightly wound extension coils sometimes have before stretching starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I enter all three spring values at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entering two values lets the calculator solve the third unknown cleanly. If you fill in all three fields, the tool checks whether your force, constant, and displacement agree within 5 percent of F = kx and alerts you if they conflict."
+      }
     }
+  ]
+}
     </script>
 
     <script>

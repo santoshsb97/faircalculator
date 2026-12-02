@@ -4,31 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wavelength Calculator | Calculate Wavelength, Frequency & Speed</title>
+    <title>Wavelength Calculator: Speed &amp; Frequency | FairCalculator</title>
     <meta name="robots" content="index, follow" />
-    <meta name="description"
-        content="Free Wavelength Calculator. Instantly find wavelength given frequency and speed. Accurate results for physics using the wavelength formula.">
+    <meta name="description" content="Use our free wavelength calculator to find wavelength lambda, frequency, period, wavenumber, and photon energy across twelve built-in wave media presets.">
     <meta name="theme-color" content="#10b981">
     <link rel="canonical" href="https://www.faircalculator.com/calculators/wavelength-calculator" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.faircalculator.com/calculators/wavelength-calculator" />
-    <meta property="og:title" content="Wavelength Calculator - Calculate Lambda (λ)">
+    <meta property="og:title" content="Wavelength Calculator: Speed &amp; Frequency | FairCalculator">
     <meta property="og:description"
-        content="Calculate wavelength, frequency, or wave speed instantly. Perfect for physics students and audio engineers. Supports multiple units.">
+        content="Use our free wavelength calculator to find wavelength lambda, frequency, period, wavenumber, and photon energy across twelve built-in wave media presets.">
     <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.faircalculator.com/calculators/wavelength-calculator" />
-    <meta name="twitter:title" content="Wavelength Calculator - Calculate Lambda (λ)">
+    <meta name="twitter:title" content="Wavelength Calculator: Speed &amp; Frequency | FairCalculator">
     <meta name="twitter:description"
-        content="Calculate wavelength, frequency, or wave speed instantly. Perfect for physics students and audio engineers. Supports multiple units.">
+        content="Use our free wavelength calculator to find wavelength lambda, frequency, period, wavenumber, and photon energy across twelve built-in wave media presets.">
     <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
 
     <!-- Preload Critical Assets -->
-    <link rel="preload" href="/assets/css/style.css" as="style">
+    <link rel="preload" href="../../assets/css/style.css" as="style">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         as="style">
 
@@ -39,7 +38,6 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="preload" href="../../assets/css/calculators/wavelength-calculator.css" as="style">
@@ -157,14 +155,13 @@
     <span class="fc-crumb-current">Wavelength Calculator</span>
 </nav>
 <header class="fc-tool-header">
-    <h1><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <h1><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M2 12C2 12 4 4 7 4C10 4 11 12 14 12C17 12 18 4 22 4" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M2 20C2 20 4 12 7 12C10 12 11 20 14 20C17 20 18 12 22 12" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
-                    </svg> Wavelength Calculator
-                    – Calculate λ from Frequency & Speed</h1>
-    <p class="fc-tool-subtitle">Easily find wavelength given frequency and wave speed using the fundamental wavelength equation. Perfect for calculating radio, sound, or light waves.</p>
+                    </svg> Wavelength Calculator</h1>
+    <p class="fc-tool-subtitle">This wavelength calculator finds wavelength (&lambda;) from frequency and wave speed across air, vacuum, water, glass, and solid materials. Alongside basic wave outputs, it reports wavenumber, angular frequency, and photon energy whenever your wave travels at near-light speed.</p>
 </header>
 
 <div class="wavelength-widget-container" id="tool-container">
@@ -172,7 +169,7 @@
                 
 
                 <!-- Calculator Form -->
-                <div class="calculator-form">
+                                <div class="calculator-form">
 
                     <!-- Wavelength Input (Primary) -->
                     <div class="input-group">
@@ -188,6 +185,7 @@
                                 <option value="nm">nm</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Leave blank if you are solving for wavelength from frequency and wave speed.</p>
                     </div>
 
                     <!-- Frequency Input -->
@@ -203,6 +201,7 @@
                                 <option value="GHz">GHz</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Wave cycles per second; leave empty to find frequency from wavelength.</p>
                     </div>
 
                     <!-- Wave Speed Input -->
@@ -216,6 +215,7 @@
                                 <option value="km/s">km/s</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Defaults to light in vacuum (299,792,458 m/s). Pick any material below to autofill speed.</p>
                         <div style="margin-top: 10px;">
                             <label for="mediumSelect"
                                 style="font-size: 0.9rem; color: #64748b; font-weight: normal;">Select Medium
@@ -239,6 +239,7 @@
                                     <option value="3960">Sound in Wood (Pine)</option>
                                 </optgroup>
                             </select>
+                            <p class="fc-input-hint">Sound speeds depend on temperature and material; light speeds slow inside water and glass.</p>
                         </div>
                     </div>
 
@@ -254,6 +255,7 @@
                                 <option value="ns">ns</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Time for one complete cycle in s, ms, µs, or ns; optional if frequency is entered.</p>
                     </div>
 
                     <button id="calculateBtn" class="calc-action-btn">Calculate Wavelength</button>
@@ -261,23 +263,23 @@
 
                 <!-- Results -->
                 <div id="resultContainer" class="result-container" aria-live="polite">
-                    <h3 style="margin-bottom: 20px; color: #111827; text-align: center;">Calculation Results</h3>
+                    <div class="cal-results-heading" style="text-align: center;">Calculation Results</div>
 
                     <div class="result-grid">
                         <div class="result-card wavelength">
-                            <h4>Wavelength</h4>
+                            <div class="cal-card-title">Wavelength</div>
                             <div class="result-value" id="resultWavelength">--</div>
                         </div>
                         <div class="result-card frequency">
-                            <h4>Frequency</h4>
+                            <div class="cal-card-title">Frequency</div>
                             <div class="result-value" id="resultFrequency">--</div>
                         </div>
                         <div class="result-card period">
-                            <h4>Period</h4>
+                            <div class="cal-card-title">Period</div>
                             <div class="result-value" id="resultPeriod">--</div>
                         </div>
                         <div class="result-card speed">
-                            <h4>Wave Speed</h4>
+                            <div class="cal-card-title">Wave Speed</div>
                             <div class="result-value" id="resultSpeed">--</div>
                         </div>
                     </div>
@@ -285,23 +287,22 @@
                     <!-- Advanced Results -->
                     <div id="advancedResults"
                         style="margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
-                        <h4 style="text-align: center; color: #64748b; margin-bottom: 20px; font-size: 1.1rem;">Advanced
-                            Properties</h4>
+                        <div class="cal-results-heading" style="text-align: center; color: #64748b; font-size: 1.05rem;">Advanced Properties</div>
                         <div class="result-grid">
                             <div class="result-card" style="border-top: 5px solid #ec4899;">
-                                <h4>Wavenumber (k)</h4>
+                                <div class="cal-card-title">Wavenumber (k)</div>
                                 <div class="result-value" id="resultWavenumber">--</div>
                                 <div style="font-size: 0.8rem; color: #64748b; margin-top: 5px;">Spectroscopic
                                     wavenumber (m⁻¹)</div>
                             </div>
                             <div class="result-card" style="border-top: 5px solid #8b5cf6;">
-                                <h4>Angular Freq (ω)</h4>
+                                <div class="cal-card-title">Angular Freq (ω)</div>
                                 <div class="result-value" id="resultAngularFreq">--</div>
                                 <div style="font-size: 0.8rem; color: #64748b; margin-top: 5px;">rad/s</div>
                             </div>
                             <div class="result-card" id="photonEnergyCard"
                                 style="border-top: 5px solid #eab308; display: none;">
-                                <h4>Photon Energy (E)</h4>
+                                <div class="cal-card-title">Photon Energy (E)</div>
                                 <div class="result-value" id="resultPhotonEnergy">--</div>
                                 <div style="font-size: 0.8rem; color: #64748b; margin-top: 5px;">Joules (J)</div>
                             </div>
@@ -311,98 +312,106 @@
 </div>
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
-<!-- Educational Content -->
-                <article>
-                    <h2>Wavelength Formulas & Physics</h2>
+<article>
+                        <h2>How to use this wavelength calculator</h2>
+                        <p>Finding wavelength and wave properties takes just two known inputs plus the right medium.</p>
+                        <ol>
+                            <li>Leave <strong>Wave Speed</strong> at light in vacuum (<code>299,792,458 m/s</code>) or use the <strong>Select Medium</strong> dropdown to load light in water, light in glass, or sound speed in air, water, or steel.</li>
+                            <li>Enter any <strong>Frequency</strong> (or <strong>Period</strong>) to solve for wavelength, or enter <strong>Wavelength</strong> to solve for frequency.</li>
+                            <li>Click <strong>Calculate Wavelength</strong> to inspect both primary wave values and advanced properties including wavenumber, angular frequency, and photon energy.</li>
+                        </ol>
 
-                    <div class="formula-box">
-                        <h4>Wavelength Formula</h4>
-                        <div class="formula">λ = v / f</div>
-                        <p style="margin-top: 10px; color: #475569;">Where: <strong>λ</strong> = wavelength (m),
-                            <strong>v</strong> = wave speed (m/s), <strong>f</strong> = frequency (Hz)
-                        </p>
-                    </div>
+                        <h2>How the result is calculated</h2>
+                        <p>The wavelength equation divides wave speed by frequency: <code>&lambda; = v &divide; f</code>, matching standard wave kinematics in <a href="https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves" target="_blank" rel="noopener noreferrer">OpenStax University Physics</a>. Once wavelength and frequency are solved, the tool calculates spectroscopic wavenumber (<code>k = 1 &divide; &lambda;</code>) and angular frequency (<code>&omega; = 2&pi;f</code>). When your wave speed exceeds <code>2 &times; 10^8 m/s</code>, it also calculates single-photon energy using Planck's constant (<code>6.62607015 &times; 10^-34 J&middot;s</code>) via <code>E = h &times; f</code>.</p>
+                        <div class="formula-box">
+                            <strong>Wavelength:</strong> &lambda; = v &divide; f (or &lambda; = v &times; T)<br>
+                            <strong>Spectroscopic Wavenumber:</strong> k = 1 &divide; &lambda; (in m<sup>-1</sup>)<br>
+                            <strong>Angular Frequency &amp; Photon Energy:</strong> &omega; = 2&pi;f (rad/s) and E = h &times; f (J)
+                        </div>
 
-                    <p>
-                        Wavelength (λ) is the spatial period of a periodic wave—the distance over which the wave's shape
-                        repeats. It is inversely proportional to frequency: as frequency increases, wavelength
-                        decreases.
-                    </p>
+                        <h2>Worked example</h2>
+                        <p>Suppose Jordan wants the exact wavelength and photon energy of a <strong>5 GHz</strong> Wi-Fi signal traveling in vacuum (<strong>299,792,458 m/s</strong>).</p>
+                        <ol>
+                            <li>Convert 5 GHz into Hertz: <code>5 &times; 1,000,000,000 = 5 &times; 10^9 Hz</code>.</li>
+                            <li>Divide light speed by frequency: <code>299,792,458 &divide; 5,000,000,000 = 0.05995849 m</code>, displayed as <strong>5.99585 cm</strong>.</li>
+                            <li>Compute period: <code>1 &divide; 5 &times; 10^9 = 2 &times; 10^-10 s</code>, which the calculator formats as <strong>2.0000e-10 s</strong> (0.2 nanoseconds).</li>
+                            <li>Check advanced properties: Wavenumber <code>k = 1 &divide; 0.0599585 = 16.678 m<sup>-1</sup></code>, angular frequency <code>&omega; = 2&pi; &times; 5&times;10^9 = 3.1416 &times; 10^10 rad/s</code>, and since speed exceeds <code>2 &times; 10^8 m/s</code>, photon energy appears as <code>E = 6.62607015&times;10^-34 &times; 5&times;10^9 = 3.3130 &times; 10^-24 J</code>.</li>
+                        </ol>
 
-                    <h3>What is Wavenumber (k)?</h3>
-                    <p>
-                        <strong>Wavenumber (k)</strong> represents the spatial frequency of a wave, describing how many
-                        cycles exist per unit distance.
-                        The formula used here is <strong>k = 1 / λ</strong> (spectroscopic definition), though in
-                        physics (angular wavenumber), it's often defined as <strong>k = 2π / λ</strong>.
-                        This calculator provides the spectroscopic wavenumber in m⁻¹.
-                    </p>
-
-                    <h3>What is Angular Frequency (ω)?</h3>
-                    <p>
-                        <strong>Angular frequency (ω)</strong> measures the rate of rotation or oscillation in radians
-                        per second. It is related to ordinary frequency (f) by the equation:
-                        <strong>ω = 2πf</strong>. It is commonly used in harmonic motion and wave mechanics analysis.
-                    </p>
-
-                    <h3>Photon Energy (E)</h3>
-                    <p>
-                        For electromagnetic waves (light), energy is directly proportional to frequency. Using Planck's
-                        constant (h), the energy of a single photon is calculated as:
-                        <strong>E = h · f</strong> or <strong>E = h · c / λ</strong>.
-                        This output is automatically displayed when the wave speed is close to the speed of light.
-                    </p>
-
-                    <div class="formula-box" style="border-color: #e0f2fe; background: #f0f9ff;">
-                        <h4 style="color: #0284c7;">Derived Formulas</h4>
-                        <ul style="list-style: none; padding: 0; margin: 0; color: #475569;">
-                            <li style="margin-bottom: 5px;"><strong>Frequency:</strong> f = v / λ</li>
-                            <li style="margin-bottom: 5px;"><strong>Wave Speed:</strong> v = f · λ</li>
-                            <li style="margin-bottom: 5px;"><strong>Period:</strong> T = 1 / f</li>
+                        <h2>When should you use it?</h2>
+                        <p>Solving for spatial wavelength comes up across electronics, optics, and sound design:</p>
+                        <ul>
+                            <li>Planning quarter-wave and half-wave RF antennas for 2.4 GHz or 5 GHz wireless links.</li>
+                            <li>Checking how optical wavelength shrinks when laser light enters water (225,000,000 m/s) or glass (200,000,000 m/s).</li>
+                            <li>Computing acoustic pipe lengths and bass trap spacing using sound presets from 0&deg;C to 30&deg;C air.</li>
+                            <li>Converting spectroscopy wavelengths in nanometers into inverse-meter wavenumbers and photon Joules.</li>
                         </ul>
-                    </div>
 
-                    <h3>Related Tools</h3>
-                    <p>
-                        Need to solve for other variables? Use our specialized tools:
-                        <a href="../frequency-calculator"
-                            style="color: var(--primary); text-decoration: underline;">Frequency Calculator</a> or check
-                        our Physics category for more.
-                    </p>
-
-                </article>
-
-                <!-- FAQ Section -->
+                        <h2>Tips and common mistakes</h2>
+                        <p>Most people forget this part: this tool displays spectroscopic wavenumber (<code>k = 1 / &lambda;</code>) rather than angular wavenumber (<code>2&pi; / &lambda;</code>), so always check which convention your lab worksheet expects.</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>Built-in Medium Preset</th>
+                                        <th>Preset Speed</th>
+                                        <th>Photon Card Shown?</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Light in Vacuum / Air</td><td>299,792,458 / 299,700,000 m/s</td><td>Yes (speed &gt; 2&times;10^8 m/s)</td></tr>
+                                    <tr><td>Light in Water / Glass</td><td>225,000,000 / 200,000,000 m/s</td><td>Yes for water (2.25e8 m/s), No for glass (exactly 2.0e8)</td></tr>
+                                    <tr><td>Sound in Air (20&deg;C)</td><td>343 m/s</td><td>No (mechanical acoustic wave)</td></tr>
+                                    <tr><td>Sound in Water / Steel</td><td>1,480 / 5,960 m/s</td><td>No (mechanical acoustic wave)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul>
+                            <li><strong>Leaving Light in Vacuum selected for sound problems:</strong> Choose a Sound medium in the dropdown or overwrite Speed manually before calculating speaker or musical frequencies.</li>
+                            <li><strong>Selecting the glass speed and expecting Photon Energy:</strong> Notice the calculator displays Photon Energy strictly when speed is greater than <code>200,000,000 m/s</code> (not equal to), so Light in Glass hides that card.</li>
+                            <li><strong>Entering mismatched values in all three top boxes:</strong> If you supply Frequency, Wavelength, and Speed together and they conflict by over 1 percent, the tool alerts you and recalculates from Frequency and Wavelength first.</li>
+                        </ul>
+                    </article>
 </section>
 
-<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-<h2>Frequently Asked Questions</h2>
+<section class="faq-section fc-faq-section" aria-label="Frequently asked questions">
+<h2>Frequently asked questions</h2>
 
                     <div class="faq-item">
-                        <div class="faq-question">1. What is the difference between wavelength and period?</div>
-                        <div class="faq-answer"><strong>Wavelength (λ)</strong> is the <em>spatial</em> distance between
-                            two peaks of a wave, measured in meters. <strong>Period (T)</strong> is the <em>time</em> it
-                            takes for one complete cycle to pass a point, measured in seconds. They are related by
-                            speed: λ = v · T.</div>
+                        <h3><i class="fas fa-question-circle"></i> What is the difference between wavelength and wave period?</h3>
+                        <p>Wavelength measures the physical distance in meters from one wave peak to the next peak in space. Period measures the time in seconds required for one full wave cycle to pass a stationary point. Both relate through wave speed using lambda = v times T.</p>
                     </div>
 
                     <div class="faq-item">
-                        <div class="faq-question">2. How does the medium affect wavelength?</div>
-                        <div class="faq-answer">The <strong>medium</strong> determines the speed of the wave. For
-                            example, sound travels faster in water than in air. Since frequency usually stays constant
-                            (determined by the source), a change in speed causes a direct change in wavelength (λ = v /
-                            f).</div>
+                        <h3><i class="fas fa-question-circle"></i> How does the medium change a wave&#x27;s wavelength?</h3>
+                        <p>The medium controls how fast a wave travels while its frequency usually stays fixed by the wave source. Because wavelength equals speed divided by frequency, moving sound from air (343 m/s) into water (1,480 m/s) makes its wavelength roughly four times longer.</p>
                     </div>
 
                     <div class="faq-item">
-                        <div class="faq-question">3. What is the wavenumber?</div>
-                        <div class="faq-answer">The <strong>wavenumber</strong> is the number of waves per unit
-                            distance. It is the spatial analog of frequency. In spectroscopy, it is calculated as k =
-                            1/λ, while in wave mechanics, it is often k = 2π/λ. This calculator displays k = 1/λ.</div>
+                        <h3><i class="fas fa-question-circle"></i> Why does photon energy only appear for fast waves in this tool?</h3>
+                        <p>Photon energy (E = h times f) applies strictly to electromagnetic waves such as light, X-rays, and radio signals, not mechanical sound waves. To keep physics accurate, the calculator shows the Photon Energy card only when your entered wave speed exceeds 200,000,000 m/s.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What does the spectroscopic wavenumber k mean in the results?</h3>
+                        <p>Spectroscopic wavenumber is simply the reciprocal of wavelength (k = 1 / lambda), expressed in inverse meters (m^-1). It tells you how many complete wave cycles fit inside one meter of distance. Some textbooks use angular wavenumber (2*pi / lambda), so check which definition your course uses.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How is angular frequency (omega) related to regular frequency?</h3>
+                        <p>Ordinary frequency counts full wave cycles per second in Hertz, whereas angular frequency converts each cycle into 2*pi radians using omega = 2*pi*f. Engineers use radians per second in AC circuits, signal analysis, and spring-mass oscillation equations.</p>
                     </div>
 </section>
 
-<div id="related-calculators"></div>
+<section id="related-calculators" data-curated="true" class="fc-guide-card fc-related-card" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul class="fc-related-list">
+        <li><a href="../frequency-calculator"><strong>Frequency Calculator</strong></a>: solve wave speed, cycle time, and Hertz conversions with one-tap light and sound speed buttons.</li>
+        <li><a href="../spring-constant-calculator"><strong>Spring Constant Calculator</strong></a>: calculate spring force, compression displacement, and stiffness using Hooke's Law.</li>
+        <li><a href="../logarithm-calculator"><strong>Logarithm Calculator</strong></a>: evaluate base-10 decibels, log ratios, and exponential decay scales in signal analysis.</li>
+    </ul>
+</section>
+<p class="fc-disclaimer">Disclaimer: Wave speeds in real materials vary slightly with temperature, pressure, and refractive index; use these outputs as standard physics estimates.</p>
 </div>
 </main>
 
@@ -445,51 +454,69 @@
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Wavelength Calculator",
-      "applicationCategory": "UtilityApplication",
-      "applicationSubCategory": "Physics Calculator",
-      "operatingSystem": "Any",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wavelength Calculator",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Physics Calculator",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://www.faircalculator.com/calculators/wavelength-calculator",
+  "description": "Calculate wavelength, frequency, period, spectroscopic wavenumber, angular frequency, and photon energy."
+}
     </script>
 
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the difference between wavelength and period?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Wavelength (λ) is the spatial distance between two peaks of a wave, measured in meters. Period (T) is the time it takes for one complete cycle to pass a point, measured in seconds. They are related by speed: λ = v · T."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the medium affect wavelength?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The medium determines the speed of the wave. For example, sound travels faster in water than in air. Since frequency usually stays constant (determined by the source), a change in speed causes a direct change in wavelength (λ = v / f)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the wavenumber?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The wavenumber is the number of waves per unit distance. It is the spatial analog of frequency. In spectroscopy, it is calculated as k = 1/λ, while in wave mechanics, it is often k = 2π/λ. This calculator displays k = 1/λ."
-          }
-        }
-      ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between wavelength and wave period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wavelength measures the physical distance in meters from one wave peak to the next peak in space. Period measures the time in seconds required for one full wave cycle to pass a stationary point. Both relate through wave speed using lambda = v times T."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the medium change a wave's wavelength?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The medium controls how fast a wave travels while its frequency usually stays fixed by the wave source. Because wavelength equals speed divided by frequency, moving sound from air (343 m/s) into water (1,480 m/s) makes its wavelength roughly four times longer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does photon energy only appear for fast waves in this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Photon energy (E = h times f) applies strictly to electromagnetic waves such as light, X-rays, and radio signals, not mechanical sound waves. To keep physics accurate, the calculator shows the Photon Energy card only when your entered wave speed exceeds 200,000,000 m/s."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the spectroscopic wavenumber k mean in the results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spectroscopic wavenumber is simply the reciprocal of wavelength (k = 1 / lambda), expressed in inverse meters (m^-1). It tells you how many complete wave cycles fit inside one meter of distance. Some textbooks use angular wavenumber (2*pi / lambda), so check which definition your course uses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is angular frequency (omega) related to regular frequency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ordinary frequency counts full wave cycles per second in Hertz, whereas angular frequency converts each cycle into 2*pi radians using omega = 2*pi*f. Engineers use radians per second in AC circuits, signal analysis, and spring-mass oscillation equations."
+      }
     }
+  ]
+}
     </script>
 
     <script>

@@ -4,28 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frequency Calculator | Calculate Wave Frequency, Wavelength & Period</title>
+    <title>Frequency Calculator: Wave Speed &amp; Period | FairCalculator</title>
     <meta name="robots" content="index, follow" />
-    <meta name="description"
-        content="Free Frequency Calculator for wave physics. Instantly calculate frequency, wavelength, period, and speed. Accurate results on Fair Calculator.">
+    <meta name="description" content="Calculate wave frequency, wavelength, period, and speed with our free frequency calculator. Switch units from Hz to GHz and use light or sound speed presets.">
     <meta name="theme-color" content="#8b5cf6">
     <link rel="canonical" href="https://www.faircalculator.com/calculators/frequency-calculator" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.faircalculator.com/calculators/frequency-calculator" />
-    <meta property="og:title" content="Frequency Calculator - Wavelength, Period & Speed">
+    <meta property="og:title" content="Frequency Calculator: Wave Speed &amp; Period | FairCalculator">
     <meta property="og:description"
-        content="Calculate frequency, wavelength, period, or wave speed instantly. Perfect for physics students and audio engineers. Supports multiple units.">
-    <meta property="og:image" content="https://faircalculator.com/assets/images/social-share.jpg">
+        content="Calculate wave frequency, wavelength, period, and speed with our free frequency calculator. Switch units from Hz to GHz and use light or sound speed presets.">
+    <meta property="og:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.faircalculator.com/calculators/frequency-calculator" />
-    <meta name="twitter:title" content="Frequency Calculator - Wavelength, Period & Speed">
+    <meta name="twitter:title" content="Frequency Calculator: Wave Speed &amp; Period | FairCalculator">
     <meta name="twitter:description"
-        content="Calculate frequency, wavelength, period, or wave speed instantly. Perfect for physics students and audio engineers. Supports multiple units.">
-    <meta name="twitter:image" content="https://faircalculator.com/assets/images/social-share.jpg">
+        content="Calculate wave frequency, wavelength, period, and speed with our free frequency calculator. Switch units from Hz to GHz and use light or sound speed presets.">
+    <meta name="twitter:image" content="https://www.faircalculator.com/assets/images/social-share.jpg">
 
     <link rel="preload" href="../../assets/css/style.css" as="style">
     <link rel="preload" href="../../assets/css/calculators/frequency-calculator.css" as="style">
@@ -158,7 +157,7 @@
 </nav>
 <header class="fc-tool-header">
     <h1><i class="fas fa-wave-square"></i> Frequency Calculator</h1>
-    <p class="fc-tool-subtitle">Calculate wave frequency, wavelength, period, and speed using the fundamental wave equation v = f × λ.</p>
+    <p class="fc-tool-subtitle">Enter any two wave properties in this frequency calculator to solve for frequency, wavelength, period, and wave speed at once. You can switch smoothly across Hz, kHz, MHz, and GHz or tap built-in presets for light in vacuum and sound in air or water.</p>
 </header>
 
 <div class="frequency-widget-container" id="tool-container">
@@ -166,7 +165,7 @@
                 
 
                 <!-- Calculator Form -->
-                <div class="calculator-form">
+                                <div class="calculator-form">
 
                     <!-- Frequency Input -->
                     <div class="input-group">
@@ -181,6 +180,7 @@
                                 <option value="GHz">GHz</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Leave blank if you want to solve for frequency from wavelength or period.</p>
                     </div>
 
                     <!-- Wavelength Input -->
@@ -197,6 +197,7 @@
                                 <option value="nm">nm</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Distance between two wave crests in meters, millimeters, or nanometers.</p>
                     </div>
 
                     <!-- Wave Speed Input -->
@@ -215,6 +216,7 @@
                             <button class="preset-btn" data-speed="343">Sound in Air</button>
                             <button class="preset-btn" data-speed="1480">Sound in Water</button>
                         </div>
+                        <p class="fc-input-hint">Defaults to light in vacuum (299,792,458 m/s). Tap a preset or clear it to solve for speed.</p>
                     </div>
 
                     <!-- Period Input -->
@@ -229,6 +231,7 @@
                                 <option value="ns">ns</option>
                             </select>
                         </div>
+                        <p class="fc-input-hint">Time for one full cycle in seconds, milliseconds, microseconds, or nanoseconds.</p>
                     </div>
 
                     <button id="calculateBtn" class="calc-action-btn">Calculate</button>
@@ -236,23 +239,23 @@
 
                 <!-- Results -->
                 <div id="resultContainer" class="result-container" aria-live="polite">
-                    <h3 style="margin-bottom: 20px; color: #111827; text-align: center;">Calculation Results</h3>
+                    <div class="cal-results-heading" style="text-align: center;">Calculation Results</div>
 
                     <div class="result-grid">
                         <div class="result-card frequency">
-                            <h4>Frequency</h4>
+                            <div class="cal-card-title">Frequency</div>
                             <div class="result-value" id="resultFrequency">--</div>
                         </div>
                         <div class="result-card wavelength">
-                            <h4>Wavelength</h4>
+                            <div class="cal-card-title">Wavelength</div>
                             <div class="result-value" id="resultWavelength">--</div>
                         </div>
                         <div class="result-card period">
-                            <h4>Period</h4>
+                            <div class="cal-card-title">Period</div>
                             <div class="result-value" id="resultPeriod">--</div>
                         </div>
                         <div class="result-card speed">
-                            <h4>Wave Speed</h4>
+                            <div class="cal-card-title">Wave Speed</div>
                             <div class="result-value" id="resultSpeed">--</div>
                         </div>
                     </div>
@@ -260,122 +263,105 @@
 </div>
 
 <section class="fc-guide-card" aria-label="Calculator Guide">
-<!-- Educational Content -->
-                <article>
-                    <h2>Wave Physics Formulas</h2>
+<article>
+                        <h2>How to use this frequency calculator</h2>
+                        <p>Because wave speed, frequency, wavelength, and period lock together mathematically, you only need two independent values to solve the rest.</p>
+                        <ol>
+                            <li>Check <strong>Wave Speed</strong> first, since it starts prefilled at the speed of light (<code>299,792,458 m/s</code>). Tap <strong>Sound in Air</strong> or <strong>Sound in Water</strong> if you are studying acoustics.</li>
+                            <li>Type your known <strong>Frequency</strong>, <strong>Wavelength</strong>, or <strong>Period</strong>, and pick the matching unit next to each box.</li>
+                            <li>Leave the values you want to find empty. If you want the tool to solve for wave speed, clear the speed field and enter frequency and wavelength.</li>
+                            <li>Click <strong>Calculate</strong> to see all four wave values automatically scaled to readable units.</li>
+                        </ol>
 
-                    <div class="formula-box">
-                        <h4>Fundamental Wave Equation</h4>
-                        <div class="formula">v = f × λ</div>
-                        <p style="margin-top: 10px; color: #475569;">Where: v = wave speed, f = frequency, λ =
-                            wavelength</p>
-                    </div>
-
-                    <div class="formula-box">
-                        <h4>Frequency and Period Relationship</h4>
-                        <div class="formula">f = 1 / T</div>
-                        <p style="margin-top: 10px; color: #475569;">Where: f = frequency, T = period</p>
-                    </div>
-
-                    <h3>What is Wave Frequency?</h3>
-                    <p>Frequency is the number of complete wave cycles that pass a point per unit time. It is measured
-                        in Hertz (Hz), where 1 Hz equals one cycle per second. This <strong>frequency
-                            calculator</strong>
-                        helps you understand the relationships between frequency, wavelength, period, and wave speed.
-                        For related calculations, check out our <a href="../wavelength-calculator"
-                            style="color: var(--primary); text-decoration: underline;">wavelength calculator</a> or
-                        explore more <a href="../../categories/physics-calculators.html"
-                            style="color: var(--primary); text-decoration: underline;">physics calculators</a>.
-                    </p>
-
-                    <h3>Common Wave Types and Their Frequencies</h3>
-                    <ul>
-                        <li><strong>Radio Waves:</strong> 3 kHz to 300 GHz</li>
-                        <li><strong>Visible Light:</strong> 430-770 THz (wavelength 390-700 nm)</li>
-                        <li><strong>Sound Waves:</strong> 20 Hz to 20 kHz (human hearing range)</li>
-                        <li><strong>Ultrasound:</strong> Above 20 kHz</li>
-                        <li><strong>Infrasound:</strong> Below 20 Hz</li>
-                    </ul>
-
-                    <h3>Wave Speed in Different Media</h3>
-                    <ul>
-                        <li><strong>Light in Vacuum:</strong> 299,792,458 m/s (speed of light, c)</li>
-                        <li><strong>Sound in Air (20°C):</strong> ~343 m/s</li>
-                        <li><strong>Sound in Water:</strong> ~1,480 m/s</li>
-                        <li><strong>Sound in Steel:</strong> ~5,960 m/s</li>
-                    </ul>
-
-                    <h2 style="margin-top: 40px;">How to Use This Calculator</h2>
-                    <p>This <strong>wave frequency calculator</strong> can determine any wave property when you provide
-                        at least two values:</p>
-                    <ol>
-                        <li>Enter any two known values (frequency, wavelength, speed, or period)</li>
-                        <li>Select the appropriate units for each value</li>
-                        <li>Click "Calculate" to find the remaining properties</li>
-                        <li>Use the preset buttons for common wave speeds like light or sound</li>
-                    </ol>
-                </article>
-
-                <!-- FAQ Section -->
-</section>
-
-<section class="faq-section fc-faq-section" aria-label="Frequently Asked Questions">
-<h2>Frequently Asked Questions</h2>
-
-                    <div class="faq-item">
-                        <div class="faq-question">1. What is the relationship between frequency and wavelength?</div>
-                        <div class="faq-answer">Frequency and wavelength are inversely proportional. As frequency
-                            increases, wavelength decreases, and vice versa. This relationship is described by the
-                            equation: v = f × λ, where v is wave speed.</div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">2. How do I convert between frequency units?</div>
-                        <div class="faq-answer">Common conversions: 1 kHz = 1,000 Hz; 1 MHz = 1,000,000 Hz; 1 GHz =
-                            1,000,000,000 Hz. Our calculator handles these conversions automatically.</div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">3. What is the speed of light?</div>
-                        <div class="faq-answer">The speed of light in vacuum is exactly 299,792,458 meters per second
-                            (approximately 3 × 10⁸ m/s). This is the maximum speed at which energy and information
-                            can
-                            travel.</div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">4. Can this calculator be used for sound waves?</div>
-                        <div class="faq-answer">Yes! Use the "Sound in Air" or "Sound in Water" presets to set the
-                            appropriate wave speed, then enter either frequency or wavelength to calculate the
-                            corresponding properties.</div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">5. What is period in wave physics?</div>
-                        <div class="faq-answer">Period (T) is the time it takes for one complete wave cycle to pass a
-                            point. It's the reciprocal of frequency: T = 1/f. If a wave has a frequency of 2 Hz, its
-                            period is 0.5 seconds.</div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">6. How does wave speed affect frequency and wavelength?</div>
-                        <div class="faq-answer">Wave speed determines the relationship between frequency and wavelength.
-                            For a constant wave speed, higher frequencies result in shorter wavelengths, and lower
-                            frequencies produce longer wavelengths. This is why radio waves (low frequency) have long
-                            wavelengths while gamma rays (high frequency) have extremely short wavelengths.</div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">7. What's the difference between electromagnetic and mechanical waves?
+                        <h2>How the result is calculated</h2>
+                        <p>Wave motion follows two compact equations explained in <a href="https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves" target="_blank" rel="noopener noreferrer">OpenStax University Physics</a>. Wave speed (<code>v</code>) equals frequency (<code>f</code>) multiplied by wavelength (<code>&lambda;</code>), which tells us how much distance a wave covers each second as its cycles pass by. Once frequency is known in Hertz, period (<code>T</code>) is simply the reciprocal <code>1 / f</code>, converting cycles per second into seconds per cycle.</p>
+                        <div class="formula-box">
+                            <strong>Wave Speed &amp; Frequency:</strong> v = f &times; &lambda; &rarr; f = v &divide; &lambda; and &lambda; = v &divide; f<br>
+                            <strong>Frequency &amp; Period:</strong> f = 1 &divide; T and T = 1 &divide; f
                         </div>
-                        <div class="faq-answer">Electromagnetic waves (like light and radio waves) can travel through
-                            vacuum at the speed of light (299,792,458 m/s), while mechanical waves (like sound) require
-                            a medium and travel at much slower speeds. Sound travels at ~343 m/s in air and ~1,480 m/s
-                            in water.</div>
+
+                        <h2>Worked example</h2>
+                        <p>Suppose Priya wants to find the wavelength and cycle time of a <strong>100 MHz</strong> FM radio station broadcasting in air at roughly the speed of light (<strong>299,792,458 m/s</strong>).</p>
+                        <ol>
+                            <li>Convert frequency into base Hertz: <code>100 MHz &times; 1,000,000 = 100,000,000 Hz</code> (<code>1 &times; 10^8 Hz</code>).</li>
+                            <li>Divide speed by frequency to get wavelength: <code>299,792,458 &divide; 100,000,000 = 2.99792458 m</code>, which the tool displays as <strong>2.997925 m</strong>.</li>
+                            <li>Take the reciprocal of frequency for period: <code>1 &divide; 100,000,000 = 0.00000001 s</code>, which converts cleanly to <strong>10.0000 ns</strong>.</li>
+                            <li>Read the final summary cards: Frequency <strong>100.0000 MHz</strong>, Wavelength <strong>2.997925 m</strong>, Period <strong>10.0000 ns</strong>, and Wave Speed <strong>299792.46 km/s</strong>.</li>
+                        </ol>
+
+                        <h2>When should you use it?</h2>
+                        <p>Converting between time, distance, and cycles per second pops up across school labs and technical projects alike:</p>
+                        <ul>
+                            <li>Sizing wire dipole antennas for amateur radio, Wi-Fi routers, or FM transmitters.</li>
+                            <li>Checking audible room modes and standing sound waves in home studio acoustic treatment.</li>
+                            <li>Reading oscilloscope timebases when converting millisecond pulse widths into frequency in kHz.</li>
+                            <li>Double-checking physics homework problems involving sound speed shifts between air and water.</li>
+                        </ul>
+
+                        <h2>Tips and common mistakes</h2>
+                        <p>Most people forget this part: entering both Frequency and Period alone leaves Wave Speed unknown, because period and frequency carry the exact same information in inverted form.</p>
+                        <div class="bmi-table-container" style="display: block; margin-top: 1rem;">
+                            <table class="bmi-table">
+                                <thead>
+                                    <tr>
+                                        <th>Common Wave Preset</th>
+                                        <th>Speed in Code</th>
+                                        <th>Typical Use</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Speed of Light (c)</td><td>299,792,458 m/s</td><td>Radio, Wi-Fi, microwaves, laser light</td></tr>
+                                    <tr><td>Sound in Air</td><td>343 m/s</td><td>Speakers, musical notes, acoustic echoes</td></tr>
+                                    <tr><td>Sound in Water</td><td>1,480 m/s</td><td>Sonar, underwater acoustics, marine gear</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul>
+                            <li><strong>Forgetting to clear the prefilled Wave Speed:</strong> If you type Frequency and Wavelength to compute an unknown speed, clear or update the prefilled <code>299792458</code> speed box first; otherwise the tool warns if your numbers disagree with light speed by more than 1 percent.</li>
+                            <li><strong>Entering zero for Frequency or Period:</strong> Since division by zero breaks both <code>v / f</code> and <code>1 / T</code>, inputs must be strictly greater than zero.</li>
+                            <li><strong>Mixing sound and light units:</strong> Tap <strong>Sound in Air</strong> before solving audio problems, because leaving light speed active produces wavelengths hundreds of thousands of times too large for sound.</li>
+                        </ul>
+                    </article>
+</section>
+
+<section class="faq-section fc-faq-section" aria-label="Frequently asked questions">
+<h2>Frequently asked questions</h2>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What is the relationship between frequency and wavelength?</h3>
+                        <p>Frequency and wavelength move in opposite directions whenever wave speed stays steady. If frequency doubles, wavelength drops in half because the wave completes more cycles over the same distance. Both quantities stay linked by the wave speed formula v = f times lambda.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> How do you convert between Hz, kHz, MHz, and GHz?</h3>
+                        <p>Each step up multiplies by one thousand: 1 kHz equals 1,000 Hz, 1 MHz equals 1,000,000 Hz, and 1 GHz equals 1,000,000,000 Hz. When you select a unit in the dropdown, this tool scales your input to Hertz automatically before solving.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Can you use this frequency calculator for sound waves?</h3>
+                        <p>Yes, simply click the Sound in Air preset (343 m/s) or the Sound in Water preset (1,480 m/s), or type your own measured speed. Then enter either wavelength or period to find the corresponding sound frequency in seconds.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Why does the calculator ask for wave speed when I only enter frequency and period?</h3>
+                        <p>Period and frequency are reciprocals of each other (T = 1 / f), so knowing both tells you nothing about how fast the wave travels through space. Adding wave speed lets the calculator divide speed by frequency to determine the wavelength.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> What does wave period mean in physics?</h3>
+                        <p>Period (T) is the exact time needed for one full wave crest and trough to pass a fixed point. It is the reciprocal of frequency, written as T = 1 / f, so a 2 Hz wave has a period of 0.5 seconds.</p>
                     </div>
 </section>
 
-<div id="related-calculators"></div>
+<section id="related-calculators" data-curated="true" class="fc-guide-card fc-related-card" aria-label="Related calculators">
+    <h2>Related calculators</h2>
+    <ul class="fc-related-list">
+        <li><a href="../wavelength-calculator"><strong>Wavelength Calculator</strong></a>: pick from twelve optical and acoustic media presets and also compute wavenumber, angular frequency, and photon energy.</li>
+        <li><a href="../spring-constant-calculator"><strong>Spring Constant Calculator</strong></a>: calculate spring stiffness and restoring force for oscillating mechanical systems.</li>
+        <li><a href="../exponent-calculator"><strong>Exponent Calculator</strong></a>: compute large powers of ten cleanly when checking scientific notation by hand.</li>
+    </ul>
+</section>
+<p class="fc-disclaimer">Disclaimer: Wave speed depends on air temperature, humidity, and medium density; treat presets as standard reference estimates for coursework and planning.</p>
 </div>
 </main>
 
@@ -418,59 +404,69 @@
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Frequency Calculator",
-      "applicationCategory": "UtilityApplication",
-      "applicationSubCategory": "Physics Calculator",
-      "operatingSystem": "Any",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Frequency Calculator",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Physics Calculator",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://www.faircalculator.com/calculators/frequency-calculator",
+  "description": "Calculate wave frequency, wavelength, period, and speed across Hz, kHz, MHz, GHz, and common media."
+}
     </script>
 
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the relationship between frequency and wavelength?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Frequency and wavelength are inversely proportional. As frequency increases, wavelength decreases, and vice versa. This relationship is described by the equation: v = f × λ, where v is wave speed."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the speed of light?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The speed of light in vacuum is exactly 299,792,458 meters per second (approximately 3 × 10⁸ m/s). This is the maximum speed at which energy and information can travel."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does wave speed affect frequency and wavelength?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Wave speed determines the relationship between frequency and wavelength. For a constant wave speed, higher frequencies result in shorter wavelengths, and lower frequencies produce longer wavelengths."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What's the difference between electromagnetic and mechanical waves?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Electromagnetic waves (like light and radio waves) can travel through vacuum at the speed of light (299,792,458 m/s), while mechanical waves (like sound) require a medium and travel at much slower speeds."
-          }
-        }
-      ]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the relationship between frequency and wavelength?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Frequency and wavelength move in opposite directions whenever wave speed stays steady. If frequency doubles, wavelength drops in half because the wave completes more cycles over the same distance. Both quantities stay linked by the wave speed formula v = f times lambda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you convert between Hz, kHz, MHz, and GHz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each step up multiplies by one thousand: 1 kHz equals 1,000 Hz, 1 MHz equals 1,000,000 Hz, and 1 GHz equals 1,000,000,000 Hz. When you select a unit in the dropdown, this tool scales your input to Hertz automatically before solving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you use this frequency calculator for sound waves?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, simply click the Sound in Air preset (343 m/s) or the Sound in Water preset (1,480 m/s), or type your own measured speed. Then enter either wavelength or period to find the corresponding sound frequency in seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator ask for wave speed when I only enter frequency and period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Period and frequency are reciprocals of each other (T = 1 / f), so knowing both tells you nothing about how fast the wave travels through space. Adding wave speed lets the calculator divide speed by frequency to determine the wavelength."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does wave period mean in physics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Period (T) is the exact time needed for one full wave crest and trough to pass a fixed point. It is the reciprocal of frequency, written as T = 1 / f, so a 2 Hz wave has a period of 0.5 seconds."
+      }
     }
+  ]
+}
     </script>
 
     <script>
